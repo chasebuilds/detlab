@@ -1,5 +1,6 @@
 import base64
 import os
+import re
 import tempfile
 import textwrap
 import unittest
@@ -31,12 +32,14 @@ class CatalogTests(unittest.TestCase):
         for sim in load_catalog(ROOT / "simulations" / "catalog.yml"):
             for var in sim.variants:
                 for step in var.steps:
-                    cmd = render(step, ctx).lower()
+                    # Drop ".exe" so "net.exe use" cannot slip past the "net use" check.
+                    cmd = render(step, ctx).lower().replace(".exe", "")
                     with self.subTest(sim=sim.id, variant=var.id):
                         for banned in ("http://", "https://", "ftp://", "urlcache", "downloadstring",
                                        "downloadfile", "invoke-webrequest", "start-bitstransfer",
-                                       "bitsadmin", "\\\\", "net use"):
+                                       "bitsadmin", "\\\\"):
                             self.assertNotIn(banned, cmd)
+                        self.assertIsNone(re.search(r"\bnet1? use\b", cmd), "net use maps network drives")
                         ips = [t for t in cmd.split() if t.count(".") == 3 and t.replace(".", "").isdigit()]
                         self.assertTrue(all(ip == "127.0.0.1" for ip in ips), ips)
 

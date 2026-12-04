@@ -246,6 +246,23 @@ class RuleTests(unittest.TestCase):
                 compile_rule({"title": "t", "detection": {"sel": {key: value}, "condition": "sel"}},
                              placeholders={"x": ["1"]})
 
+    def test_metadata_follows_the_spec(self):
+        good = yaml.safe_load(textwrap.dedent("""
+            title: ok
+            id: 929a690e-bef0-4204-a928-ef5e620d6fcc
+            status: test
+            date: 2026-12-04
+            tags: [attack.execution, attack.t1059.001]
+            detection: {sel: {A: 1}, condition: sel}
+        """))
+        self.assertEqual(compile_rule(good, "proc_good_rule.yml").warnings, [])
+        bad = dict(good, id="not-a-uuid", status="production", date="12/04/2026",
+                   tags=["attack.T1059", "attack.execution", "attack.execution"])
+        w = " | ".join(compile_rule(bad, "Bad Name.yaml").warnings)
+        for needle in ("not a version 4 UUID", "unknown status", "not YYYY-MM-DD",
+                       "attack.T1059", "duplicate tags", "Bad Name.yaml"):
+            self.assertIn(needle, w)
+
     def test_filters_and_correlations_are_refused_by_name(self):
         for kind in ("filter", "correlation"):
             with self.subTest(kind=kind), self.assertRaisesRegex(SigmaRuleError, f"{kind} rules are not supported"):

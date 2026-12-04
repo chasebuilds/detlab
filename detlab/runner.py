@@ -117,7 +117,8 @@ class LabRunner:
     def run(self, out_dir: str | Path, only: set[str] | None = None, log=print, redact: bool = True) -> dict:
         from .collector import win32
         from .collector.jobtrace import JobTracer
-        from .collector.snapshots import diff_files, diff_registry, snapshot_files, snapshot_registry
+        from .collector.snapshots import (diff_files, diff_registry, diff_streams, snapshot_files,
+                                          snapshot_registry, snapshot_streams)
 
         out = Path(out_dir)
         out.mkdir(parents=True, exist_ok=True)
@@ -146,7 +147,7 @@ class LabRunner:
                 try:
                     for a in sim.prepare + var.prepare:
                         run_action(render_action(a, ctx), self.lab)
-                    files0, reg0 = snapshot_files(self.lab), snapshot_registry()
+                    files0, streams0, reg0 = snapshot_files(self.lab), snapshot_streams(self.lab), snapshot_registry()
                     for step in var.steps:
                         cmd = render(step, ctx)
                         trace = tracer.run(cmd, cwd=self.lab)
@@ -160,6 +161,9 @@ class LabRunner:
                             res.status, res.error = "failed", "timed out"
                     for ev in diff_files(files0, snapshot_files(self.lab)):
                         records.append(Record(LogSource("windows", "file_event", "sysmon"), ev, label))
+                        res.events += 1
+                    for ev in diff_streams(streams0, snapshot_streams(self.lab)):
+                        records.append(Record(LogSource("windows", "create_stream_hash", "sysmon"), ev, label))
                         res.events += 1
                     for ev in diff_registry(reg0, snapshot_registry(), sid):
                         cat = "registry_set" if ev["EventID"] == 13 else "registry_delete"

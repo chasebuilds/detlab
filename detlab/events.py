@@ -17,6 +17,7 @@ SYSMON_CATEGORIES = {
     7: "image_load",
     11: "file_event",
     13: "registry_set",
+    15: "create_stream_hash",
     22: "dns_query",
 }
 

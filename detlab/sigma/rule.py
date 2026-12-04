@@ -241,6 +241,44 @@ def compile_search(body: object, placeholders: dict | None = None) -> Matcher:
     raise SigmaValueError(f"unsupported search body type {type(body).__name__}")
 
 
+# --- metadata checks (Sigma rules specification) --------------------------
+
+STATUSES = ("stable", "test", "experimental", "deprecated", "unsupported")
+UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
+TAG = re.compile(r"^[a-z0-9_-]+(\.[a-z0-9_-]+)+$")
+ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+FILENAME = re.compile(r"^[a-z0-9_]+\.yml$")
+
+
+def metadata_warnings(doc: dict, path: str = "") -> list[str]:
+    """Spec conventions that do not change matching but matter when rules are shared."""
+    out = []
+    status = doc.get("status")
+    if status is not None and str(status) not in STATUSES:
+        out.append(f"unknown status {status!r} (spec: {', '.join(STATUSES)})")
+    rid = doc.get("id")
+    if rid and not UUID.match(str(rid)):
+        out.append(f"id {rid!r} is not a version 4 UUID")
+    for key in ("date", "modified"):
+        if key in doc and not ISO_DATE.match(str(doc[key])):  # YAML turns 2026-12-04 into a date; str() gives it back
+            out.append(f"{key} {doc[key]!r} is not YYYY-MM-DD")
+    tags = [str(t) for t in doc.get("tags") or []]
+    bad = [t for t in tags if not TAG.match(t)]
+    if bad:
+        out.append(f"tags outside the spec's character set (lower case, digits, _ - .): {', '.join(bad)}")
+    if len(set(tags)) != len(tags):
+        out.append("duplicate tags")
+    if len(str(doc.get("title", ""))) > 256:
+        out.append("title longer than 256 characters")
+    if len(str(doc.get("description", ""))) > 65535:
+        out.append("description longer than 65,535 characters")
+    if path:
+        name = Path(path).name
+        if not (10 <= len(name) <= 70 and FILENAME.match(name)):
+            out.append(f"file name {name!r} breaks the convention (10-70 chars, a-z 0-9 _, .yml)")
+    return out
+
+
 # --- rules ----------------------------------------------------------------
 
 
@@ -276,6 +314,7 @@ def compile_rule(doc: dict, path: str = "", placeholders: dict[str, list[str]] |
         warnings.append("timeframe is ignored (no aggregation support)")
     if not doc.get("id"):
         warnings.append("rule has no id")
+    warnings.extend(metadata_warnings(doc, path))
     level = str(doc.get("level", "medium")).lower()
     if level not in LEVELS:
         warnings.append(f"unknown level {level!r}")
