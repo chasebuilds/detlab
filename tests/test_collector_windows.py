@@ -105,6 +105,28 @@ class JobTracerTests(unittest.TestCase):
         self.assertIn(root.integrity, ("Medium", "High", "System"))
         self.assertTrue(root.user and "\\" in root.user)
 
+    def test_bare_tool_names_resolve_to_system32(self):
+        """Regression: under Git Bash, PATH put MSYS whoami.exe first, so the lab traced the wrong binary."""
+        import shutil
+
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copy(os.path.join(SYS32, "hostname.exe"), os.path.join(d, "whoami.exe"))
+            env = dict(os.environ, PATH=d + ";" + os.environ.get("PATH", ""))
+            r = JobTracer(30, env=env).run(r"cmd.exe /c whoami")
+        who = [p for p in r.processes if p.image and Path(p.image).name.lower() == "whoami.exe"]
+        self.assertEqual(len(who), 1)
+        self.assertEqual(os.path.normcase(os.path.dirname(who[0].image)), os.path.normcase(SYS32))
+        self.assertEqual(who[0].version.get("OriginalFileName"), "whoami.exe")
+
+    def test_system_first_environment_keeps_the_rest_of_path(self):
+        from detlab.collector.jobtrace import system_first_environment
+
+        env = system_first_environment({"Path": r"C:\tools;" + SYS32 + r"\;C:\other", "SystemRoot": os.path.dirname(SYS32)})
+        dirs = env["Path"].split(";")
+        self.assertEqual(dirs[0], SYS32)
+        self.assertEqual(dirs[-2:], [r"C:\tools", r"C:\other"])
+        self.assertNotIn("PATH", env)
+
     def test_no_phantom_process_on_slow_commands(self):
         """Regression: a 250 ms listener timeout once produced a fake PID 0 entry."""
         r = JobTracer(30).run(r"ping.exe -n 2 127.0.0.1")

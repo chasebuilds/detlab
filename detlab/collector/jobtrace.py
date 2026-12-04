@@ -89,11 +89,35 @@ class TraceResult:
         return sum(p.partial for p in self.processes)
 
 
+def system_first_environment(env: dict[str, str] | None = None) -> dict[str, str]:
+    """Copy of ``env`` with the Windows tool folders moved to the front of PATH.
+
+    A bare name such as ``whoami`` inside ``cmd /c`` is found through PATH, and Git for Windows,
+    MSYS or Cygwin put their own whoami.exe, find.exe and sort.exe there. Under Git Bash the lab
+    then ran the MSYS binary, which has a different image path and no Windows version resource.
+    """
+    env = dict(os.environ if env is None else env)
+    key = next((k for k in env if k.upper() == "PATH"), "PATH")
+    root = env.get("SystemRoot") or os.environ.get("SystemRoot", r"C:\Windows")
+    sys32 = os.path.join(root, "System32")
+    first = [sys32, root, os.path.join(sys32, "Wbem"), os.path.join(sys32, "WindowsPowerShell", "v1.0")]
+    seen = {os.path.normcase(d) for d in first}
+    rest = [d for d in env.get(key, "").split(";") if d and os.path.normcase(d.rstrip("\\")) not in seen]
+    env[key] = ";".join(first + rest)
+    return env
+
+
+def _environment_block(env: dict[str, str]) -> ctypes.Array:
+    text = "".join(f"{k}={v}\0" for k, v in sorted(env.items(), key=lambda kv: kv[0].upper())) + "\0"
+    return ctypes.create_unicode_buffer(text, len(text))
+
+
 class JobTracer:
     """Run one command line inside a fresh traced job."""
 
-    def __init__(self, timeout: float = 30.0):
+    def __init__(self, timeout: float = 30.0, env: dict[str, str] | None = None):
         self.timeout = timeout
+        self.env = system_first_environment(env)
 
     def run(self, command_line: str, cwd: str | None = None, output_path: str | None = None) -> TraceResult:
         job = w.kernel32.CreateJobObjectW(None, None)
@@ -137,9 +161,10 @@ class JobTracer:
             for h in (si.hStdInput, si.hStdOutput):
                 os.set_handle_inheritable(h, True)
             cmd_buf = ctypes.create_unicode_buffer(command_line)
+            env_block = _environment_block(self.env)
             flags = w.CREATE_SUSPENDED | w.CREATE_NO_WINDOW | w.CREATE_UNICODE_ENVIRONMENT
             w._check(w.kernel32.CreateProcessW(
-                None, cmd_buf, None, None, True, flags, None, cwd, ctypes.byref(si), ctypes.byref(pi)),
+                None, cmd_buf, None, None, True, flags, env_block, cwd, ctypes.byref(si), ctypes.byref(pi)),
                 f"CreateProcessW({command_line!r})")
             try:
                 w._check(w.kernel32.AssignProcessToJobObject(job, pi.hProcess), "AssignProcessToJobObject")

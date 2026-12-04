@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Collector: traced commands get a PATH with the Windows tool folders first, so a bare `whoami` inside`n  `cmd /c` runs System32\whoami.exe even when Git for Windows or MSYS puts its own copy first.
 - Collector fix: a failed version-resource read (seen on a PC with under 1 GB free RAM) was cached as an
   empty result for that path, so every later process from the same binary lost its version fields. Now
   transient failures are retried, failures are never cached, the read happens after the trace instead of
