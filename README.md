@@ -211,6 +211,10 @@ scripts/             measure_capture.py, make_demo_gif.py, publish.ps1
 tests/               110 unittest tests (live Windows collector tests skip on other OSes)
 ```
 
+## Used by
+
+- [sigma-forge](https://github.com/chasebuilds/sigma-forge): Sigma rule lint, per-rule tests and ATT&CK coverage diff, built on detlab's rule engine.
+
 ## License
 
 MIT. Rules in `rules/` are original to this project.
