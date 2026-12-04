@@ -1,0 +1,20 @@
+title: PowerShell encoded command (broad prefix match)
+id: 014bc8e9-0dc2-4b2b-9b08-fdc41aa62cc0
+status: experimental
+description: >
+  Second draft: matches every dash style and abbreviation by prefix. Catches all
+  variants, but ' -en' is also the start of -Encoding, so a normal Get-Content
+  call trips it.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.execution, attack.t1059.001, attack.defense-evasion, attack.t1027]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_img:
+    - Image|endswith: ['\powershell.exe', '\pwsh.exe']
+    - OriginalFileName: ['PowerShell.EXE', 'pwsh.dll']
+  sel_cli:
+    CommandLine|windash|contains: [' -e ', ' -en', ' -ec ']
+  condition: all of sel_*
+falsepositives: [Scripts that use the -Encoding parameter]
+level: medium

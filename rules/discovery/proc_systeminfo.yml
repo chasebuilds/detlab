@@ -1,0 +1,15 @@
+title: Systeminfo execution
+id: 9ef6abeb-1120-4315-8d93-d69ef7c5aec9
+status: experimental
+description: systeminfo.exe by path or by its original file name, sysinfo.exe.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1082]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    - Image|endswith: '\systeminfo.exe'
+    - OriginalFileName: 'sysinfo.exe'
+  condition: selection
+falsepositives: [Inventory tools]
+level: low

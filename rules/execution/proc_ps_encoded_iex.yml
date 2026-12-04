@@ -1,0 +1,20 @@
+title: Encoded PowerShell that contains Invoke-Expression
+id: 3915e961-e9aa-4399-b816-3e31dcb69721
+status: experimental
+description: >
+  Nothing is decoded at match time: the wide|base64offset modifiers precompute
+  every UTF-16LE base64 alignment of each keyword, so the rule matches the raw
+  command line.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.defense-evasion, attack.t1027, attack.execution, attack.t1059.001]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_img:
+    - Image|endswith: ['\powershell.exe', '\pwsh.exe']
+    - OriginalFileName: ['PowerShell.EXE', 'pwsh.dll']
+  sel_payload:
+    CommandLine|wide|base64offset|contains: ['Invoke-Expression', 'IEX ', 'IEX(', 'iex ']
+  condition: all of sel_*
+falsepositives: [Unknown]
+level: high

@@ -1,0 +1,18 @@
+title: svchost.exe running outside System32 (name-based)
+id: 92522ef9-d431-4dda-b766-ccb28cfb736f
+status: experimental
+description: >
+  Classic name-based masquerading check. Catches a copy named svchost.exe but
+  not a utility renamed to anything else.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.defense-evasion, attack.t1036.003, attack.t1036.005]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    Image|endswith: '\svchost.exe'
+  filter_legit:
+    Image|startswith: ['C:\Windows\System32\', 'C:\Windows\SysWOW64\', 'C:\Windows\WinSxS\']
+  condition: selection and not filter_legit
+falsepositives: [Unknown]
+level: high

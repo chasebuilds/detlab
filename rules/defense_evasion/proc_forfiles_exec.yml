@@ -1,0 +1,17 @@
+title: Command execution through forfiles
+id: fef40197-3c7d-453e-80f1-f9c061a28541
+status: experimental
+description: forfiles with /c, or any process that forfiles starts.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.defense-evasion, attack.t1202]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_forfiles:
+    Image|endswith: '\forfiles.exe'
+    CommandLine|windash|contains: ' -c '
+  sel_child:
+    ParentImage|endswith: '\forfiles.exe'
+  condition: 1 of sel_*
+falsepositives: [Old cleanup scripts]
+level: medium

@@ -1,0 +1,20 @@
+title: Shadow copy deletion
+id: ab782771-77df-4e99-b916-72000ba68f92
+status: experimental
+description: >
+  Not exercised by any simulation: it needs admin and would destroy backups.
+  The report lists it as an untested rule.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.impact, attack.t1490]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_vss:
+    Image|endswith: '\vssadmin.exe'
+    CommandLine|contains|all: ['delete', 'shadows']
+  sel_wmic:
+    Image|endswith: '\wmic.exe'
+    CommandLine|contains|all: ['shadowcopy', 'delete']
+  condition: 1 of sel_*
+falsepositives: [Backup software]
+level: high

@@ -1,0 +1,17 @@
+title: Registry value written with reg.exe
+id: 55a81b1b-4ab4-4503-95e4-d547dcb2e622
+status: experimental
+description: Any reg.exe add. Broad on purpose; the benign baseline measures the cost.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.defense-evasion, attack.t1112]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_img:
+    - Image|endswith: '\reg.exe'
+    - OriginalFileName: 'reg.exe'
+  sel_cli:
+    CommandLine|contains: ' add '
+  condition: all of sel_*
+falsepositives: [Installers, settings scripts]
+level: low

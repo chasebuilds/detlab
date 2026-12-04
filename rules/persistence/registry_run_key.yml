@@ -1,0 +1,14 @@
+title: Value written under a Run or RunOnce key
+id: df958216-49f9-4a33-9242-4bb6b7941c63
+status: experimental
+description: Registry view of Run key persistence. Sees the write whatever tool made it.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.persistence, attack.t1547.001]
+logsource: {product: windows, category: registry_set}
+detection:
+  selection:
+    TargetObject|contains: ['\CurrentVersion\Run\', '\CurrentVersion\RunOnce\']
+  condition: selection
+falsepositives: [Software installers]
+level: medium

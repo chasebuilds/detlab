@@ -1,0 +1,17 @@
+title: Full network configuration dump with ipconfig
+id: e7ff1cb9-19cd-4b7d-aeaf-2d200143cc33
+status: experimental
+description: ipconfig /all with any dash style. Does not cover route print or netsh.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1016]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_img:
+    - Image|endswith: '\ipconfig.exe'
+    - OriginalFileName: 'ipconfig.exe'
+  sel_cli:
+    CommandLine|windash|contains: ' -all'
+  condition: all of sel_*
+falsepositives: [Network troubleshooting]
+level: low

@@ -1,0 +1,20 @@
+title: Renamed Windows utility (OriginalFileName does not match the image name)
+id: 777e5f06-63a3-4e2f-be30-e88a7eb79b7a
+status: experimental
+description: >
+  Compares the on-disk name with the name compiled into the binary's version
+  resource, using the fieldref modifier.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.defense-evasion, attack.t1036.003]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_known:
+    OriginalFileName: ['whoami.exe', 'net.exe', 'net1.exe', 'Cmd.Exe', 'PowerShell.EXE', 'CertUtil.exe', 'reg.exe', 'tasklist.exe', 'ipconfig.exe', 'sysinfo.exe', 'ATTRIB.EXE', 'forfiles.exe', 'rundll32.exe', 'regsvr32.exe', 'mshta.exe', 'wmic.exe']
+  filter_match:
+    Image|fieldref|endswith: OriginalFileName
+  filter_sysinfo:
+    Image|endswith: '\systeminfo.exe'
+  condition: sel_known and not 1 of filter_*
+falsepositives: [Portable tool bundles that rename binaries]
+level: high

@@ -1,0 +1,15 @@
+title: Whoami execution
+id: 42262872-2e52-47fb-af3e-aa9e6406ac7e
+status: experimental
+description: Any run of whoami, including copies renamed on disk (matched by OriginalFileName).
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1033]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    - Image|endswith: '\whoami.exe'
+    - OriginalFileName: 'whoami.exe'
+  condition: selection
+falsepositives: [Admins and logon scripts]
+level: low

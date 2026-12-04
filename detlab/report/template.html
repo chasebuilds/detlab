@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>detlab coverage report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --wall: #cdb9a3; --wall-2: #e9ddcf; --wood: #6b4a33; --wood-2: #8a6447; --floor: #b89a80; --glow: #fff6e6; --leaf: #6f7f52; --sofa-1: #4a3a30; --sofa-2: #2c221c;
+  --ink: #2a2019; --ink-2: rgba(42, 32, 25, .62); --ink-3: rgba(42, 32, 25, .38);
+  --glass: rgba(255, 250, 244, .20); --glass-edge: rgba(255, 255, 255, .55); --card: rgba(255, 252, 248, .52); --card-hi: rgba(255, 255, 255, .78); --solidcard: rgba(255, 252, 248, .82);
+  --shadow: rgba(70, 40, 20, .22);
+  --me: #e2583a; --good: #1f9a72; --good-bg: rgba(31, 154, 114, .14); --bad: #c8452c; --bad-bg: rgba(226, 88, 58, .14); --warn: #a8670f; --warn-bg: rgba(200, 130, 20, .15);
+  --solid: #2a2019; --solid-fg: #fbf5ee; --orb-hi: #fff; --orb-lo: #3f6532; --screen: #1b2a24; --px: #4fd1a1;
+  --f-ui: "Onest", "Segoe UI", system-ui, sans-serif; --f-num: "Geist Mono", ui-monospace, "Cascadia Mono", monospace;
+  --r-lg: 28px; --r-md: 18px; --r-pill: 999px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --wall: #2a1f19; --wall-2: #3b2c22; --wood: #1d140e; --wood-2: #33241a; --floor: #241a14; --glow: #ffb867; --leaf: #2f3a24;
+  --ink: #f6ece2; --ink-2: rgba(246, 236, 226, .66); --ink-3: rgba(246, 236, 226, .38);
+  --glass: rgba(34, 24, 18, .32); --glass-edge: rgba(255, 255, 255, .14); --card: rgba(48, 36, 28, .55); --card-hi: rgba(70, 54, 42, .75); --solidcard: rgba(40, 30, 23, .88);
+  --shadow: rgba(0, 0, 0, .45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79, 209, 161, .14); --bad: #ff8a6a; --bad-bg: rgba(255, 122, 85, .16); --warn: #f0b45a; --warn-bg: rgba(240, 180, 90, .15);
+  --solid: #f6ece2; --solid-fg: #2a2019; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --wall: #2a1f19; --wall-2: #3b2c22; --wood: #1d140e; --wood-2: #33241a; --floor: #241a14; --glow: #ffb867; --leaf: #2f3a24;
+  --ink: #f6ece2; --ink-2: rgba(246, 236, 226, .66); --ink-3: rgba(246, 236, 226, .38);
+  --glass: rgba(34, 24, 18, .32); --glass-edge: rgba(255, 255, 255, .14); --card: rgba(48, 36, 28, .55); --card-hi: rgba(70, 54, 42, .75); --solidcard: rgba(40, 30, 23, .88);
+  --shadow: rgba(0, 0, 0, .45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79, 209, 161, .14); --bad: #ff8a6a; --bad-bg: rgba(255, 122, 85, .16); --warn: #f0b45a; --warn-bg: rgba(240, 180, 90, .15);
+  --solid: #f6ece2; --solid-fg: #2a2019; color-scheme: dark }
+
+* { box-sizing: border-box }
+html, body { min-height: 100%; margin: 0 }
+body { background: var(--wall); color: var(--ink); font-family: var(--f-ui); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased }
+.num, code { font-family: var(--f-num); font-variant-numeric: tabular-nums; letter-spacing: -.02em }
+code { font-size: 12px; word-break: break-all }
+
+.room { position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  background: radial-gradient(60% 50% at 78% 18%, var(--glow), transparent 70%), linear-gradient(180deg, var(--wall-2) 0%, var(--wall) 62%, var(--floor) 62.2%, var(--floor) 100%) }
+.room i { position: absolute; display: block }
+.room .panel { left: 0; top: 0; width: 13%; height: 70%; background: repeating-linear-gradient(90deg, var(--wood) 0 18px, var(--wood-2) 18px 22px) }
+.room .shelf { right: 6%; top: 8%; width: 30%; height: 46%; border-radius: 6px; background: linear-gradient(180deg, var(--wood-2), var(--wood)); box-shadow: inset 0 -14px 0 rgba(0,0,0,.18) }
+/* Subject object: a wall monitor showing a coverage grid */
+.room .screen { right: 9%; top: 11%; width: 24%; height: 34%; border-radius: 8px; border: 6px solid var(--sofa-2); background-color: var(--screen);
+  background-image: linear-gradient(90deg, transparent 0 70%, var(--screen) 70%), repeating-linear-gradient(90deg, var(--px) 0 14px, transparent 14px 20px), repeating-linear-gradient(0deg, var(--screen) 0 6px, transparent 6px 20px);
+  background-size: 100% 100%, 100% 100%, 100% 100%; opacity: .5 }
+.room .sofa { left: -4%; bottom: 8%; width: 34%; height: 22%; border-radius: 40px 40px 12px 12px; background: linear-gradient(180deg, var(--sofa-1), var(--sofa-2)) }
+.room .lamp { left: 26%; top: 18%; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 65%) }
+.room .plant { right: 2%; bottom: 14%; width: 120px; height: 240px; border-radius: 60px 60px 20px 20px; background: radial-gradient(ellipse at 50% 30%, var(--leaf), transparent 70%) }
+.room .table { left: 40%; bottom: 4%; width: 26%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse, var(--wood-2), var(--wood) 70%, transparent 72%) }
+
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-edge), 0 24px 60px -20px var(--shadow) }
+.card { background: var(--card); border: 1px solid var(--glass-edge); border-radius: var(--r-md); box-shadow: inset 0 1px 0 var(--glass-edge);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s }
+.card.lift:hover { transform: translateY(-4px); background: var(--card-hi) }
+.card.solid-read { background: var(--solidcard) }
+
+.app { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; padding: 18px 16px 110px }
+.bar { display: flex; align-items: center; gap: 12px; padding: 7px 8px; border-radius: var(--r-pill) }
+.who { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; white-space: nowrap }
+.who b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--solid); color: var(--solid-fg); font-size: 11px; letter-spacing: .04em }
+.mid { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; max-width: 460px; margin: 0 auto; padding: 7px 14px; border-radius: var(--r-pill); background: var(--card); font-size: 13px; color: var(--ink-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.mid .orb { flex: none; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--orb-hi), var(--me) 55%, var(--orb-lo)) }
+.chip { font-size: 12px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--card); white-space: nowrap; color: var(--ink-2) }
+
+.stage { border-radius: var(--r-lg); padding: clamp(18px, 3vw, 30px); min-height: 60vh }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px }
+h1 { margin: 0; font-size: clamp(24px, 3.4vw, 32px); font-weight: 600; letter-spacing: -.025em; text-wrap: balance }
+.sub { margin: 4px 0 0; color: var(--ink-2); max-width: 72ch }
+.tag { font-family: var(--f-num); font-size: 11px; padding: 7px 12px; border-radius: var(--r-pill); background: var(--solid); color: var(--solid-fg); white-space: nowrap }
+.view { animation: unfrost .45s cubic-bezier(.2,.8,.2,1) both; display: flex; flex-direction: column; gap: 14px }
+@keyframes unfrost { from { filter: blur(14px); opacity: .25; transform: scale(.985) } to { filter: none; opacity: 1; transform: none } }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.tile { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.tile .lbl { font-size: 12px; color: var(--ink-2); display: flex; align-items: center; gap: 6px }
+.tile .big { font-size: 30px; font-weight: 500 }
+.tile .big small { font-size: 16px; opacity: .5 }
+.tile.solid { background: var(--solid); color: var(--solid-fg); border-color: transparent }
+.tile.solid .lbl, .tile.solid .note { color: inherit; opacity: .75 }
+.note { font-size: 12px; color: var(--ink-2) }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--r-pill); width: fit-content; white-space: nowrap }
+.pill.good { background: var(--good-bg); color: var(--good) }
+.pill.bad { background: var(--bad-bg); color: var(--bad) }
+.pill.warn { background: var(--warn-bg); color: var(--warn) }
+.pill.flat { background: var(--card); color: var(--ink-2) }
+
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px }
+.panel-card { padding: 18px 20px; min-width: 0 }
+.panel-card h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
+.panel-card p { margin: 0 0 10px; max-width: 72ch }
+.panel-card p:last-child { margin-bottom: 0 }
+.row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px }
+.row-head h2 { margin: 0 }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink-2); flex-wrap: wrap }
+.legend span { display: inline-flex; align-items: center; gap: 6px }
+.legend .sw { width: 14px; height: 10px; border-radius: 3px; background: var(--c) }
+
+.fc { display: grid; grid-template-columns: minmax(150px, 300px) minmax(0, 1fr) auto; column-gap: 14px; row-gap: 4px; align-items: center }
+.fc .row { display: contents }
+.fc .name { font-size: 13px; padding: 4px 0; min-width: 0 }
+.fc .name small { display: block; font-size: 11px; color: var(--ink-3) }
+.fc .grp { grid-column: 1 / -1; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin-top: 10px }
+.fc .row:hover .name, .fc .row:focus-visible .name { color: var(--me) }
+.fc .row:focus-visible { outline: none }
+.ftrack { position: relative; height: 26px; border-radius: 6px }
+.fc .row:hover .ftrack, .fc .row:focus-visible .ftrack { background: var(--card) }
+.ftrack::before { content: ""; position: absolute; inset: 11px 0 auto; height: 4px; background: var(--ink-3); opacity: .25; border-radius: 4px }
+.ftrack .fill { position: absolute; left: 0; top: 7px; height: 12px; border-radius: 0 4px 4px 0; background: var(--c) }
+.fc .val { font-size: 12px; white-space: nowrap; text-align: right }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px }
+th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 12px; padding: 0 10px 10px; white-space: nowrap }
+td { padding: 9px 10px; border-top: 1px solid var(--glass-edge); vertical-align: top }
+tbody tr:hover td { background: var(--card) }
+td.n, th.n { text-align: right; white-space: nowrap }
+.scroll { overflow-x: auto }
+.scroll table { min-width: 560px }
+
+/* Coverage matrix */
+.mx { border-collapse: separate; border-spacing: 3px; font-size: 12px; min-width: 0 !important; width: auto }
+.mx th, .mx td { border: 0; padding: 0 }
+.mx th.rc { width: 26px; height: 26px; text-align: center; font-family: var(--f-num); font-size: 10.5px; color: var(--ink-2); padding: 0 0 4px; cursor: help }
+.mx th.rc span { display: inline-block; transform: rotate(-60deg); transform-origin: 50% 80%; white-space: nowrap }
+.mx td.lab { padding: 3px 12px 3px 4px; white-space: nowrap; max-width: 300px; overflow: hidden; text-overflow: ellipsis }
+.mx td.lab small { color: var(--ink-3); margin-left: 6px }
+.mx td.grp { padding: 12px 4px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3) }
+.mx td.c { width: 26px; height: 22px; border-radius: 5px; background: var(--card); text-align: center; font-family: var(--f-num); font-size: 10.5px; cursor: help }
+.mx td.c.hit { background: var(--good); color: #fff }
+.mx td.c.fp { background: var(--bad); color: #fff }
+.mx td.c.own { box-shadow: inset 0 0 0 1.5px var(--ink-3) }
+.mx td.st { padding-left: 10px }
+.mx tr:hover td.lab { color: var(--me) }
+
+.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 74ch }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; counter-reset: s }
+.flow div { padding: 12px 14px; font-size: 12.5px; line-height: 1.45 }
+.flow b { display: block; font-size: 13px; margin-bottom: 2px }
+.flow div::before { counter-increment: s; content: counter(s); font-family: var(--f-num); font-size: 11px; color: var(--me); display: block; margin-bottom: 4px }
+.hint { font-size: 11.5px; color: var(--ink-3); margin-top: 12px }
+.miss { display: flex; flex-direction: column; gap: 10px }
+.miss .m { padding: 12px 14px }
+.miss .m b { font-size: 13px }
+
+[data-tip], [data-f] { cursor: help }
+.i { flex: none; display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; font-size: 10px; font-weight: 700; line-height: 1;
+  border: 1px solid currentColor; opacity: .7; font-family: var(--f-ui) }
+.i:hover, .i:focus-visible { opacity: 1 }
+.tip { position: fixed; z-index: 30; left: 0; top: 0; max-width: min(380px, calc(100vw - 24px)); padding: 11px 13px; border-radius: 14px;
+  background: var(--solid); color: var(--solid-fg); font-size: 12.5px; line-height: 1.5; box-shadow: 0 14px 34px -10px var(--shadow);
+  pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s }
+.tip.on { opacity: 1; transform: none }
+.tip .t { display: block; font-weight: 600; margin-bottom: 3px }
+.tip .r { display: flex; justify-content: space-between; gap: 14px }
+.tip .v { font-family: var(--f-num); font-variant-numeric: tabular-nums }
+.tip code { color: inherit; opacity: .85; font-size: 11.5px }
+.tip hr { border: 0; border-top: 1px solid currentColor; opacity: .2; margin: 7px 0 }
+
+.dock { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); bottom: 16px;
+  display: flex; gap: 4px; padding: 6px; border-radius: var(--r-pill); max-width: calc(100vw - 24px); overflow-x: auto }
+.dock button { font: inherit; font-size: 13px; font-weight: 500; color: var(--ink-2); background: transparent; border: 0; padding: 9px 15px; border-radius: var(--r-pill); cursor: pointer; transition: background .2s, color .2s; white-space: nowrap }
+.dock button:hover { color: var(--ink) }
+.dock button[aria-current="page"] { background: var(--card-hi); color: var(--ink); box-shadow: 0 4px 14px -6px var(--shadow) }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--me); outline-offset: 2px }
+
+@media (prefers-reduced-motion: reduce) { .view { animation: none } .card, .tip { transition: none } }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } .bar .chip { display: none } }
+@media (max-width: 520px) {
+  .who span { display: none }
+  .fc { grid-template-columns: minmax(0, 1fr) auto }
+  .fc .name { grid-column: 1 / -1; margin-top: 6px }
+  .tile .big { font-size: 24px }
+  .dock button { padding: 9px 11px; font-size: 12.5px }
+}
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"><i class="panel"></i><i class="shelf"></i><i class="screen"></i><i class="lamp"></i><i class="sofa"></i><i class="plant"></i><i class="table"></i></div>
+
+<div class="app">
+  <header class="bar glass">
+    <div class="who" data-tip="who" tabindex="0"><b>DL</b><span>detlab</span></div>
+    <div class="mid"><span class="orb" aria-hidden="true"></span><span id="midline">Detection coverage report</span></div>
+    <span class="chip" data-tip="data" tabindex="0" id="chip">run</span>
+  </header>
+  <main class="stage glass" id="stage"></main>
+</div>
+
+<nav class="dock glass" aria-label="Views">
+  <button type="button" data-view="overview">Overview</button>
+  <button type="button" data-view="matrix">Matrix</button>
+  <button type="button" data-view="rules">Rules</button>
+  <button type="button" data-view="gaps">Gaps</button>
+  <button type="button" data-view="run">Run</button>
+</nav>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+</script>
+<script>
+const S = DATA.summary, M = DATA.meta;
+const RULE = Object.fromEntries(DATA.rules.map(r => [r.code, r]));
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const info = key => `<span class="i" data-tip="${key}" tabindex="0" aria-label="What does this mean?">?</span>`;
+const TACTIC = {"execution": "Execution", "persistence": "Persistence", "privilege-escalation": "Privilege escalation",
+  "defense-evasion": "Defense evasion", "discovery": "Discovery", "impact": "Impact", "other": "Other"};
+const STATUS = {covered: ["good", "covered"], partial: ["warn", "partial"], gap: ["bad", "gap"], "not-run": ["flat", "not simulated"]};
+
+const TIPS = {
+  who: `<span class="t">detlab</span>A Windows detection-engineering lab: benign ATT&CK simulations, telemetry captured without admin, Sigma rules scored against ground truth.`,
+  data: `<span class="t">Where the numbers come from</span>One live run on ${esc(M.host.os)}, ${esc(M.started)}. ${S.events} events from ${S.processes_traced} traced processes. Identity fields ${M.host.redacted ? "redacted" : "NOT redacted"}.`,
+  tech: `<span class="t">Technique coverage</span>A technique counts as covered when every one of its simulated variants triggered at least one rule. Partial means some variants slipped through.`,
+  variants: `<span class="t">Variants</span>Each simulation runs several spellings of the same behaviour (other flags, other binaries, other tools). Variants are how the lab measures how brittle a rule is.`,
+  fp: `<span class="t">False-positive bait</span>Benign admin commands that look like attacks. Any rule that fires on them is a false positive.`,
+  capture: `<span class="t">Capture rate</span>Processes whose image and command line were both read before they exited. Partial captures are kept and counted, never hidden.`,
+  recall: `<span class="t">Variant recall</span>Of the attack variants for the techniques this rule is tagged with, the share it fired on.`,
+  precision: `<span class="t">Precision</span>Of the variants this rule fired on, the share that were real attack simulations rather than benign baseline activity.`,
+  own: `<span class="t">Outlined cells</span>The rule is tagged with this row's technique. A green cell without an outline is a cross-technique hit (for example the whoami rule catching a renamed whoami).`
+};
+
+function techTip(t) {
+  const vs = DATA.variants.filter(v => v.kind === "attack" && v.technique === t.id && v.status === "ok");
+  return `<span class="t">${esc(t.id)} ${esc(t.name)}</span>${esc(TACTIC[t.tactic] || t.tactic)}<hr>` +
+    vs.map(v => `<div class="r"><span>${esc(v.variant)}</span><span class="v">${Object.keys(v.hits).length ? Object.keys(v.hits).join(" ") : "missed"}</span></div>`).join("") +
+    `<hr>Rules tagged: ${t.rules.map(id => DATA.rules.find(r => r.id === id)?.code).join(", ") || "none"}`;
+}
+function cellTip(v, code) {
+  const r = RULE[code], n = v.hits[code];
+  return `<span class="t">${esc(code)} ${esc(r.title)}</span>${esc(v.key)} (${v.kind})<hr>` +
+    (n ? `<div class="r"><span>Matching events</span><span class="v">${n}</span></div><code>${esc(v.examples[code])}</code>`
+       : `No match.${v.roots.length ? `<hr><code>${esc(v.roots[0])}</code>` : ""}`);
+}
+function ruleTip(r) {
+  return `<span class="t">${esc(r.code)} ${esc(r.title)}</span><code>${esc(r.path)}</code><hr>` +
+    `<div class="r"><span>Level</span><span class="v">${esc(r.level)}</span></div>` +
+    `<div class="r"><span>Techniques</span><span class="v">${esc(r.techniques.join(", "))}</span></div>` +
+    `<div class="r"><span>Attack variants hit</span><span class="v">${r.tp.length}</span></div>` +
+    `<div class="r"><span>Benign variants hit</span><span class="v">${r.fp.length}</span></div>`;
+}
+
+function overview() {
+  const sim = DATA.techniques.filter(t => t.variants);
+  const capture = S.processes_traced ? (100 * (S.processes_traced - S.partial_captures) / S.processes_traced).toFixed(1) : "0";
+  let lastTac = null;
+  const rows = sim.map((t, i) => {
+    const p = pct(t.detected, t.variants), [cls] = STATUS[t.status];
+    const grp = t.tactic !== lastTac ? `<div class="grp">${esc(TACTIC[t.tactic] || t.tactic)}</div>` : "";
+    lastTac = t.tactic;
+    return grp + `<div class="row" data-f="t:${i}" tabindex="0" aria-label="${esc(t.id)}: ${p}%">
+      <div class="name">${esc(t.id)} ${esc(t.name.replace(/^.*?: /, ""))}<small>${t.detected} of ${t.variants} variants</small></div>
+      <div class="ftrack"><i class="fill" style="width:${Math.max(p, 1)}%;--c:var(--${cls === "flat" ? "ink-3" : cls === "bad" ? "me" : cls})"></i></div>
+      <div class="val num">${p}% <span class="pill ${cls}">${STATUS[t.status][1]}</span></div></div>`;
+  }).join("");
+  return `<div class="head"><div><h1>Which simulated attacks would these rules catch?</h1>
+    <p class="sub">${S.attack_variants} benign attack simulations across ${S.techniques_simulated} ATT&CK techniques ran on a real Windows host with no admin rights and no Sysmon.
+    ${S.rules} Sigma rules were scored against the captured telemetry, plus ${S.benign_variants} everyday admin commands as false-positive bait.</p></div>
+    <span class="tag">${esc(M.run_id)}</span></div>
+  <div class="tiles">
+    <div class="card lift tile solid"><span class="lbl">Techniques fully covered ${info("tech")}</span><span class="big num">${S.techniques_covered}<small>/${S.techniques_simulated}</small></span><span class="note">${S.techniques_partial} partial, ${S.techniques_gap} gaps</span></div>
+    <div class="card lift tile"><span class="lbl">Attack variants detected ${info("variants")}</span><span class="big num">${pct(S.attack_variants_detected, S.attack_variants)}%</span><span class="pill ${S.attack_variants_detected === S.attack_variants ? "good" : "warn"}">${S.attack_variants_detected} of ${S.attack_variants}</span></div>
+    <div class="card lift tile"><span class="lbl">Benign commands alerting ${info("fp")}</span><span class="big num">${S.benign_variants_alerting}<small>/${S.benign_variants}</small></span><span class="pill ${S.benign_variants_alerting ? "bad" : "good"}">${S.rules_with_fp} noisy rules</span></div>
+    <div class="card lift tile"><span class="lbl">Full process capture ${info("capture")}</span><span class="big num">${capture}%</span><span class="pill flat">${S.processes_traced} processes traced</span></div>
+  </div>
+  <section class="card panel-card"><div class="row-head"><h2>Coverage by technique ${info("tech")}</h2>
+      <div class="legend"><span><i class="sw" style="--c:var(--good)"></i>All variants caught</span><span><i class="sw" style="--c:var(--warn)"></i>Some slipped</span><span><i class="sw" style="--c:var(--me)"></i>None caught</span></div></div>
+    <div class="fc">${rows}</div><p class="hint">Hover or tap a row to see each variant and the rules that fired.</p></section>`;
+}
+
+function matrix() {
+  const codes = DATA.rules.map(r => r.code);
+  const head = `<tr><th></th>${codes.map(c => `<th class="rc" data-f="r:${c}" tabindex="0"><span>${c}</span></th>`).join("")}<th></th></tr>`;
+  let body = "", last = null;
+  const order = DATA.techniques.map(t => t.id);
+  const att = DATA.variants.filter(v => v.kind === "attack").sort((a, b) => order.indexOf(a.technique) - order.indexOf(b.technique));
+  const ben = DATA.variants.filter(v => v.kind === "benign");
+  const row = (v, i) => {
+    const t = DATA.techniques.find(x => x.id === v.technique);
+    const cells = codes.map(c => {
+      const n = v.hits[c] || 0, own = RULE[c].techniques.includes(v.technique);
+      const cls = n ? (v.kind === "attack" ? "hit" : "fp") : "";
+      return `<td class="c ${cls} ${own ? "own" : ""}" data-f="c:${i}:${c}">${n || ""}</td>`;
+    }).join("");
+    const st = v.status !== "ok" ? `<span class="pill warn">${esc(v.status)}</span>` :
+      Object.keys(v.hits).length ? (v.kind === "attack" ? `<span class="pill good">caught</span>` : `<span class="pill bad">false positive</span>`) :
+      (v.kind === "attack" ? `<span class="pill bad">missed</span>` : `<span class="pill flat">quiet</span>`);
+    return `<tr><td class="lab">${esc(v.sim)}/${esc(v.variant)}<small>${esc(v.technique === "-" ? "" : v.technique)}</small></td>${cells}<td class="st">${st}</td></tr>`;
+  };
+  att.forEach(v => {
+    const i = DATA.variants.indexOf(v);
+    if (v.technique !== last) { const t = DATA.techniques.find(x => x.id === v.technique);
+      body += `<tr><td class="grp" colspan="${codes.length + 2}">${esc(v.technique)} ${esc(t ? t.name : "")}</td></tr>`; last = v.technique }
+    body += row(v, i);
+  });
+  body += `<tr><td class="grp" colspan="${codes.length + 2}">Benign baseline (false-positive bait)</td></tr>`;
+  ben.forEach(v => body += row(v, DATA.variants.indexOf(v)));
+  return `<div class="head"><div><h1>Coverage matrix</h1><p class="sub">Rows are simulation variants, columns are rules, numbers are matching events. Green on an attack row is a detection; red on a baseline row is a false positive.</p></div>
+    <div class="legend"><span><i class="sw" style="--c:var(--good)"></i>Detection</span><span><i class="sw" style="--c:var(--bad)"></i>False positive</span><span>${info("own")} outlined = rule tagged with this technique</span></div></div>
+    <section class="card panel-card solid-read"><div class="scroll"><table class="mx"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+    <p class="hint">Hover a column code for the rule, or a cell for the event it matched.</p></section>`;
+}
+
+function rules() {
+  const rows = DATA.rules.map(r => {
+    const rec = r.recall == null ? `<span class="pill flat">untested</span>` : `<span class="pill ${r.recall === 1 ? "good" : r.recall > 0 ? "warn" : "bad"}">${Math.round(100 * r.recall)}%</span> <span class="num note">${r.own_detected}/${r.own_variants}</span>`;
+    const pre = r.precision == null ? `<span class="pill flat">n/a</span>` : `<span class="pill ${r.precision === 1 ? "good" : "bad"}">${Math.round(100 * r.precision)}%</span>`;
+    return `<tr><td class="num" data-f="r:${r.code}" tabindex="0">${r.code}</td><td>${esc(r.title)}<br><span class="note">${esc(r.techniques.join(", "))} · ${esc(r.level)}</span></td>
+      <td>${rec}</td><td>${pre}</td><td class="n num">${r.tp.length}</td><td class="n num">${r.fp.length}</td></tr>`;
+  }).join("");
+  return `<div class="head"><div><h1>Rule quality</h1><p class="sub">Each rule scored on the variants of its own techniques (recall) and on whether it stays quiet during normal admin work (precision).</p></div>
+    <span class="tag">${S.rules} rules · ${S.rules_untested} untested</span></div>
+    <section class="card panel-card solid-read"><div class="scroll"><table><thead><tr><th>Code</th><th>Rule</th><th>Variant recall ${info("recall")}</th><th>Precision ${info("precision")}</th><th class="n">Attack hits</th><th class="n">Benign hits</th></tr></thead>
+    <tbody>${rows}</tbody></table></div></section>`;
+}
+
+function gaps() {
+  const missed = DATA.variants.filter(v => v.kind === "attack" && v.status === "ok" && !Object.keys(v.hits).length);
+  const fps = DATA.variants.filter(v => v.kind === "benign" && v.status === "ok" && Object.keys(v.hits).length);
+  const untested = DATA.rules.filter(r => r.recall == null);
+  const notok = DATA.variants.filter(v => v.status !== "ok");
+  const m = missed.map(v => `<div class="card m"><b>${esc(v.technique)} ${esc(v.sim)}/${esc(v.variant)}</b><br>${v.roots.map(c => `<code>${esc(c)}</code>`).join("<br>")}</div>`).join("") || `<p>None.</p>`;
+  const f = fps.map(v => `<div class="card m"><b>${esc(v.sim)}/${esc(v.variant)}</b> tripped ${Object.keys(v.hits).map(c => `<span class="pill bad" data-f="r:${c}" tabindex="0">${c}</span>`).join(" ")}<br>${Object.keys(v.hits).map(c => `<code>${esc(v.examples[c])}</code>`).join("<br>")}</div>`).join("") || `<p>None.</p>`;
+  return `<div class="head"><div><h1>Gaps and noise</h1><p class="sub">What a defender would fix next: attack variants no rule caught, rules that fire on normal work, and rules nothing tests.</p></div></div>
+    <div class="grid2">
+      <section class="card panel-card"><h2>Missed attack variants <span class="pill bad">${missed.length}</span></h2><div class="miss">${m}</div></section>
+      <section class="card panel-card"><h2>False positives on the baseline <span class="pill warn">${fps.length}</span></h2><div class="miss">${f}</div></section>
+    </div>
+    <div class="grid2">
+      <section class="card panel-card"><h2>Rules with no simulation behind them <span class="pill flat">${untested.length}</span></h2>
+        <ol class="steps">${untested.map(r => `<li>${esc(r.code)} ${esc(r.title)} (${esc(r.techniques.join(", "))})</li>`).join("") || "<li>None.</li>"}</ol></section>
+      <section class="card panel-card"><h2>Variants not scored <span class="pill flat">${notok.length}</span></h2>
+        <ol class="steps">${notok.map(v => `<li>${esc(v.key)}: ${esc(v.status)} ${esc(v.error || "")}</li>`).join("") || "<li>None. Every variant ran and exited 0.</li>"}</ol></section>
+    </div>`;
+}
+
+function run() {
+  const rows = DATA.variants.map(v => `<tr><td>${esc(v.key)}</td><td>${esc(v.kind)}</td><td>${esc(v.technique)}</td><td>${v.status === "ok" ? `<span class="pill good">ok</span>` : `<span class="pill warn">${esc(v.status)}</span>`}</td><td class="n num">${v.processes}</td><td class="n num">${v.events}</td><td class="n num">${v.duration_s.toFixed(2)}s</td></tr>`).join("");
+  return `<div class="head"><div><h1>How this run worked</h1><p class="sub">${esc(M.host.os)} · Python ${esc(M.host.python)} · admin: ${M.host.admin ? "yes" : "no"} · ${M.duration_s}s · detlab ${esc(M.detlab_version)}</p></div></div>
+    <div class="flow">
+      <div class="card"><b>Simulate</b>Each variant's commands start suspended inside a fresh Windows Job Object.</div>
+      <div class="card"><b>Trace</b>The job's completion port reports every new process; a listener reads image, command line, parent, user, integrity and version info.</div>
+      <div class="card"><b>Diff</b>File and registry snapshots before and after add Sysmon-shaped file and registry events.</div>
+      <div class="card"><b>Label</b>Every event carries the simulation and variant that made it. Ground truth for free.</div>
+      <div class="card"><b>Score</b>A from-scratch Sigma engine matches all rules; hits on attack rows are detections, hits on baseline rows are false positives.</div>
+    </div>
+    <section class="card panel-card solid-read"><div class="scroll"><table><thead><tr><th>Variant</th><th>Kind</th><th>Technique</th><th>Status</th><th class="n">Processes</th><th class="n">Events</th><th class="n">Time</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+
+const stage = document.getElementById("stage"), tip = document.getElementById("tip");
+document.getElementById("chip").textContent = `${M.run_id} · ${S.events} events`;
+const SEL = "[data-tip],[data-f]";
+let tipFor = null;
+function tipHTML(el) {
+  if (el.dataset.tip) return TIPS[el.dataset.tip] || "";
+  const [k, a, b] = (el.dataset.f || "").split(":");
+  if (k === "t") return techTip(DATA.techniques.filter(t => t.variants)[+a]);
+  if (k === "r") return ruleTip(RULE[a]);
+  if (k === "c") return cellTip(DATA.variants[+a], b);
+  return "";
+}
+function showTip(el) {
+  const html = tipHTML(el);
+  if (!html) return hideTip();
+  tipFor = el; tip.innerHTML = html; tip.classList.add("on");
+  const r = (el.classList.contains("row") ? el.querySelector(".ftrack") : el).getBoundingClientRect();
+  const t = tip.getBoundingClientRect(), pad = 12, vw = innerWidth, vh = innerHeight;
+  const left = Math.max(pad, Math.min(r.left + r.width / 2 - t.width / 2, vw - t.width - pad));
+  let top = r.top - t.height - 10;
+  if (top < pad) top = Math.min(r.bottom + 10, vh - t.height - pad);
+  tip.style.left = left + "px"; tip.style.top = Math.max(pad, top) + "px";
+}
+function hideTip() { tipFor = null; tip.classList.remove("on") }
+document.addEventListener("pointerover", e => {
+  if (e.pointerType !== "mouse") return;
+  const el = e.target.closest(SEL);
+  if (el && el !== tipFor) showTip(el); else if (!el && tipFor) hideTip();
+});
+document.addEventListener("pointerleave", hideTip);
+document.addEventListener("click", e => {
+  const el = e.target.closest(SEL);
+  if (el) { el === tipFor && e.pointerType !== "mouse" ? hideTip() : showTip(el) } else hideTip();
+});
+document.addEventListener("focusin", e => { const el = e.target.closest(SEL); if (el && e.target === el) showTip(el) });
+document.addEventListener("focusout", hideTip);
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip() });
+addEventListener("scroll", hideTip, {passive: true});
+addEventListener("resize", hideTip);
+
+const VIEWS = {overview, matrix, rules, gaps, run};
+let current = "overview";
+function show(name, keepHash) {
+  hideTip();
+  current = VIEWS[name] ? name : "overview";
+  stage.innerHTML = `<div class="view">${VIEWS[current]()}</div>`;
+  document.querySelectorAll(".dock button").forEach(b => b.dataset.view === current ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (!keepHash) { try { history.replaceState(null, "", "#" + current) } catch (_) {} scrollTo({top: 0}) }
+}
+document.querySelectorAll(".dock button").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+addEventListener("hashchange", () => show(location.hash.slice(1), true));
+show(location.hash.slice(1), true);
+</script>
+</body>
+</html>

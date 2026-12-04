@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+runs/
+
+# Working notes for the agent sessions that built this; not part of the project.
+task_plan.md
+findings.md
+progress.md
+HANDOFF.md

@@ -1,0 +1,17 @@
+title: Local account enumeration with net or net1
+id: 6814ee2c-cf62-4005-a15b-7a1c57ef1805
+status: experimental
+description: net user and net1 user, matched by path or by original file name.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1087.001]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_img:
+    - Image|endswith: ['\net.exe', '\net1.exe']
+    - OriginalFileName: ['net.exe', 'net1.exe']
+  sel_cli:
+    CommandLine|contains: ' user'
+  condition: all of sel_*
+falsepositives: [Helpdesk scripts]
+level: low

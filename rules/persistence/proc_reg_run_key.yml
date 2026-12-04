@@ -1,0 +1,17 @@
+title: Run key written with reg.exe
+id: 8887943d-9695-4556-b115-510d34912334
+status: experimental
+description: Command-line view of Run key persistence. Blind to PowerShell or API writes.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.persistence, attack.t1547.001]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_img:
+    - Image|endswith: '\reg.exe'
+    - OriginalFileName: 'reg.exe'
+  sel_cli:
+    CommandLine|contains|all: [' add ', '\CurrentVersion\Run']
+  condition: all of sel_*
+falsepositives: [Software installers]
+level: medium

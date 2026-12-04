@@ -1,0 +1,752 @@
+{
+  "run_id": "20261204-100603",
+  "detlab_version": "0.1.0",
+  "started": "2026-12-04T10:06:03",
+  "duration_s": 21.3,
+  "host": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.3",
+    "admin": false,
+    "collector": "job-object tracer + file/registry snapshots",
+    "redacted": true
+  },
+  "events": 111,
+  "variants": [
+    {
+      "sim_id": "ps-encoded",
+      "variant": "encodedcommand",
+      "technique": "T1059.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.344,
+      "error": null
+    },
+    {
+      "sim_id": "ps-encoded",
+      "variant": "enc",
+      "technique": "T1059.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.284,
+      "error": null
+    },
+    {
+      "sim_id": "ps-encoded",
+      "variant": "e",
+      "technique": "T1059.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.245,
+      "error": null
+    },
+    {
+      "sim_id": "ps-encoded",
+      "variant": "ec",
+      "technique": "T1059.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.236,
+      "error": null
+    },
+    {
+      "sim_id": "ps-encoded",
+      "variant": "slash-enc",
+      "technique": "T1059.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.244,
+      "error": null
+    },
+    {
+      "sim_id": "ps-encoded-iex",
+      "variant": "invoke-expression",
+      "technique": "T1027",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.732,
+      "error": null
+    },
+    {
+      "sim_id": "ps-encoded-iex",
+      "variant": "iex-alias",
+      "technique": "T1027",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.585,
+      "error": null
+    },
+    {
+      "sim_id": "whoami",
+      "variant": "plain",
+      "technique": "T1033",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.027,
+      "error": null
+    },
+    {
+      "sim_id": "whoami",
+      "variant": "all",
+      "technique": "T1033",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.04,
+      "error": null
+    },
+    {
+      "sim_id": "whoami",
+      "variant": "priv",
+      "technique": "T1033",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.028,
+      "error": null
+    },
+    {
+      "sim_id": "systeminfo",
+      "variant": "systeminfo",
+      "technique": "T1082",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 2.994,
+      "error": null
+    },
+    {
+      "sim_id": "systeminfo",
+      "variant": "ver-via-cmd",
+      "technique": "T1082",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.04,
+      "error": null
+    },
+    {
+      "sim_id": "netconfig",
+      "variant": "ipconfig-all",
+      "technique": "T1016",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.125,
+      "error": null
+    },
+    {
+      "sim_id": "netconfig",
+      "variant": "route-print",
+      "technique": "T1016",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.105,
+      "error": null
+    },
+    {
+      "sim_id": "process-list",
+      "variant": "tasklist",
+      "technique": "T1057",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.324,
+      "error": null
+    },
+    {
+      "sim_id": "process-list",
+      "variant": "tasklist-verbose",
+      "technique": "T1057",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 12.458,
+      "error": null
+    },
+    {
+      "sim_id": "local-users",
+      "variant": "net",
+      "technique": "T1087.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 3,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.048,
+      "error": null
+    },
+    {
+      "sim_id": "local-users",
+      "variant": "net1",
+      "technique": "T1087.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.022,
+      "error": null
+    },
+    {
+      "sim_id": "local-groups",
+      "variant": "net",
+      "technique": "T1069.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 3,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.035,
+      "error": null
+    },
+    {
+      "sim_id": "local-groups",
+      "variant": "net1",
+      "technique": "T1069.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.021,
+      "error": null
+    },
+    {
+      "sim_id": "local-groups",
+      "variant": "powershell",
+      "technique": "T1069.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.283,
+      "error": null
+    },
+    {
+      "sim_id": "dir-discovery",
+      "variant": "dir-recursive",
+      "technique": "T1083",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.031,
+      "error": null
+    },
+    {
+      "sim_id": "certutil-decode",
+      "variant": "dash",
+      "technique": "T1140",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.046,
+      "error": null
+    },
+    {
+      "sim_id": "certutil-decode",
+      "variant": "slash",
+      "technique": "T1140",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.04,
+      "error": null
+    },
+    {
+      "sim_id": "renamed-utility",
+      "variant": "as-svchost",
+      "technique": "T1036.003",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.086,
+      "error": null
+    },
+    {
+      "sim_id": "renamed-utility",
+      "variant": "as-random-name",
+      "technique": "T1036.003",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.25,
+      "error": null
+    },
+    {
+      "sim_id": "hidden-file",
+      "variant": "hidden",
+      "technique": "T1564.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.023,
+      "error": null
+    },
+    {
+      "sim_id": "hidden-file",
+      "variant": "hidden-system",
+      "technique": "T1564.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.026,
+      "error": null
+    },
+    {
+      "sim_id": "indirect-exec",
+      "variant": "forfiles",
+      "technique": "T1202",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 3,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.042,
+      "error": null
+    },
+    {
+      "sim_id": "file-deletion",
+      "variant": "del",
+      "technique": "T1070.004",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.033,
+      "error": null
+    },
+    {
+      "sim_id": "registry-modify",
+      "variant": "reg-add",
+      "technique": "T1112",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.023,
+      "error": null
+    },
+    {
+      "sim_id": "run-key",
+      "variant": "reg-exe",
+      "technique": "T1547.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.027,
+      "error": null
+    },
+    {
+      "sim_id": "run-key",
+      "variant": "runonce",
+      "technique": "T1547.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.025,
+      "error": null
+    },
+    {
+      "sim_id": "run-key",
+      "variant": "powershell",
+      "technique": "T1547.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.221,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "ps-get-date",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.272,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "ps-version",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.191,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "ps-encoding-param",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.225,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "cmd-echo",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.029,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "certutil-hash",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.039,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "certutil-encode",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.037,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "reg-settings",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.028,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "reg-query",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.027,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "attrib-readonly",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "processes": 4,
+      "partial": 0,
+      "events": 4,
+      "duration_s": 0.045,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "tasklist-filter",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.1,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "findstr",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.03,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "python",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.044,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "where",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.073,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "ping-localhost",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.036,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "hostname",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.026,
+      "error": null
+    }
+  ]
+}

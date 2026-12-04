@@ -1,0 +1,19 @@
+title: PowerShell encoded command (abbreviation-aware)
+id: b99a4453-b2db-44ac-97c5-f2b38eacdcf8
+status: experimental
+description: >
+  Final rule: any dash character, any abbreviation of -EncodedCommand (or -ec),
+  followed by a base64 blob. Tells the flag apart from -Encoding.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.execution, attack.t1059.001, attack.defense-evasion, attack.t1027]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_img:
+    - Image|endswith: ['\powershell.exe', '\pwsh.exe']
+    - OriginalFileName: ['PowerShell.EXE', 'pwsh.dll']
+  sel_cli:
+    CommandLine|re|i: '\s[-/\u2013\u2014\u2015](e|ec|en|enc|enco|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman|encodedcommand)\s+[a-z0-9+/=]{16,}'
+  condition: all of sel_*
+falsepositives: [Management tools that pass scripts encoded]
+level: medium

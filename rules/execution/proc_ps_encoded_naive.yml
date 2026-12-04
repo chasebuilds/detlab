@@ -1,0 +1,16 @@
+title: PowerShell EncodedCommand (naive, full flag only)
+id: 894d0685-c92c-43cb-bfb4-66caef208c54
+status: experimental
+description: >
+  First-draft rule that looks for the full -EncodedCommand flag. Kept in the set
+  on purpose: the variant tests show it misses the abbreviations PowerShell accepts.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.execution, attack.t1059.001, attack.defense-evasion, attack.t1027]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    CommandLine|contains: '-EncodedCommand'
+  condition: selection
+falsepositives: [Management tools that pass scripts encoded]
+level: medium

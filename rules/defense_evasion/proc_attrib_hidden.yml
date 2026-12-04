@@ -1,0 +1,17 @@
+title: File hidden with attrib +h
+id: 23336f8a-e80f-47b6-965f-b71e0486c893
+status: experimental
+description: attrib.exe setting the hidden attribute.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.defense-evasion, attack.t1564.001]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_img:
+    - Image|endswith: '\attrib.exe'
+    - OriginalFileName: 'ATTRIB.EXE'
+  sel_cli:
+    CommandLine|contains: ' +h'
+  condition: all of sel_*
+falsepositives: [Installers]
+level: low

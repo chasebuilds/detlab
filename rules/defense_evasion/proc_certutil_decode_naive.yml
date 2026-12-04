@@ -1,0 +1,15 @@
+title: Certutil decode (dash only)
+id: 772adb19-b8fd-4031-ba2d-be55b4f7b653
+status: experimental
+description: First draft. certutil also accepts /decode, which this misses.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.defense-evasion, attack.t1140]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    Image|endswith: '\certutil.exe'
+    CommandLine|contains: ' -decode'
+  condition: selection
+falsepositives: [Unknown]
+level: medium

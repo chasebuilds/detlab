@@ -1,0 +1,204 @@
+# detlab simulation catalog.
+#
+# Every simulation is benign: it reads local system information, encodes or
+# decodes text, or writes a harmless value that cleanup removes again. Nothing
+# touches the network beyond 127.0.0.1, nothing needs admin, and nothing
+# downloads or runs code from outside Windows itself.
+#
+# Placeholders: {lab} lab folder, {sys32} System32, {python} this interpreter,
+# {psenc:TEXT} TEXT as UTF-16LE base64 (PowerShell -EncodedCommand format).
+#
+# kind: attack = a technique the rules should catch.
+#       benign = normal admin activity; any rule hit here is a false positive.
+
+simulations:
+
+  # --- Execution ---------------------------------------------------------
+  - id: ps-encoded
+    technique: T1059.001
+    name: PowerShell with an encoded command
+    kind: attack
+    variants:
+      - {id: encodedcommand, steps: ["powershell.exe -NoProfile -NonInteractive -EncodedCommand {psenc:Write-Output detlab-sim}"]}
+      - {id: enc, steps: ["powershell.exe -NoProfile -NonInteractive -enc {psenc:Write-Output detlab-sim}"]}
+      - {id: e, steps: ["powershell.exe -NoProfile -NonInteractive -e {psenc:Write-Output detlab-sim}"]}
+      - {id: ec, steps: ["powershell.exe -NoProfile -NonInteractive -ec {psenc:Write-Output detlab-sim}"]}
+      - {id: slash-enc, steps: ["powershell.exe /NoProfile /NonInteractive /enc {psenc:Write-Output detlab-sim}"]}
+
+  - id: ps-encoded-iex
+    technique: T1027
+    name: Encoded PowerShell that hides Invoke-Expression
+    kind: attack
+    variants:
+      - {id: invoke-expression, steps: ["powershell.exe -NoProfile -NonInteractive -enc {psenc:Invoke-Expression 'Write-Output detlab-sim'}"]}
+      - {id: iex-alias, steps: ["powershell.exe -NoProfile -NonInteractive -enc {psenc:IEX 'Write-Output detlab-sim'}"]}
+
+  # --- Discovery ---------------------------------------------------------
+  - id: whoami
+    technique: T1033
+    name: Current user discovery
+    kind: attack
+    variants:
+      - {id: plain, steps: ["whoami.exe"]}
+      - {id: all, steps: ["whoami.exe /all"]}
+      - {id: priv, steps: ["whoami.exe /priv"]}
+
+  - id: systeminfo
+    technique: T1082
+    name: System information discovery
+    kind: attack
+    variants:
+      - {id: systeminfo, steps: ["systeminfo.exe"]}
+      - {id: ver-via-cmd, steps: ["cmd.exe /c ver"]}
+
+  - id: netconfig
+    technique: T1016
+    name: Network configuration discovery
+    kind: attack
+    variants:
+      - {id: ipconfig-all, steps: ["ipconfig.exe /all"]}
+      - {id: route-print, steps: ["route.exe print"]}
+
+  - id: process-list
+    technique: T1057
+    name: Process discovery
+    kind: attack
+    variants:
+      - {id: tasklist, steps: ["tasklist.exe"]}
+      - {id: tasklist-verbose, steps: ["tasklist.exe /v"]}
+
+  - id: local-users
+    technique: T1087.001
+    name: Local account discovery
+    kind: attack
+    variants:
+      - {id: net, steps: ["net.exe user"]}
+      - {id: net1, steps: ["net1.exe user"]}
+
+  - id: local-groups
+    technique: T1069.001
+    name: Local group discovery
+    kind: attack
+    variants:
+      - {id: net, steps: ["net.exe localgroup administrators"]}
+      - {id: net1, steps: ["net1.exe localgroup administrators"]}
+      - {id: powershell, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"Get-LocalGroupMember -SID S-1-5-32-544 | Out-Null\""]}
+
+  - id: dir-discovery
+    technique: T1083
+    name: File and directory discovery
+    kind: attack
+    variants:
+      - {id: dir-recursive, steps: ["cmd.exe /c dir /s /b \"{lab}\""]}
+
+  # --- Defense evasion ---------------------------------------------------
+  - id: certutil-decode
+    technique: T1140
+    name: Decode a file with certutil
+    kind: attack
+    prepare:
+      - write_file: {path: "{lab}\\payload.b64", text: "-----BEGIN CERTIFICATE-----\nZGV0bGFiIGJlbmlnbiBwYXlsb2Fk\n-----END CERTIFICATE-----\n"}
+    variants:
+      - {id: dash, steps: ["certutil.exe -decode \"{lab}\\payload.b64\" \"{lab}\\payload.txt\""]}
+      - {id: slash, steps: ["certutil.exe /decode \"{lab}\\payload.b64\" \"{lab}\\payload.txt\""]}
+    cleanup:
+      - delete: "{lab}\\payload.b64"
+      - delete: "{lab}\\payload.txt"
+
+  - id: renamed-utility
+    technique: T1036.003
+    name: Run a system utility under another name
+    kind: attack
+    variants:
+      - id: as-svchost
+        prepare: [{copy: {src: "{sys32}\\whoami.exe", dst: "{lab}\\svchost.exe"}}]
+        steps: ["\"{lab}\\svchost.exe\""]
+        cleanup: [{delete: "{lab}\\svchost.exe"}]
+      - id: as-random-name
+        prepare: [{copy: {src: "{sys32}\\whoami.exe", dst: "{lab}\\notmal.exe"}}]
+        steps: ["\"{lab}\\notmal.exe\""]
+        cleanup: [{delete: "{lab}\\notmal.exe"}]
+
+  - id: hidden-file
+    technique: T1564.001
+    name: Hide a file with attrib
+    kind: attack
+    prepare:
+      - write_file: {path: "{lab}\\hideme.txt", text: "detlab"}
+    variants:
+      - {id: hidden, steps: ["attrib.exe +h \"{lab}\\hideme.txt\""]}
+      - {id: hidden-system, steps: ["attrib.exe +s +h \"{lab}\\hideme.txt\""]}
+    cleanup:
+      - delete: "{lab}\\hideme.txt"
+
+  - id: indirect-exec
+    technique: T1202
+    name: Indirect command execution with forfiles
+    kind: attack
+    prepare:
+      - write_file: {path: "{lab}\\marker.txt", text: "detlab"}
+    variants:
+      - {id: forfiles, steps: ["forfiles.exe /p \"{lab}\" /m marker.txt /c \"cmd /c echo detlab-sim\""]}
+    cleanup:
+      - delete: "{lab}\\marker.txt"
+
+  - id: file-deletion
+    technique: T1070.004
+    name: Delete a file from the command line
+    kind: attack
+    prepare:
+      - write_file: {path: "{lab}\\evidence.log", text: "detlab"}
+    variants:
+      - {id: del, steps: ["cmd.exe /c del /f /q \"{lab}\\evidence.log\""]}
+    cleanup:
+      - delete: "{lab}\\evidence.log"
+
+  - id: registry-modify
+    technique: T1112
+    name: Write a policy-style registry value with reg.exe
+    kind: attack
+    variants:
+      - {id: reg-add, steps: ["reg.exe add HKCU\\Software\\detlab\\Policies /v DisableDetlabCanary /t REG_DWORD /d 1 /f"]}
+    cleanup:
+      - reg_delete_key: "Software\\detlab\\Policies"
+
+  # --- Persistence -------------------------------------------------------
+  - id: run-key
+    technique: T1547.001
+    name: Registry Run key (value removed by cleanup)
+    kind: attack
+    variants:
+      - {id: reg-exe, steps: ["reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f"]}
+      - {id: runonce, steps: ["reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f"]}
+      - {id: powershell, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name DetlabCanary -Value 'C:\\Windows\\System32\\cmd.exe /c exit'\""]}
+    cleanup:
+      - reg_delete_value: {key: "Software\\Microsoft\\Windows\\CurrentVersion\\Run", value: DetlabCanary}
+      - reg_delete_value: {key: "Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce", value: DetlabCanary}
+
+  # --- Benign baseline (false-positive bait) -----------------------------
+  - id: baseline-admin
+    technique: "-"
+    name: Everyday admin and developer activity
+    kind: benign
+    prepare:
+      - write_file: {path: "{lab}\\readme.txt", text: "detlab baseline file"}
+    variants:
+      - {id: ps-get-date, steps: ["powershell.exe -NoProfile -NonInteractive -Command Get-Date"]}
+      - {id: ps-version, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"$PSVersionTable.PSVersion.Major\""]}
+      - {id: ps-encoding-param, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"Get-Content -Encoding UTF8 '{lab}\\readme.txt'\""]}
+      - {id: cmd-echo, steps: ["cmd.exe /c echo hello"]}
+      - {id: certutil-hash, steps: ["certutil.exe -hashfile \"{lab}\\readme.txt\" SHA256"]}
+      - {id: certutil-encode, steps: ["certutil.exe -f -encode \"{lab}\\readme.txt\" \"{lab}\\readme.b64\""]}
+      - {id: reg-settings, steps: ["reg.exe add HKCU\\Software\\detlab\\Settings /v Theme /t REG_SZ /d dark /f"]}
+      - {id: reg-query, steps: ["reg.exe query \"HKCU\\Control Panel\\Desktop\" /v WallPaper"]}
+      - {id: attrib-readonly, steps: ["attrib.exe +r \"{lab}\\readme.txt\"", "attrib.exe -r \"{lab}\\readme.txt\""]}
+      - {id: tasklist-filter, steps: ["tasklist.exe /fi \"imagename eq explorer.exe\""]}
+      - {id: findstr, steps: ["findstr.exe /i detlab \"{lab}\\readme.txt\""]}
+      - {id: python, steps: ["\"{python}\" -c \"print('hello')\""]}
+      - {id: where, steps: ["where.exe notepad"]}
+      - {id: ping-localhost, steps: ["ping.exe -n 1 127.0.0.1"]}
+      - {id: hostname, steps: ["hostname.exe"]}
+    cleanup:
+      - delete: "{lab}\\readme.txt"
+      - delete: "{lab}\\readme.b64"
+      - reg_delete_key: "Software\\detlab\\Settings"

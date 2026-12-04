@@ -1,0 +1,15 @@
+title: Process listing with tasklist
+id: cca41a65-33b0-4fcf-889d-0d23718e687b
+status: experimental
+description: Any tasklist run. Expected to be noisy; the benign baseline shows how noisy.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1057]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    - Image|endswith: '\tasklist.exe'
+    - OriginalFileName: 'tasklist.exe'
+  condition: selection
+falsepositives: [Admin scripts that check whether a program is running]
+level: informational
