@@ -13,7 +13,10 @@ rules catch, which spellings of each technique slip past, and which rules fire o
 
 One live run on Windows 11 (build 26200), standard user, no Sysmon, Microsoft Defender on.
 Raw data, report and ATT&CK Navigator layer are in [`examples/sample-run/`](examples/sample-run/);
-open [`report.html`](examples/sample-run/report.html) in a browser.
+open [`report.html`](examples/sample-run/report.html) in a browser, or view the
+[hosted report](https://chasebuilds.github.io/detlab/) and the
+[coverage layer in ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/#layerURL=https%3A%2F%2Fchasebuilds.github.io%2Fdetlab%2Fnavigator_layer.json)
+(both built by the Pages workflow from the committed sample run).
 Every number below except wall time is asserted by [`tests/test_sample_run.py`](tests/test_sample_run.py).
 
 | Measure | Result |
