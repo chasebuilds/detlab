@@ -12,6 +12,7 @@ import ipaddress
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import datetime
 
 Predicate = Callable[[object], bool]
 
@@ -23,12 +24,25 @@ STRING_MODIFIERS = {"contains", "startswith", "endswith"}
 TRANSFORM_MODIFIERS = {"wide", "utf16le", "utf16be", "utf16", "base64", "base64offset", "windash"}
 REGEX_FLAGS = {"i": re.IGNORECASE, "m": re.MULTILINE, "s": re.DOTALL}
 NUMERIC_MODIFIERS = {"lt": "__lt__", "lte": "__le__", "gt": "__gt__", "gte": "__ge__"}
+# Time modifiers read the field as a timestamp and compare one part of it.
+TIME_MODIFIERS = {
+    "minute": lambda d: d.minute,
+    "hour": lambda d: d.hour,
+    "day": lambda d: d.day,
+    "week": lambda d: d.isocalendar()[1],
+    "month": lambda d: d.month,
+    "year": lambda d: d.year,
+}
+# Applied to the whole field item in rule.py, never to a single value.
+FIELD_MODIFIERS = {"all", "exists", "neq", "expand", "fieldref"}
 KNOWN_MODIFIERS = (
     STRING_MODIFIERS
     | TRANSFORM_MODIFIERS
     | set(REGEX_FLAGS)
     | set(NUMERIC_MODIFIERS)
-    | {"all", "re", "cidr", "exists", "cased", "fieldref"}
+    | set(TIME_MODIFIERS)
+    | FIELD_MODIFIERS
+    | {"re", "cidr", "cased"}
 )
 
 
@@ -188,6 +202,7 @@ def _check_combination(mods: set[str]) -> None:
         "cidr": set(),
         "exists": set(),
         **{m: set() for m in NUMERIC_MODIFIERS},
+        **{m: set() for m in TIME_MODIFIERS},
     }
     for mod, allowed in exclusive.items():
         if mod in mods:
@@ -195,6 +210,22 @@ def _check_combination(mods: set[str]) -> None:
             if extra:
                 raise SigmaValueError(f"{mod} cannot be combined with {', '.join(sorted(extra))}")
 
+
+def parse_timestamp(v: object) -> datetime | None:
+    """Sysmon UtcTime ("2026-12-04 15:28:18.123"), ISO 8601, or a datetime."""
+    if isinstance(v, datetime):
+        return v
+    if not isinstance(v, str) or not v:
+        return None
+    text = v.strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    # Python before 3.11 only takes 3 or 6 fraction digits; Windows writes 7.
+    text = re.sub(r"(\.\d{6})\d+", r"\1", text)
+    try:
+        return datetime.fromisoformat(text)
+    except ValueError:
+        return None
 
 
 def compile_value(value: object, modifiers: list[str]) -> Predicate:
@@ -206,11 +237,26 @@ def compile_value(value: object, modifiers: list[str]) -> Predicate:
     mods = set(modifiers)
     _check_combination(mods)
 
-    if "exists" in mods:
-        raise SigmaValueError("exists is handled at field level")
+    field_level = mods & (FIELD_MODIFIERS - {"all"})
+    if field_level:
+        raise SigmaValueError(f"{', '.join(sorted(field_level))} is handled at field level")
 
     if value is None:
         return lambda v: v is None or v == ""
+
+    time_part = [m for m in modifiers if m in TIME_MODIFIERS]
+    if time_part:
+        if len(time_part) > 1:
+            raise SigmaValueError("only one time modifier per value")
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise SigmaValueError(f"{time_part[0]} takes a whole number, got {value!r}")
+        part = TIME_MODIFIERS[time_part[0]]
+
+        def time_match(v: object) -> bool:
+            d = parse_timestamp(v)
+            return d is not None and part(d) == value
+
+        return time_match
 
     if "cidr" in mods:
         network = ipaddress.ip_network(str(value), strict=False)

@@ -181,6 +181,76 @@ class RuleTests(unittest.TestCase):
             with self.assertRaisesRegex(SigmaRuleError, "duplicate rule id"):
                 load_rules([d])
 
+    def test_neq_negates_the_whole_item(self):
+        r = compile_rule({"title": "t", "id": "x", "detection": {
+            "sel": {"Image|endswith": "\\whoami.exe", "ParentImage|endswith|neq": ["\\cmd.exe", "\\powershell.exe"]},
+            "condition": "sel"}})
+        self.assertTrue(r.matches({"Image": "C:\\w\\whoami.exe", "ParentImage": "C:\\x\\winword.exe"}))
+        self.assertFalse(r.matches({"Image": "C:\\w\\whoami.exe", "ParentImage": "C:\\w\\cmd.exe"}))
+        self.assertFalse(r.matches({"Image": "C:\\w\\whoami.exe", "ParentImage": "C:\\w\\POWERSHELL.EXE"}))
+
+    def test_neq_with_fieldref_and_numbers(self):
+        renamed = compile_rule({"title": "t", "id": "x", "detection": {
+            "sel": {"Image|fieldref|endswith|neq": "OriginalFileName"}, "condition": "sel"}})
+        self.assertTrue(renamed.matches({"Image": "C:\\x\\svchost.exe", "OriginalFileName": "whoami.exe"}))
+        self.assertFalse(renamed.matches({"Image": "C:\\x\\whoami.exe", "OriginalFileName": "whoami.exe"}))
+        port = compile_rule({"title": "t", "id": "y", "detection": {
+            "sel": {"DestinationPort|neq": [80, 443]}, "condition": "sel"}})
+        self.assertTrue(port.matches({"DestinationPort": 8080}))
+        self.assertFalse(port.matches({"DestinationPort": "443"}))
+
+    def test_time_modifiers(self):
+        def r(mod, value):
+            return compile_rule({"title": "t", "id": "x", "detection": {
+                "sel": {f"UtcTime|{mod}": value}, "condition": "sel"}})
+        ev = {"UtcTime": "2026-12-04 03:28:18.1234567"}
+        for mod, value in (("minute", 28), ("hour", 3), ("day", 4), ("week", 49), ("month", 12), ("year", 2026)):
+            with self.subTest(mod=mod):
+                self.assertTrue(r(mod, value).matches(ev))
+                self.assertFalse(r(mod, value + 1).matches(ev))
+        night = compile_rule({"title": "t", "id": "z", "detection": {
+            "sel": {"UtcTime|hour": [0, 1, 2, 3, 4]}, "condition": "sel"}})
+        self.assertTrue(night.matches(ev))
+        self.assertFalse(night.matches({"UtcTime": "2026-12-04T13:00:00Z"}))
+        self.assertFalse(night.matches({"UtcTime": "not a time"}))
+        with self.assertRaises(SigmaRuleError):
+            r("hour|gt", 3)
+        with self.assertRaises(SigmaRuleError):
+            r("hour", "3")
+
+    def test_expand_placeholders(self):
+        doc = {"title": "t", "id": "x", "detection": {
+            "sel": {"Image|expand|endswith": "\\%admin_tools%"}, "condition": "sel"}}
+        with self.assertRaisesRegex(SigmaRuleError, "admin_tools"):
+            compile_rule(doc)
+        r = compile_rule(doc, placeholders={"admin_tools": ["psexec.exe", "procdump.exe"]})
+        self.assertTrue(r.matches({"Image": "C:\\t\\PsExec.exe"}))
+        self.assertTrue(r.matches({"Image": "C:\\t\\procdump.exe"}))
+        self.assertFalse(r.matches({"Image": "C:\\t\\notepad.exe"}))
+        # Without |expand the percent signs are literal text.
+        literal = compile_rule({"title": "t", "id": "y", "detection": {
+            "sel": {"CommandLine|contains": "%TEMP%"}, "condition": "sel"}})
+        self.assertTrue(literal.matches({"CommandLine": "copy x %temp%\\y"}))
+
+    def test_expand_combinations_and_all(self):
+        r = compile_rule({"title": "t", "id": "x", "detection": {
+            "sel": {"CommandLine|expand|contains|all": ["%verb% ", "%obj%"]}, "condition": "sel"}},
+            placeholders={"verb": ["add", "set"], "obj": ["Run", "RunOnce"]})
+        self.assertTrue(r.matches({"CommandLine": "reg add HKCU\\...\\RunOnce"}))
+        self.assertFalse(r.matches({"CommandLine": "reg query HKCU\\...\\Run"}))
+
+    def test_field_modifier_misuse(self):
+        for key, value in (("A|all", "one"), ("A|contains|exists", True), ("A|contains|contains", "x"),
+                           ("A|expand|fieldref", "B")):
+            with self.subTest(key=key), self.assertRaises(SigmaRuleError):
+                compile_rule({"title": "t", "detection": {"sel": {key: value}, "condition": "sel"}},
+                             placeholders={"x": ["1"]})
+
+    def test_filters_and_correlations_are_refused_by_name(self):
+        for kind in ("filter", "correlation"):
+            with self.subTest(kind=kind), self.assertRaisesRegex(SigmaRuleError, f"{kind} rules are not supported"):
+                compile_rule({"title": "t", kind: {"rules": ["x"]}})
+
     def test_load_rule_rejects_multi_document(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "r.yml"

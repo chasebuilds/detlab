@@ -119,7 +119,9 @@ class ModifierTests(unittest.TestCase):
 
     def test_unknown_modifier_raises(self):
         with self.assertRaises(SigmaValueError):
-            compile_value("x", ["expand"])
+            compile_value("x", ["bogus"])
+        with self.assertRaises(SigmaValueError):
+            compile_value("x", ["expand"])  # field-level modifiers never reach a single value
 
     def test_unimplemented_combinations_raise(self):
         """Found in review: these used to apply only part of the chain, silently."""

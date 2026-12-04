@@ -98,20 +98,59 @@ def lookup(event: dict, name: str) -> object:
 # --- compiling a search identifier ---------------------------------------
 
 
-def _compile_field(key: str, raw: object) -> Matcher:
+PLACEHOLDER = re.compile(r"%(\w+)%")
+
+
+def expand_placeholders(value: object, placeholders: dict[str, list[str]], key: str) -> list[str]:
+    """Replace every %name% with each of its values (all combinations)."""
+    if not isinstance(value, str):
+        raise SigmaValueError(f"{key}: expand needs a string value")
+    out = [value]
+    for name in dict.fromkeys(PLACEHOLDER.findall(value)):
+        if name not in placeholders:
+            raise SigmaValueError(f"{key}: no values for placeholder %{name}% (pass them with --placeholders)")
+        out = [v.replace(f"%{name}%", str(rep)) for v in out for rep in placeholders[name]]
+    return out
+
+
+def _compile_field(key: str, raw: object, placeholders: dict[str, list[str]] | None = None) -> Matcher:
+    """One ``field|modifiers: values`` item. ``neq`` negates the whole item, as in pySigma."""
     name, *mods = key.split("|")
+    if "neq" not in mods:
+        return _field_item(key, name, mods, raw, placeholders or {})
+    inner = _field_item(key, name, [m for m in mods if m != "neq"], raw, placeholders or {})
+    return lambda e: not inner(e)
+
+
+def _field_item(key: str, name: str, mods: list[str], raw: object, placeholders: dict) -> Matcher:
     values = raw if isinstance(raw, list) else [raw]
     if not values:
         raise SigmaValueError(f"{key}: empty value list")
+    if len(mods) != len(set(mods)):
+        raise SigmaValueError(f"{key}: repeated modifier")
 
     if "exists" in mods:
+        if len(mods) != 1:
+            raise SigmaValueError(f"{key}: exists takes no other modifier")
         if len(values) != 1 or not isinstance(values[0], bool):
             raise SigmaValueError(f"{key}: exists takes true or false")
         want = values[0]
         return lambda e: (lookup(e, name) is not _MISSING) == want
 
     use_all = "all" in mods
+    if use_all and len(values) == 1:
+        # Spec: "Single item values are not allowed to have an all modifier".
+        raise SigmaValueError(f"{key}: all needs more than one value")
     mods = [m for m in mods if m != "all"]
+
+    if "expand" in mods:
+        if "fieldref" in mods:
+            raise SigmaValueError(f"{key}: expand cannot be combined with fieldref")
+        mods = [m for m in mods if m != "expand"]
+        groups = [[compile_value(x, mods) for x in expand_placeholders(v, placeholders, key)] for v in values]
+        # Each original value matches if any of its expansions does.
+        value_preds = [lambda v, g=g: any(p(v) for p in g) for g in groups]
+        return _combine(name, value_preds, use_all)
 
     if "fieldref" in mods:
         position = [m for m in mods if m in ("contains", "startswith", "endswith")]
@@ -141,8 +180,10 @@ def _compile_field(key: str, raw: object) -> Matcher:
         preds = [ref_pred(str(v)) for v in values]
         return (lambda e: all(p(e) for p in preds)) if use_all else (lambda e: any(p(e) for p in preds))
 
-    value_preds = [compile_value(v, mods) for v in values]
+    return _combine(name, [compile_value(v, mods) for v in values], use_all)
 
+
+def _combine(name: str, value_preds: list, use_all: bool) -> Matcher:
     if name == "":  # "|mod" key: keyword search with modifiers
         def kw(e: dict, p) -> bool:
             return any(p(v) for v in e.values() if not isinstance(v, (dict, list)))
@@ -162,8 +203,8 @@ def _compile_field(key: str, raw: object) -> Matcher:
     return field_match
 
 
-def _compile_map(mapping: dict) -> Matcher:
-    parts = [_compile_field(str(k), v) for k, v in mapping.items()]
+def _compile_map(mapping: dict, placeholders: dict | None = None) -> Matcher:
+    parts = [_compile_field(str(k), v, placeholders) for k, v in mapping.items()]
     return lambda e: all(p(e) for p in parts)
 
 
@@ -183,14 +224,14 @@ def _compile_keywords(words: list) -> Matcher:
     return kw
 
 
-def compile_search(body: object) -> Matcher:
+def compile_search(body: object, placeholders: dict | None = None) -> Matcher:
     if isinstance(body, dict):
-        return _compile_map(body)
+        return _compile_map(body, placeholders)
     if isinstance(body, list):
         if not body:
             raise SigmaValueError("empty search list")
         if all(isinstance(x, dict) for x in body):
-            maps = [_compile_map(x) for x in body]
+            maps = [_compile_map(x, placeholders) for x in body]
             return lambda e: any(m(e) for m in maps)
         if any(isinstance(x, (dict, list)) for x in body):
             raise SigmaValueError("search list mixes maps and keywords")
@@ -203,15 +244,18 @@ def compile_search(body: object) -> Matcher:
 # --- rules ----------------------------------------------------------------
 
 
-def compile_rule(doc: dict, path: str = "") -> SigmaRule:
+def compile_rule(doc: dict, path: str = "", placeholders: dict[str, list[str]] | None = None) -> SigmaRule:
     where = path or doc.get("title", "<rule>")
+    for kind in ("correlation", "filter"):
+        if kind in doc and "detection" not in doc:
+            raise SigmaRuleError(f"{where}: Sigma {kind} rules are not supported")
     try:
         detection = doc["detection"]
         cond = detection.get("condition")
         if cond is None:
             raise SigmaRuleError("detection has no condition")
         searches = {
-            name: compile_search(body)
+            name: compile_search(body, placeholders)
             for name, body in detection.items()
             if name not in ("condition", "timeframe")
         }
@@ -252,20 +296,20 @@ def compile_rule(doc: dict, path: str = "") -> SigmaRule:
     )
 
 
-def load_rule(path: str | Path) -> SigmaRule:
+def load_rule(path: str | Path, placeholders: dict[str, list[str]] | None = None) -> SigmaRule:
     path = Path(path)
     docs = [d for d in yaml.safe_load_all(path.read_text(encoding="utf-8")) if d]
     if len(docs) != 1:
         raise SigmaRuleError(f"{path}: expected one YAML document, found {len(docs)}")
-    return compile_rule(docs[0], str(path))
+    return compile_rule(docs[0], str(path), placeholders)
 
 
-def load_rules(paths: Iterable[str | Path]) -> list[SigmaRule]:
+def load_rules(paths: Iterable[str | Path], placeholders: dict[str, list[str]] | None = None) -> list[SigmaRule]:
     rules: list[SigmaRule] = []
     for p in paths:
         p = Path(p)
         files = sorted([*p.rglob("*.yml"), *p.rglob("*.yaml")]) if p.is_dir() else [p]
-        rules.extend(load_rule(f) for f in files)
+        rules.extend(load_rule(f, placeholders) for f in files)
     seen: dict[str, str] = {}
     for r in rules:
         if r.key in seen:
