@@ -44,6 +44,7 @@ class ProcInfo:
     sid: str | None = None
     integrity: str | None = None
     version: dict = field(default_factory=dict)
+    version_error: str | None = None
     exit_code: int | None = None
     partial: bool = False
     handle: int | None = None
@@ -59,9 +60,19 @@ class ProcInfo:
         self.ppid = w.parent_pid(h)
         self.create_time = w.creation_time(h)
         self.user, self.sid, self.integrity = w.token_user_and_integrity(h)
-        if self.image:
-            self.version = w.version_info(self.image)
+        # The PE version resource is read later, from the file, in read_version():
+        # it does not need the live process and must not slow this listener down.
         self.partial = self.cmdline is None or self.image is None
+
+
+    def read_version(self) -> None:
+        """Fill ``version`` from the image file; on failure keep the reason instead of a silent blank."""
+        if not self.image:
+            return
+        try:
+            self.version = w.version_info(self.image)
+        except OSError as exc:
+            self.version, self.version_error = {}, f"winerror {exc.errno}"
 
 
 @dataclass
@@ -149,6 +160,7 @@ class JobTracer:
             for p in order:
                 if p.handle:
                     p.exit_code = w.exit_code(p.handle)
+                p.read_version()
             return TraceResult(
                 command_line=command_line,
                 root_pid=pi.dwProcessId,

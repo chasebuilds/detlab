@@ -103,6 +103,7 @@ def process_events(trace, cwd: str, me: dict) -> list[dict]:
             "ParentUser": puser,
             "detlab_root": p.pid == trace.root_pid,
             "detlab_capture": "partial" if p.partial else "full",
+            "detlab_version_error": p.version_error,
             "detlab_exit_code": p.exit_code,
         })
     return events

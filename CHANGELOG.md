@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Collector fix: a failed version-resource read (seen on a PC with under 1 GB free RAM) was cached as an
+  empty result for that path, so every later process from the same binary lost its version fields. Now
+  transient failures are retried, failures are never cached, the read happens after the trace instead of
+  in the listener thread, and the reason is kept as `detlab_version_error`.
 - Collector: named NTFS streams are snapshotted too and reported as Sysmon event 15
   (`create_stream_hash`) with `TargetFilename` set to `path:stream`.
 - 4 more techniques, 10 attack variants: command obfuscation in cmd.exe (T1027.010), alternate data

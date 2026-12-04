@@ -23,6 +23,70 @@ from detlab.runner import LabRunner  # noqa: E402
 SYS32 = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32")
 
 
+class VersionInfoTests(unittest.TestCase):
+    """Regression: under memory pressure GetFileVersionInfo* failed once, the empty result was cached
+    per path, and every later whoami.exe in the process came back with no version data."""
+
+    WHOAMI = os.path.join(SYS32, "whoami.exe")
+
+    def setUp(self):
+        self._real = win32._read_version_resource
+        win32._version_cache.pop(self.WHOAMI, None)
+
+    def tearDown(self):
+        win32._read_version_resource = self._real
+        win32._version_cache.pop(self.WHOAMI, None)
+
+    def _flaky(self, failures, errno=8):
+        calls = []
+
+        def fake(path):
+            calls.append(path)
+            if len(calls) <= failures:
+                raise win32.VersionInfoError(errno, "injected")
+            return self._real(path)
+
+        win32._read_version_resource = fake
+        return calls
+
+    def test_transient_failure_is_retried(self):
+        calls = self._flaky(2)
+        self.assertEqual(win32.version_info(self.WHOAMI).get("OriginalFileName"), "whoami.exe")
+        self.assertEqual(len(calls), 3)
+
+    def test_failure_is_raised_and_never_cached(self):
+        calls = self._flaky(99)
+        with self.assertRaises(win32.VersionInfoError):
+            win32.version_info(self.WHOAMI)
+        self.assertEqual(len(calls), 1 + len(win32.VERSION_RETRY_DELAYS))
+        self.assertNotIn(self.WHOAMI, win32._version_cache)
+        win32._read_version_resource = self._real
+        self.assertEqual(win32.version_info(self.WHOAMI).get("OriginalFileName"), "whoami.exe")
+
+    def test_permanent_error_fails_fast(self):
+        calls = self._flaky(99, errno=2)
+        with self.assertRaises(win32.VersionInfoError):
+            win32.version_info(self.WHOAMI)
+        self.assertEqual(len(calls), 1)
+
+    def test_file_without_resource_is_empty_not_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "plain.exe")
+            Path(f).write_text("not a PE file", encoding="ascii")
+            self.assertEqual(win32.version_info(f), {})
+            self.assertIn(f, win32._version_cache)
+            win32._version_cache.pop(f, None)
+
+    def test_procinfo_records_the_reason(self):
+        from detlab.collector.jobtrace import ProcInfo
+
+        self._flaky(99)
+        p = ProcInfo(pid=1, seen_at=0.0, image=self.WHOAMI)
+        p.read_version()
+        self.assertEqual(p.version, {})
+        self.assertEqual(p.version_error, "winerror 8")
+
+
 class JobTracerTests(unittest.TestCase):
     def test_process_tree_with_parent_links(self):
         r = JobTracer(30).run(r"cmd.exe /c whoami & hostname")
@@ -36,7 +100,8 @@ class JobTracerTests(unittest.TestCase):
         self.assertEqual(root.ppid, os.getpid())
         self.assertEqual(by_name["whoami.exe"].ppid, root.pid)
         self.assertEqual(root.cmdline, r"cmd.exe /c whoami & hostname")
-        self.assertEqual(by_name["whoami.exe"].version.get("OriginalFileName"), "whoami.exe")
+        who = by_name["whoami.exe"]
+        self.assertEqual(who.version.get("OriginalFileName"), "whoami.exe", f"version_error={who.version_error}")
         self.assertIn(root.integrity, ("Medium", "High", "System"))
         self.assertTrue(root.user and "\\" in root.user)
 

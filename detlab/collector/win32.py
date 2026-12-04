@@ -9,6 +9,7 @@ from __future__ import annotations
 import ctypes
 import os
 import sys
+import time
 from ctypes import wintypes as wt
 
 if sys.platform != "win32":  # pragma: no cover - imported only on Windows
@@ -293,32 +294,71 @@ def token_user_and_integrity(h: int) -> tuple[str | None, str | None, str | None
 
 _version_cache: dict[str, dict] = {}
 
+# The file has no version resource at all: a real, final answer, safe to cache.
+NO_VERSION_RESOURCE = {1812, 1813}  # ERROR_RESOURCE_DATA_NOT_FOUND, ERROR_RESOURCE_TYPE_NOT_FOUND
+# Failures that another attempt cannot fix: file or path gone, access denied, not a PE image.
+PERMANENT_VERSION_ERRORS = {2, 3, 5, 193}
+VERSION_RETRY_DELAYS = (0.02, 0.05, 0.1, 0.25)
+
+
+class VersionInfoError(OSError):
+    """Reading the version resource failed for a reason other than "there is none"."""
+
+
+def _read_version_resource(path: str) -> dict | None:
+    """The resource strings, ``None`` if the file has none; raises VersionInfoError otherwise."""
+    size = version.GetFileVersionInfoSizeExW(FILE_VER_GET_NEUTRAL, path, None)
+    if not size:
+        err = ctypes.get_last_error()
+        if err in NO_VERSION_RESOURCE:
+            return None
+        raise VersionInfoError(err, f"GetFileVersionInfoSizeExW failed for {path}")
+    buf = ctypes.create_string_buffer(size)
+    if not version.GetFileVersionInfoExW(FILE_VER_GET_NEUTRAL, path, 0, size, buf):
+        raise VersionInfoError(ctypes.get_last_error(), f"GetFileVersionInfoExW failed for {path}")
+    out: dict = {}
+    ptr, length = ctypes.c_void_p(), wt.UINT()
+    langs = []
+    if version.VerQueryValueW(buf, "\\VarFileInfo\\Translation", ctypes.byref(ptr), ctypes.byref(length)):
+        arr = (wt.WORD * (length.value // 2)).from_address(ptr.value)
+        langs = [(arr[i], arr[i + 1]) for i in range(0, len(arr), 2)]
+    langs += [(0x0409, 0x04B0), (0x0409, 0x04E4)]
+    fields = {"OriginalFileName": "OriginalFilename", "Description": "FileDescription",
+              "Product": "ProductName", "Company": "CompanyName", "FileVersion": "FileVersion"}
+    for key, res in fields.items():
+        for lang, cp in langs:
+            q = f"\\StringFileInfo\\{lang:04x}{cp:04x}\\{res}"
+            if version.VerQueryValueW(buf, q, ctypes.byref(ptr), ctypes.byref(length)) and length.value:
+                out[key] = ctypes.wstring_at(ptr.value, length.value).rstrip("\x00")
+                break
+    return out
+
 
 def version_info(path: str) -> dict:
-    """OriginalFileName, Description, Product, Company, FileVersion from the PE resource."""
+    """OriginalFileName, Description, Product, Company, FileVersion from the PE resource.
+
+    The resource is read from the file on disk, so a process that has already
+    exited does not matter. Under memory pressure the read itself can fail;
+    that is retried, and a failure is never cached (an earlier version cached
+    the empty result, so one transient failure blanked every later lookup of
+    the same binary). Raises VersionInfoError when every attempt fails.
+    """
     if path in _version_cache:
         return _version_cache[path]
-    out: dict = {}
-    size = version.GetFileVersionInfoSizeExW(FILE_VER_GET_NEUTRAL, path, None)
-    if size:
-        buf = ctypes.create_string_buffer(size)
-        if version.GetFileVersionInfoExW(FILE_VER_GET_NEUTRAL, path, 0, size, buf):
-            ptr, length = ctypes.c_void_p(), wt.UINT()
-            langs = []
-            if version.VerQueryValueW(buf, "\\VarFileInfo\\Translation", ctypes.byref(ptr), ctypes.byref(length)):
-                arr = (wt.WORD * (length.value // 2)).from_address(ptr.value)
-                langs = [(arr[i], arr[i + 1]) for i in range(0, len(arr), 2)]
-            langs += [(0x0409, 0x04B0), (0x0409, 0x04E4)]
-            fields = {"OriginalFileName": "OriginalFilename", "Description": "FileDescription",
-                      "Product": "ProductName", "Company": "CompanyName", "FileVersion": "FileVersion"}
-            for key, res in fields.items():
-                for lang, cp in langs:
-                    q = f"\\StringFileInfo\\{lang:04x}{cp:04x}\\{res}"
-                    if version.VerQueryValueW(buf, q, ctypes.byref(ptr), ctypes.byref(length)) and length.value:
-                        out[key] = ctypes.wstring_at(ptr.value, length.value).rstrip("\x00")
-                        break
-    _version_cache[path] = out
-    return out
+    last: VersionInfoError | None = None
+    for delay in (0.0, *VERSION_RETRY_DELAYS):
+        if delay:
+            time.sleep(delay)
+        try:
+            out = _read_version_resource(path)
+        except VersionInfoError as exc:
+            last = exc
+            if exc.errno in PERMANENT_VERSION_ERRORS:
+                break
+            continue
+        _version_cache[path] = out or {}
+        return _version_cache[path]
+    raise last  # type: ignore[misc]
 
 
 kernel32.GetCommandLineW.restype = wt.LPCWSTR
