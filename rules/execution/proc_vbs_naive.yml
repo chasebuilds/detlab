@@ -1,0 +1,17 @@
+title: Script host runs a .vbs file (naive, extension only)
+id: cb3659d8-0672-4b60-882b-e9375b27ec96
+status: experimental
+description: >
+  First draft. Keys on the .vbs extension, so a script with any other extension run with
+  //E:vbscript is missed. Kept to show that gap next to the path-based rule.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.execution, attack.t1059.005]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    Image|endswith: ['\cscript.exe', '\wscript.exe']
+    CommandLine|contains: '.vbs'
+  condition: selection
+falsepositives: [Logon scripts]
+level: low

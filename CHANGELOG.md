@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Collector: named NTFS streams are snapshotted too and reported as Sysmon event 15
+  (`create_stream_hash`) with `TargetFilename` set to `path:stream`.
+- 4 more techniques, 10 attack variants: command obfuscation in cmd.exe (T1027.010), alternate data
+  streams (T1564.004), icacls grants to Everyone (T1222.001), VBScript from a user folder (T1059.005).
+  Baseline gains a Mark of the Web stream and `net config workstation`.
+- 5 more rules (33 in all). Sample run: 21 techniques covered, 4 partial, 2 gaps; 58 of 64 attack
+  variants detected; 3 of 18 benign commands alert.
+- `lint` checks rule metadata against the Sigma specification: status values, `YYYY-MM-DD` dates,
+  version 4 UUID ids, tag character set, duplicate tags, title and description length, file names.
+- Safety test fix: it now ignores `.exe` when looking for banned commands, so `net.exe use` cannot
+  slip past the `net use` check (the baseline used it; replaced with `net config workstation`).
+
 ## v0.1.0 (2026-12-04)
 
 First release.

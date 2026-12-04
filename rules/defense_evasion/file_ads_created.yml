@@ -1,0 +1,18 @@
+title: Named data stream written to a file
+id: af3f2004-864e-4bc9-aec9-cf69b9a6884b
+status: experimental
+description: >
+  Any new alternate data stream (Sysmon event 15), whichever tool wrote it. Zone.Identifier is
+  the Mark of the Web that browsers and mail clients attach to downloads, so it is filtered out.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.defense-evasion, attack.t1564.004]
+logsource: {product: windows, category: create_stream_hash}
+detection:
+  selection:
+    TargetFilename|re: ':[^\\:]+$'
+  filter_motw:
+    TargetFilename|endswith: [':Zone.Identifier', ':SmartScreen']
+  condition: selection and not filter_motw
+falsepositives: [Backup and sync tools that store metadata in streams]
+level: medium

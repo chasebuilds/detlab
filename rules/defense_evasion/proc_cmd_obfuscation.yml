@@ -1,0 +1,22 @@
+title: Obfuscated command in cmd.exe
+id: e9c45ffc-8921-438e-a2a9-7c366a58060a
+status: experimental
+description: >
+  Three tricks that cmd.exe strips before it runs a command: a caret inside a word (who^ami),
+  variable substring expansion (%v:~1,6%) and quotes inside a word (w"h"oami). The child process
+  is often an ordinary binary, so this rule looks at the cmd.exe command line itself.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.defense-evasion, attack.t1027.010]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection_img:
+    - Image|endswith: '\cmd.exe'
+    - OriginalFileName: 'Cmd.Exe'
+  selection_trick:
+    - CommandLine|re: '\w\^\w'
+    - CommandLine|re: '%[^%\s]+:~-?\d+(,-?\d+)?%'
+    - CommandLine|re: '[A-Za-z]"[A-Za-z]+"[A-Za-z]'
+  condition: all of selection_*
+falsepositives: [Batch files that escape special characters inside words]
+level: medium

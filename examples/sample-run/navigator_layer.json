@@ -25,6 +25,13 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1059.005",
+      "tactic": "execution",
+      "score": 100,
+      "comment": "3/3 variants detected; rules: 34336f74-4258-478e-b44b-092bf56a52ea, cb3659d8-0672-4b60-882b-e9375b27ec96",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1547.001",
       "tactic": "persistence",
       "score": 100,
@@ -36,6 +43,13 @@
       "tactic": "defense-evasion",
       "score": 100,
       "comment": "2/2 variants detected; rules: 014bc8e9-0dc2-4b2b-9b08-fdc41aa62cc0, 3915e961-e9aa-4399-b816-3e31dcb69721, 894d0685-c92c-43cb-bfb4-66caef208c54, b99a4453-b2db-44ac-97c5-f2b38eacdcf8",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1027.010",
+      "tactic": "defense-evasion",
+      "score": 100,
+      "comment": "3/3 variants detected; rules: e9c45ffc-8921-438e-a2a9-7c366a58060a",
       "enabled": true
     },
     {
@@ -74,10 +88,24 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1222.001",
+      "tactic": "defense-evasion",
+      "score": 100,
+      "comment": "2/2 variants detected; rules: 67b15f8d-3085-496f-a66f-a78b0d909f7a",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1564.001",
       "tactic": "defense-evasion",
       "score": 100,
       "comment": "2/2 variants detected; rules: 23336f8a-e80f-47b6-965f-b71e0486c893",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1564.004",
+      "tactic": "defense-evasion",
+      "score": 100,
+      "comment": "2/2 variants detected; rules: af3f2004-864e-4bc9-aec9-cf69b9a6884b",
       "enabled": true
     },
     {

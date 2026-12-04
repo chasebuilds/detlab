@@ -29,9 +29,9 @@ class SampleRunTests(unittest.TestCase):
     def test_headline_numbers(self):
         s = self.card.summary
         self.assertEqual((s["techniques_simulated"], s["techniques_covered"], s["techniques_partial"], s["techniques_gap"]),
-                         (23, 17, 4, 2))
-        self.assertEqual((s["attack_variants_detected"], s["attack_variants"]), (48, 54))
-        self.assertEqual((s["benign_variants_alerting"], s["benign_variants"]), (3, 17))
+                         (27, 21, 4, 2))
+        self.assertEqual((s["attack_variants_detected"], s["attack_variants"]), (58, 64))
+        self.assertEqual((s["benign_variants_alerting"], s["benign_variants"]), (3, 18))
         self.assertEqual(s["partial_captures"], 0)
         self.assertEqual(s["variants_not_scored"], 0)
         self.assertFalse(self.manifest["host"]["admin"])
@@ -49,7 +49,7 @@ class SampleRunTests(unittest.TestCase):
             with self.subTest(variant=v.key):
                 self.assertTrue(own, f"only off-technique rules: {list(v.rule_hits)}")
             checked += 1
-        self.assertEqual(checked, 48)
+        self.assertEqual(checked, 58)
 
     def test_powershell_rule_progression(self):
         """Naive misses abbreviations; broad catches all but fires on -Encoding; precise does both."""
@@ -86,8 +86,8 @@ class SampleRunTests(unittest.TestCase):
         ])
 
     def test_new_baseline_commands_stay_quiet(self):
-        """A one-service sc query and net use look like discovery but must not alert."""
-        for key in ("baseline-admin/sc-query-one", "baseline-admin/net-use"):
+        """A one-service sc query, net config and a Mark of the Web stream look suspicious but must not alert."""
+        for key in ("baseline-admin/sc-query-one", "baseline-admin/net-config", "baseline-admin/mark-of-the-web"):
             self.assertEqual(self.variants[key].rule_hits, {}, key)
 
     def test_neq_rule_in_the_wild(self):
@@ -107,6 +107,34 @@ class SampleRunTests(unittest.TestCase):
         for key in cmdlet_variants:
             with self.subTest(variant=key):
                 self.assertFalse(any(key in r.tp_variants for r in others))
+
+    def test_stream_events_see_ads_whichever_tool_wrote_it(self):
+        """Event 15 from the stream snapshot catches cmd and PowerShell alike; Zone.Identifier is filtered."""
+        rule = self.by_title["Named data stream written to a file"]
+        self.assertEqual(sorted(rule.tp_variants), ["ads/cmd-echo", "ads/powershell-stream"])
+        self.assertEqual(rule.fp_variants, [])
+        motw = [r for r in self.records if r.label and r.label.variant == "mark-of-the-web" and r.event["EventID"] == 15]
+        self.assertEqual(len(motw), 1)
+        self.assertTrue(motw[0].event["TargetFilename"].endswith(":Zone.Identifier"))
+
+    def test_obfuscated_cmd_still_starts_plain_whoami(self):
+        """cmd strips the tricks: the image rule sees whoami, the obfuscation rule sees the cmd line."""
+        who = self.by_title["Whoami execution"]
+        obf = self.by_title["Obfuscated command in cmd.exe"]
+        keys = ["cmd-obfuscation/caret", "cmd-obfuscation/env-substring", "cmd-obfuscation/quote-split"]
+        self.assertTrue(all(k in who.tp_variants for k in keys))
+        self.assertEqual(sorted(obf.tp_variants), keys)
+        self.assertEqual(obf.fp_variants, [])
+
+    def test_extension_rule_misses_forced_engine(self):
+        naive = self.by_title["Script host runs a .vbs file (naive, extension only)"]
+        path = self.by_title["Script host runs a script from a user-writable folder"]
+        self.assertEqual(sorted(naive.tp_variants), ["vbscript/cscript", "vbscript/wscript-batch"])
+        self.assertEqual(sorted(path.tp_variants), ["vbscript/cscript", "vbscript/forced-engine", "vbscript/wscript-batch"])
+
+    def test_icacls_rule_reads_the_sid_spelling(self):
+        rule = self.by_title["icacls grants access to Everyone or Authenticated Users"]
+        self.assertEqual(sorted(rule.tp_variants), ["permissions/everyone-name", "permissions/everyone-sid"])
 
 
 if __name__ == "__main__":

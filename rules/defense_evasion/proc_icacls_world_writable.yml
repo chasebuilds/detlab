@@ -1,0 +1,22 @@
+title: icacls grants access to Everyone or Authenticated Users
+id: 67b15f8d-3085-496f-a66f-a78b0d909f7a
+status: experimental
+description: >
+  Matches the group names and their well-known SIDs (*S-1-1-0 Everyone, *S-1-5-11 Authenticated
+  Users), so the SID spelling does not slip past. Localized group names (Jeder, Tout le monde)
+  are not covered.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.defense-evasion, attack.t1222.001]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection_img:
+    - Image|endswith: '\icacls.exe'
+    - OriginalFileName: 'iCACLS.EXE'
+  selection_grant:
+    CommandLine|windash|contains: ' -grant'
+  selection_who:
+    CommandLine|contains: ['Everyone:', '*S-1-1-0:', 'Authenticated Users:', '*S-1-5-11:']
+  condition: all of selection_*
+falsepositives: [Setup scripts for shared folders]
+level: medium

@@ -1,8 +1,8 @@
 {
-  "run_id": "20261204-104236",
+  "run_id": "20261204-105640",
   "detlab_version": "0.1.0",
-  "started": "2026-12-04T10:42:36",
-  "duration_s": 28.75,
+  "started": "2026-12-04T10:56:40",
+  "duration_s": 65.88,
   "host": {
     "os": "Windows-11-10.0.26200-SP0",
     "python": "3.14.3",
@@ -10,7 +10,7 @@
     "collector": "job-object tracer + file/registry snapshots",
     "redacted": true
   },
-  "events": 159,
+  "events": 190,
   "variants": [
     {
       "sim_id": "ps-encoded",
@@ -24,7 +24,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.239,
+      "duration_s": 0.278,
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.229,
+      "duration_s": 0.312,
       "error": null
     },
     {
@@ -54,7 +54,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.237,
+      "duration_s": 0.329,
       "error": null
     },
     {
@@ -69,7 +69,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.233,
+      "duration_s": 0.415,
       "error": null
     },
     {
@@ -84,7 +84,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.236,
+      "duration_s": 0.65,
       "error": null
     },
     {
@@ -99,7 +99,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.808,
+      "duration_s": 0.85,
       "error": null
     },
     {
@@ -114,7 +114,52 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.423,
+      "duration_s": 1.365,
+      "error": null
+    },
+    {
+      "sim_id": "vbscript",
+      "variant": "cscript",
+      "technique": "T1059.005",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.098,
+      "error": null
+    },
+    {
+      "sim_id": "vbscript",
+      "variant": "wscript-batch",
+      "technique": "T1059.005",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 1,
+      "partial": 0,
+      "events": 1,
+      "duration_s": 0.07,
+      "error": null
+    },
+    {
+      "sim_id": "vbscript",
+      "variant": "forced-engine",
+      "technique": "T1059.005",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.083,
       "error": null
     },
     {
@@ -129,7 +174,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.032,
+      "duration_s": 0.041,
       "error": null
     },
     {
@@ -144,7 +189,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.04,
+      "duration_s": 0.068,
       "error": null
     },
     {
@@ -159,7 +204,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.03,
+      "duration_s": 0.04,
       "error": null
     },
     {
@@ -174,7 +219,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 2.862,
+      "duration_s": 3.31,
       "error": null
     },
     {
@@ -189,7 +234,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.029,
+      "duration_s": 0.046,
       "error": null
     },
     {
@@ -219,7 +264,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.099,
+      "duration_s": 0.14,
       "error": null
     },
     {
@@ -234,7 +279,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.343,
+      "duration_s": 0.533,
       "error": null
     },
     {
@@ -249,7 +294,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 17.976,
+      "duration_s": 50.825,
       "error": null
     },
     {
@@ -264,7 +309,7 @@
       "processes": 3,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.038,
+      "duration_s": 0.037,
       "error": null
     },
     {
@@ -279,7 +324,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.026,
+      "duration_s": 0.03,
       "error": null
     },
     {
@@ -294,7 +339,7 @@
       "processes": 3,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.032,
+      "duration_s": 0.033,
       "error": null
     },
     {
@@ -309,7 +354,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.021,
+      "duration_s": 0.023,
       "error": null
     },
     {
@@ -324,7 +369,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.265,
+      "duration_s": 0.288,
       "error": null
     },
     {
@@ -339,7 +384,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.027,
+      "duration_s": 0.029,
       "error": null
     },
     {
@@ -354,7 +399,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.033,
+      "duration_s": 0.038,
       "error": null
     },
     {
@@ -369,7 +414,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.03,
       "error": null
     },
     {
@@ -384,7 +429,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.804,
+      "duration_s": 1.17,
       "error": null
     },
     {
@@ -399,7 +444,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.027,
+      "duration_s": 0.026,
       "error": null
     },
     {
@@ -429,7 +474,7 @@
       "processes": 3,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.043,
+      "duration_s": 0.031,
       "error": null
     },
     {
@@ -444,7 +489,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.218,
+      "duration_s": 0.241,
       "error": null
     },
     {
@@ -459,7 +504,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.024,
+      "duration_s": 0.025,
       "error": null
     },
     {
@@ -474,7 +519,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.029,
       "error": null
     },
     {
@@ -489,7 +534,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.215,
+      "duration_s": 0.228,
       "error": null
     },
     {
@@ -504,7 +549,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.021,
+      "duration_s": 0.032,
       "error": null
     },
     {
@@ -519,7 +564,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.024,
+      "duration_s": 0.02,
       "error": null
     },
     {
@@ -534,7 +579,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.209,
+      "duration_s": 0.238,
       "error": null
     },
     {
@@ -549,7 +594,7 @@
       "processes": 3,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.031,
+      "duration_s": 0.043,
       "error": null
     },
     {
@@ -564,7 +609,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.031,
       "error": null
     },
     {
@@ -579,7 +624,7 @@
       "processes": 3,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.035,
+      "duration_s": 0.034,
       "error": null
     },
     {
@@ -594,7 +639,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.295,
+      "duration_s": 0.325,
       "error": null
     },
     {
@@ -609,7 +654,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.023,
+      "duration_s": 0.021,
       "error": null
     },
     {
@@ -624,7 +669,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.233,
+      "duration_s": 0.249,
       "error": null
     },
     {
@@ -639,7 +684,7 @@
       "processes": 3,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.042,
+      "duration_s": 0.035,
       "error": null
     },
     {
@@ -654,7 +699,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.045,
+      "duration_s": 0.058,
       "error": null
     },
     {
@@ -669,7 +714,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.035,
+      "duration_s": 0.042,
       "error": null
     },
     {
@@ -684,7 +729,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.108,
+      "duration_s": 0.075,
       "error": null
     },
     {
@@ -699,7 +744,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.27,
+      "duration_s": 0.322,
       "error": null
     },
     {
@@ -729,7 +774,112 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.026,
+      "error": null
+    },
+    {
+      "sim_id": "cmd-obfuscation",
+      "variant": "caret",
+      "technique": "T1027.010",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 3,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.044,
+      "error": null
+    },
+    {
+      "sim_id": "cmd-obfuscation",
+      "variant": "env-substring",
+      "technique": "T1027.010",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 3,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.045,
+      "error": null
+    },
+    {
+      "sim_id": "cmd-obfuscation",
+      "variant": "quote-split",
+      "technique": "T1027.010",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 3,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.044,
+      "error": null
+    },
+    {
+      "sim_id": "ads",
+      "variant": "cmd-echo",
+      "technique": "T1564.004",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 4,
+      "duration_s": 0.039,
+      "error": null
+    },
+    {
+      "sim_id": "ads",
+      "variant": "powershell-stream",
+      "technique": "T1564.004",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 4,
+      "duration_s": 0.235,
+      "error": null
+    },
+    {
+      "sim_id": "permissions",
+      "variant": "everyone-name",
+      "technique": "T1222.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.023,
+      "error": null
+    },
+    {
+      "sim_id": "permissions",
+      "variant": "everyone-sid",
+      "technique": "T1222.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.026,
       "error": null
     },
     {
@@ -744,7 +894,7 @@
       "processes": 3,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.04,
+      "duration_s": 0.046,
       "error": null
     },
     {
@@ -759,7 +909,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.033,
+      "duration_s": 0.036,
       "error": null
     },
     {
@@ -789,7 +939,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.027,
+      "duration_s": 0.022,
       "error": null
     },
     {
@@ -804,7 +954,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.024,
+      "duration_s": 0.027,
       "error": null
     },
     {
@@ -819,7 +969,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.213,
+      "duration_s": 0.235,
       "error": null
     },
     {
@@ -834,7 +984,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.244,
+      "duration_s": 0.281,
       "error": null
     },
     {
@@ -849,7 +999,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.184,
+      "duration_s": 0.203,
       "error": null
     },
     {
@@ -864,7 +1014,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.221,
+      "duration_s": 0.236,
       "error": null
     },
     {
@@ -879,7 +1029,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.031,
+      "duration_s": 0.035,
       "error": null
     },
     {
@@ -894,7 +1044,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.043,
+      "duration_s": 0.038,
       "error": null
     },
     {
@@ -909,7 +1059,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.041,
+      "duration_s": 0.043,
       "error": null
     },
     {
@@ -924,7 +1074,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.024,
+      "duration_s": 0.023,
       "error": null
     },
     {
@@ -939,7 +1089,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.022,
+      "duration_s": 0.029,
       "error": null
     },
     {
@@ -955,7 +1105,7 @@
       "processes": 4,
       "partial": 0,
       "events": 4,
-      "duration_s": 0.043,
+      "duration_s": 0.04,
       "error": null
     },
     {
@@ -970,7 +1120,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.108,
+      "duration_s": 0.141,
       "error": null
     },
     {
@@ -985,7 +1135,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.029,
+      "duration_s": 0.027,
       "error": null
     },
     {
@@ -1000,7 +1150,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.046,
+      "duration_s": 0.05,
       "error": null
     },
     {
@@ -1015,7 +1165,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.073,
+      "duration_s": 0.077,
       "error": null
     },
     {
@@ -1030,7 +1180,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.026,
+      "duration_s": 0.027,
       "error": null
     },
     {
@@ -1045,7 +1195,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.03,
+      "duration_s": 0.028,
       "error": null
     },
     {
@@ -1060,12 +1210,27 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.021,
+      "duration_s": 0.025,
       "error": null
     },
     {
       "sim_id": "baseline-admin",
-      "variant": "net-use",
+      "variant": "net-config",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 3,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.046,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "mark-of-the-web",
       "technique": "-",
       "kind": "benign",
       "status": "ok",
@@ -1074,8 +1239,8 @@
       ],
       "processes": 2,
       "partial": 0,
-      "events": 2,
-      "duration_s": 0.028,
+      "events": 4,
+      "duration_s": 0.306,
       "error": null
     }
   ]

@@ -33,6 +33,21 @@ simulations:
       - {id: invoke-expression, steps: ["powershell.exe -NoProfile -NonInteractive -enc {psenc:Invoke-Expression 'Write-Output detlab-sim'}"]}
       - {id: iex-alias, steps: ["powershell.exe -NoProfile -NonInteractive -enc {psenc:IEX 'Write-Output detlab-sim'}"]}
 
+  - id: vbscript
+    technique: T1059.005
+    name: VBScript run by the Windows script hosts from a user folder
+    kind: attack
+    prepare:
+      - write_file: {path: "{lab}\\hello.vbs", text: "Dim x : x = 1\r\n"}
+      - write_file: {path: "{lab}\\hello.txt", text: "Dim x : x = 1\r\n"}
+    variants:
+      - {id: cscript, steps: ["cscript.exe //nologo \"{lab}\\hello.vbs\""]}
+      - {id: wscript-batch, steps: ["wscript.exe //b \"{lab}\\hello.vbs\""]}
+      - {id: forced-engine, steps: ["cscript.exe //nologo //E:vbscript \"{lab}\\hello.txt\""]}
+    cleanup:
+      - delete: "{lab}\\hello.vbs"
+      - delete: "{lab}\\hello.txt"
+
   # --- Discovery ---------------------------------------------------------
   - id: whoami
     technique: T1033
@@ -193,6 +208,39 @@ simulations:
     cleanup:
       - delete: "{lab}\\hideme.txt"
 
+  - id: cmd-obfuscation
+    technique: T1027.010
+    name: Command obfuscation in cmd.exe (the child is still whoami)
+    kind: attack
+    variants:
+      - {id: caret, steps: ["cmd.exe /c who^ami"]}
+      - {id: env-substring, steps: ["cmd.exe /c \"set v=xwhoamix&& call %v:~1,6%\""]}
+      - {id: quote-split, steps: ["cmd.exe /c w\"h\"oami"]}
+
+  - id: ads
+    technique: T1564.004
+    name: Write data into an NTFS alternate data stream
+    kind: attack
+    prepare:
+      - write_file: {path: "{lab}\\host.txt", text: "detlab"}
+    variants:
+      - {id: cmd-echo, steps: ["cmd.exe /c echo detlab> \"{lab}\\host.txt:hidden\""]}
+      - {id: powershell-stream, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"Set-Content -Path '{lab}\\host.txt' -Stream hidden -Value detlab\""]}
+    cleanup:
+      - delete: "{lab}\\host.txt"
+
+  - id: permissions
+    technique: T1222.001
+    name: Grant Everyone full control on a file
+    kind: attack
+    prepare:
+      - write_file: {path: "{lab}\\perm.txt", text: "detlab"}
+    variants:
+      - {id: everyone-name, steps: ["icacls.exe \"{lab}\\perm.txt\" /grant Everyone:F"]}
+      - {id: everyone-sid, steps: ["icacls.exe \"{lab}\\perm.txt\" /grant *S-1-1-0:F"]}
+    cleanup:
+      - delete: "{lab}\\perm.txt"
+
   - id: indirect-exec
     technique: T1202
     name: Indirect command execution with forfiles
@@ -261,7 +309,8 @@ simulations:
       - {id: ping-localhost, steps: ["ping.exe -n 1 127.0.0.1"]}
       - {id: hostname, steps: ["hostname.exe"]}
       - {id: sc-query-one, steps: ["sc.exe query Spooler"]}
-      - {id: net-use, steps: ["net.exe use"]}
+      - {id: net-config, steps: ["net.exe config workstation"]}
+      - {id: mark-of-the-web, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"Set-Content -Path '{lab}\\readme.txt' -Stream Zone.Identifier -Value '[ZoneTransfer]','ZoneId=3'\""]}
     cleanup:
       - delete: "{lab}\\readme.txt"
       - delete: "{lab}\\readme.b64"

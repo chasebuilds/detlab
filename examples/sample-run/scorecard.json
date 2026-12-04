@@ -1,8 +1,8 @@
 {
   "meta": {
-    "run_id": "20261204-104236",
-    "started": "2026-12-04T10:42:36",
-    "duration_s": 28.75,
+    "run_id": "20261204-105640",
+    "started": "2026-12-04T10:56:40",
+    "duration_s": 65.88,
     "detlab_version": "0.1.0",
     "host": {
       "os": "Windows-11-10.0.26200-SP0",
@@ -13,20 +13,20 @@
     }
   },
   "summary": {
-    "rules": 28,
+    "rules": 33,
     "rules_untested": 1,
     "rules_with_fp": 3,
-    "techniques_simulated": 23,
-    "techniques_covered": 17,
+    "techniques_simulated": 27,
+    "techniques_covered": 21,
     "techniques_partial": 4,
     "techniques_gap": 2,
-    "attack_variants": 54,
-    "attack_variants_detected": 48,
-    "benign_variants": 17,
+    "attack_variants": 64,
+    "attack_variants_detected": 58,
+    "benign_variants": 18,
     "benign_variants_alerting": 3,
     "variants_not_scored": 0,
-    "events": 159,
-    "processes_traced": 151,
+    "events": 190,
+    "processes_traced": 176,
     "partial_captures": 0
   },
   "techniques": [
@@ -42,6 +42,18 @@
         "3915e961-e9aa-4399-b816-3e31dcb69721",
         "894d0685-c92c-43cb-bfb4-66caef208c54",
         "b99a4453-b2db-44ac-97c5-f2b38eacdcf8"
+      ]
+    },
+    {
+      "id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "tactic": "execution",
+      "variants": 3,
+      "detected": 3,
+      "status": "covered",
+      "rules": [
+        "34336f74-4258-478e-b44b-092bf56a52ea",
+        "cb3659d8-0672-4b60-882b-e9375b27ec96"
       ]
     },
     {
@@ -68,6 +80,17 @@
         "3915e961-e9aa-4399-b816-3e31dcb69721",
         "894d0685-c92c-43cb-bfb4-66caef208c54",
         "b99a4453-b2db-44ac-97c5-f2b38eacdcf8"
+      ]
+    },
+    {
+      "id": "T1027.010",
+      "name": "Obfuscated Files or Information: Command Obfuscation",
+      "tactic": "defense-evasion",
+      "variants": 3,
+      "detected": 3,
+      "status": "covered",
+      "rules": [
+        "e9c45ffc-8921-438e-a2a9-7c366a58060a"
       ]
     },
     {
@@ -137,6 +160,17 @@
       ]
     },
     {
+      "id": "T1222.001",
+      "name": "File and Directory Permissions Modification: Windows File and Directory Permissions Modification",
+      "tactic": "defense-evasion",
+      "variants": 2,
+      "detected": 2,
+      "status": "covered",
+      "rules": [
+        "67b15f8d-3085-496f-a66f-a78b0d909f7a"
+      ]
+    },
+    {
       "id": "T1564.001",
       "name": "Hide Artifacts: Hidden Files and Directories",
       "tactic": "defense-evasion",
@@ -145,6 +179,17 @@
       "status": "covered",
       "rules": [
         "23336f8a-e80f-47b6-965f-b71e0486c893"
+      ]
+    },
+    {
+      "id": "T1564.004",
+      "name": "Hide Artifacts: NTFS File Attributes",
+      "tactic": "defense-evasion",
+      "variants": 2,
+      "detected": 2,
+      "status": "covered",
+      "rules": [
+        "af3f2004-864e-4bc9-aec9-cf69b9a6884b"
       ]
     },
     {
@@ -319,6 +364,45 @@
   "rules": [
     {
       "code": "R01",
+      "id": "cb3659d8-0672-4b60-882b-e9375b27ec96",
+      "title": "Script host runs a .vbs file (naive, extension only)",
+      "level": "low",
+      "path": "rules/execution/proc_vbs_naive.yml",
+      "techniques": [
+        "T1059.005"
+      ],
+      "tp": [
+        "vbscript/cscript",
+        "vbscript/wscript-batch"
+      ],
+      "fp": [],
+      "own_variants": 3,
+      "own_detected": 2,
+      "recall": 0.6666666666666666,
+      "precision": 1.0
+    },
+    {
+      "code": "R02",
+      "id": "34336f74-4258-478e-b44b-092bf56a52ea",
+      "title": "Script host runs a script from a user-writable folder",
+      "level": "medium",
+      "path": "rules/execution/proc_script_host_user_dir.yml",
+      "techniques": [
+        "T1059.005"
+      ],
+      "tp": [
+        "vbscript/cscript",
+        "vbscript/forced-engine",
+        "vbscript/wscript-batch"
+      ],
+      "fp": [],
+      "own_variants": 3,
+      "own_detected": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "code": "R03",
       "id": "8887943d-9695-4556-b115-510d34912334",
       "title": "Run key written with reg.exe",
       "level": "medium",
@@ -337,7 +421,7 @@
       "precision": 1.0
     },
     {
-      "code": "R02",
+      "code": "R04",
       "id": "df958216-49f9-4a33-9242-4bb6b7941c63",
       "title": "Value written under a Run or RunOnce key",
       "level": "medium",
@@ -357,7 +441,7 @@
       "precision": 1.0
     },
     {
-      "code": "R03",
+      "code": "R05",
       "id": "3915e961-e9aa-4399-b816-3e31dcb69721",
       "title": "Encoded PowerShell that contains Invoke-Expression",
       "level": "high",
@@ -377,7 +461,7 @@
       "precision": 1.0
     },
     {
-      "code": "R04",
+      "code": "R06",
       "id": "894d0685-c92c-43cb-bfb4-66caef208c54",
       "title": "PowerShell EncodedCommand (naive, full flag only)",
       "level": "medium",
@@ -396,7 +480,7 @@
       "precision": 1.0
     },
     {
-      "code": "R05",
+      "code": "R07",
       "id": "b99a4453-b2db-44ac-97c5-f2b38eacdcf8",
       "title": "PowerShell encoded command (abbreviation-aware)",
       "level": "medium",
@@ -421,7 +505,7 @@
       "precision": 1.0
     },
     {
-      "code": "R06",
+      "code": "R08",
       "id": "014bc8e9-0dc2-4b2b-9b08-fdc41aa62cc0",
       "title": "PowerShell encoded command (broad prefix match)",
       "level": "medium",
@@ -448,7 +532,27 @@
       "precision": 0.875
     },
     {
-      "code": "R07",
+      "code": "R09",
+      "id": "e9c45ffc-8921-438e-a2a9-7c366a58060a",
+      "title": "Obfuscated command in cmd.exe",
+      "level": "medium",
+      "path": "rules/defense_evasion/proc_cmd_obfuscation.yml",
+      "techniques": [
+        "T1027.010"
+      ],
+      "tp": [
+        "cmd-obfuscation/caret",
+        "cmd-obfuscation/env-substring",
+        "cmd-obfuscation/quote-split"
+      ],
+      "fp": [],
+      "own_variants": 3,
+      "own_detected": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "code": "R10",
       "id": "777e5f06-63a3-4e2f-be30-e88a7eb79b7a",
       "title": "Renamed Windows utility (OriginalFileName does not match the image name)",
       "level": "high",
@@ -467,7 +571,7 @@
       "precision": 1.0
     },
     {
-      "code": "R08",
+      "code": "R11",
       "id": "92522ef9-d431-4dda-b766-ccb28cfb736f",
       "title": "svchost.exe running outside System32 (name-based)",
       "level": "high",
@@ -486,7 +590,7 @@
       "precision": 1.0
     },
     {
-      "code": "R09",
+      "code": "R12",
       "id": "55a81b1b-4ab4-4503-95e4-d547dcb2e622",
       "title": "Registry value written with reg.exe",
       "level": "low",
@@ -508,7 +612,7 @@
       "precision": 0.75
     },
     {
-      "code": "R10",
+      "code": "R13",
       "id": "15b5ae82-b811-4ce6-93fe-cbab0156e6a6",
       "title": "Certutil decode (any dash style)",
       "level": "medium",
@@ -527,7 +631,7 @@
       "precision": 1.0
     },
     {
-      "code": "R11",
+      "code": "R14",
       "id": "772adb19-b8fd-4031-ba2d-be55b4f7b653",
       "title": "Certutil decode (dash only)",
       "level": "medium",
@@ -545,7 +649,7 @@
       "precision": 1.0
     },
     {
-      "code": "R12",
+      "code": "R15",
       "id": "fef40197-3c7d-453e-80f1-f9c061a28541",
       "title": "Command execution through forfiles",
       "level": "medium",
@@ -563,7 +667,26 @@
       "precision": 1.0
     },
     {
-      "code": "R13",
+      "code": "R16",
+      "id": "67b15f8d-3085-496f-a66f-a78b0d909f7a",
+      "title": "icacls grants access to Everyone or Authenticated Users",
+      "level": "medium",
+      "path": "rules/defense_evasion/proc_icacls_world_writable.yml",
+      "techniques": [
+        "T1222.001"
+      ],
+      "tp": [
+        "permissions/everyone-name",
+        "permissions/everyone-sid"
+      ],
+      "fp": [],
+      "own_variants": 2,
+      "own_detected": 2,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "code": "R17",
       "id": "23336f8a-e80f-47b6-965f-b71e0486c893",
       "title": "File hidden with attrib +h",
       "level": "low",
@@ -582,7 +705,26 @@
       "precision": 1.0
     },
     {
-      "code": "R14",
+      "code": "R18",
+      "id": "af3f2004-864e-4bc9-aec9-cf69b9a6884b",
+      "title": "Named data stream written to a file",
+      "level": "medium",
+      "path": "rules/defense_evasion/file_ads_created.yml",
+      "techniques": [
+        "T1564.004"
+      ],
+      "tp": [
+        "ads/cmd-echo",
+        "ads/powershell-stream"
+      ],
+      "fp": [],
+      "own_variants": 2,
+      "own_detected": 2,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "code": "R19",
       "id": "eccb8311-f9d9-4589-8361-aadae5272c85",
       "title": "PowerShell discovery cmdlets on the command line",
       "level": "low",
@@ -608,7 +750,7 @@
       "precision": 1.0
     },
     {
-      "code": "R15",
+      "code": "R20",
       "id": "67dc816c-5694-4fef-8c78-0085029aa696",
       "title": "Service enumeration with sc or net start",
       "level": "low",
@@ -628,7 +770,7 @@
       "precision": 1.0
     },
     {
-      "code": "R16",
+      "code": "R21",
       "id": "e5116a00-0a5b-42c9-9390-2ddcf109c2a2",
       "title": "Registry query for OS version or installed software",
       "level": "low",
@@ -648,7 +790,7 @@
       "precision": 1.0
     },
     {
-      "code": "R17",
+      "code": "R22",
       "id": "e7ff1cb9-19cd-4b7d-aeaf-2d200143cc33",
       "title": "Full network configuration dump with ipconfig",
       "level": "low",
@@ -666,7 +808,7 @@
       "precision": 1.0
     },
     {
-      "code": "R18",
+      "code": "R23",
       "id": "42262872-2e52-47fb-af3e-aa9e6406ac7e",
       "title": "Whoami execution",
       "level": "low",
@@ -675,6 +817,9 @@
         "T1033"
       ],
       "tp": [
+        "cmd-obfuscation/caret",
+        "cmd-obfuscation/env-substring",
+        "cmd-obfuscation/quote-split",
         "whoami/all",
         "whoami/plain",
         "whoami/priv",
@@ -688,7 +833,7 @@
       "precision": 1.0
     },
     {
-      "code": "R19",
+      "code": "R24",
       "id": "5d01e37e-06e7-474b-8e79-efb843bce50a",
       "title": "Netstat lists all connections",
       "level": "low",
@@ -707,7 +852,7 @@
       "precision": 1.0
     },
     {
-      "code": "R20",
+      "code": "R25",
       "id": "cca41a65-33b0-4fcf-889d-0d23718e687b",
       "title": "Process listing with tasklist",
       "level": "informational",
@@ -728,7 +873,7 @@
       "precision": 0.6666666666666666
     },
     {
-      "code": "R21",
+      "code": "R26",
       "id": "66b84bc5-796e-4c48-8dd2-ba270852aeeb",
       "title": "Local administrators group enumeration (net.exe only)",
       "level": "low",
@@ -746,7 +891,7 @@
       "precision": 1.0
     },
     {
-      "code": "R22",
+      "code": "R27",
       "id": "9ef6abeb-1120-4315-8d93-d69ef7c5aec9",
       "title": "Systeminfo execution",
       "level": "low",
@@ -764,7 +909,7 @@
       "precision": 1.0
     },
     {
-      "code": "R23",
+      "code": "R28",
       "id": "6814ee2c-cf62-4005-a15b-7a1c57ef1805",
       "title": "Local account enumeration with net or net1",
       "level": "low",
@@ -783,7 +928,7 @@
       "precision": 1.0
     },
     {
-      "code": "R24",
+      "code": "R29",
       "id": "fa55b9e0-acf1-4da4-a8f5-dfda8a0b0e8f",
       "title": "Time zone discovery with w32tm or tzutil",
       "level": "low",
@@ -802,7 +947,7 @@
       "precision": 1.0
     },
     {
-      "code": "R25",
+      "code": "R30",
       "id": "9c14a9b3-2952-45ee-ad3b-486f6159a317",
       "title": "Share enumeration with net share",
       "level": "low",
@@ -820,7 +965,7 @@
       "precision": 1.0
     },
     {
-      "code": "R26",
+      "code": "R31",
       "id": "4916339d-f70f-48a4-b427-8e98c6ac6e9a",
       "title": "Password policy discovery with net accounts",
       "level": "medium",
@@ -839,7 +984,7 @@
       "precision": 1.0
     },
     {
-      "code": "R27",
+      "code": "R32",
       "id": "fda04830-8b4c-42fb-b1d5-b1a75b6acf2d",
       "title": "System language discovery",
       "level": "low",
@@ -858,7 +1003,7 @@
       "precision": 1.0
     },
     {
-      "code": "R28",
+      "code": "R33",
       "id": "ab782771-77df-4e99-b916-72000ba68f92",
       "title": "Shadow copy deletion",
       "level": "high",
@@ -884,16 +1029,16 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R15": 2
+        "R20": 2
       },
       "examples": {
-        "R15": "net.exe start"
+        "R20": "net.exe start"
       },
       "roots": [
         "net.exe start"
       ],
       "processes": 3,
-      "duration_s": 0.043,
+      "duration_s": 0.031,
       "error": null
     },
     {
@@ -905,16 +1050,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R14": 1
+        "R19": 1
       },
       "examples": {
-        "R14": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Service | Out-Null\""
+        "R19": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Service | Out-Null\""
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -Command \"Get-Service | Out-Null\""
       ],
       "processes": 2,
-      "duration_s": 0.218,
+      "duration_s": 0.241,
       "error": null
     },
     {
@@ -926,16 +1071,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R15": 1
+        "R20": 1
       },
       "examples": {
-        "R15": "sc.exe query"
+        "R20": "sc.exe query"
       },
       "roots": [
         "sc.exe query"
       ],
       "processes": 2,
-      "duration_s": 0.027,
+      "duration_s": 0.026,
       "error": null
     },
     {
@@ -947,10 +1092,10 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R15": 1
+        "R20": 1
       },
       "examples": {
-        "R15": "sc.exe queryex type= service state= all"
+        "R20": "sc.exe queryex type= service state= all"
       },
       "roots": [
         "sc.exe queryex type= service state= all"
@@ -968,16 +1113,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R16": 1
+        "R21": 1
       },
       "examples": {
-        "R16": "reg.exe query HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall"
+        "R21": "reg.exe query HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall"
       },
       "roots": [
         "reg.exe query HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall"
       ],
       "processes": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.029,
       "error": null
     },
     {
@@ -989,16 +1134,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R16": 1
+        "R21": 1
       },
       "examples": {
-        "R16": "reg.exe query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" /v ProductName"
+        "R21": "reg.exe query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" /v ProductName"
       },
       "roots": [
         "reg.exe query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" /v ProductName"
       ],
       "processes": 2,
-      "duration_s": 0.024,
+      "duration_s": 0.025,
       "error": null
     },
     {
@@ -1010,16 +1155,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R16": 1
+        "R21": 1
       },
       "examples": {
-        "R16": "powershell.exe -NoProfile -NonInteractive -Command \"Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' | Out-Null\""
+        "R21": "powershell.exe -NoProfile -NonInteractive -Command \"Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' | Out-Null\""
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -Command \"Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' | Out-Null\""
       ],
       "processes": 2,
-      "duration_s": 0.215,
+      "duration_s": 0.228,
       "error": null
     },
     {
@@ -1031,10 +1176,10 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R17": 1
+        "R22": 1
       },
       "examples": {
-        "R17": "ipconfig.exe /all"
+        "R22": "ipconfig.exe /all"
       },
       "roots": [
         "ipconfig.exe /all"
@@ -1057,7 +1202,7 @@
         "route.exe print"
       ],
       "processes": 2,
-      "duration_s": 0.099,
+      "duration_s": 0.14,
       "error": null
     },
     {
@@ -1069,20 +1214,20 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R06": 1,
-        "R03": 1,
-        "R05": 1
+        "R08": 1,
+        "R05": 1,
+        "R07": 1
       },
       "examples": {
-        "R06": "powershell.exe -NoProfile -NonInteractive -enc SQBFAFgAIAAnAFcAcgBpAHQAZQAtAE8AdQB0AHAAdQB0ACAAZABlAHQAbABhAGIALQBzAGkAbQAnAA==",
-        "R03": "powershell.exe -NoProfile -NonInteractive -enc SQBFAFgAIAAnAFcAcgBpAHQAZQAtAE8AdQB0AHAAdQB0ACAAZABlAHQAbABhAGIALQBzAGkAbQAnAA==",
-        "R05": "powershell.exe -NoProfile -NonInteractive -enc SQBFAFgAIAAnAFcAcgBpAHQAZQAtAE8AdQB0AHAAdQB0ACAAZABlAHQAbABhAGIALQBzAGkAbQAnAA=="
+        "R08": "powershell.exe -NoProfile -NonInteractive -enc SQBFAFgAIAAnAFcAcgBpAHQAZQAtAE8AdQB0AHAAdQB0ACAAZABlAHQAbABhAGIALQBzAGkAbQAnAA==",
+        "R05": "powershell.exe -NoProfile -NonInteractive -enc SQBFAFgAIAAnAFcAcgBpAHQAZQAtAE8AdQB0AHAAdQB0ACAAZABlAHQAbABhAGIALQBzAGkAbQAnAA==",
+        "R07": "powershell.exe -NoProfile -NonInteractive -enc SQBFAFgAIAAnAFcAcgBpAHQAZQAtAE8AdQB0AHAAdQB0ACAAZABlAHQAbABhAGIALQBzAGkAbQAnAA=="
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -enc SQBFAFgAIAAnAFcAcgBpAHQAZQAtAE8AdQB0AHAAdQB0ACAAZABlAHQAbABhAGIALQBzAGkAbQAnAA=="
       ],
       "processes": 2,
-      "duration_s": 0.423,
+      "duration_s": 1.365,
       "error": null
     },
     {
@@ -1094,20 +1239,89 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R06": 1,
-        "R03": 1,
-        "R05": 1
+        "R08": 1,
+        "R05": 1,
+        "R07": 1
       },
       "examples": {
-        "R06": "powershell.exe -NoProfile -NonInteractive -enc SQBuAHYAbwBrAGUALQBFAHgAcAByAGUAcwBzAGkAbwBuACAAJwBXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgAGQAZQB0AGwAYQBiAC0AcwBpAG0AJwA=",
-        "R03": "powershell.exe -NoProfile -NonInteractive -enc SQBuAHYAbwBrAGUALQBFAHgAcAByAGUAcwBzAGkAbwBuACAAJwBXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgAGQAZQB0AGwAYQBiAC0AcwBpAG0AJwA=",
-        "R05": "powershell.exe -NoProfile -NonInteractive -enc SQBuAHYAbwBrAGUALQBFAHgAcAByAGUAcwBzAGkAbwBuACAAJwBXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgAGQAZQB0AGwAYQBiAC0AcwBpAG0AJwA="
+        "R08": "powershell.exe -NoProfile -NonInteractive -enc SQBuAHYAbwBrAGUALQBFAHgAcAByAGUAcwBzAGkAbwBuACAAJwBXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgAGQAZQB0AGwAYQBiAC0AcwBpAG0AJwA=",
+        "R05": "powershell.exe -NoProfile -NonInteractive -enc SQBuAHYAbwBrAGUALQBFAHgAcAByAGUAcwBzAGkAbwBuACAAJwBXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgAGQAZQB0AGwAYQBiAC0AcwBpAG0AJwA=",
+        "R07": "powershell.exe -NoProfile -NonInteractive -enc SQBuAHYAbwBrAGUALQBFAHgAcAByAGUAcwBzAGkAbwBuACAAJwBXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgAGQAZQB0AGwAYQBiAC0AcwBpAG0AJwA="
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -enc SQBuAHYAbwBrAGUALQBFAHgAcAByAGUAcwBzAGkAbwBuACAAJwBXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgAGQAZQB0AGwAYQBiAC0AcwBpAG0AJwA="
       ],
       "processes": 2,
-      "duration_s": 0.808,
+      "duration_s": 0.85,
+      "error": null
+    },
+    {
+      "key": "cmd-obfuscation/caret",
+      "sim": "cmd-obfuscation",
+      "variant": "caret",
+      "technique": "T1027.010",
+      "kind": "attack",
+      "status": "ok",
+      "events": 3,
+      "hits": {
+        "R09": 1,
+        "R23": 1
+      },
+      "examples": {
+        "R09": "cmd.exe /c who^ami",
+        "R23": "whoami"
+      },
+      "roots": [
+        "cmd.exe /c who^ami"
+      ],
+      "processes": 3,
+      "duration_s": 0.044,
+      "error": null
+    },
+    {
+      "key": "cmd-obfuscation/env-substring",
+      "sim": "cmd-obfuscation",
+      "variant": "env-substring",
+      "technique": "T1027.010",
+      "kind": "attack",
+      "status": "ok",
+      "events": 3,
+      "hits": {
+        "R09": 1,
+        "R23": 1
+      },
+      "examples": {
+        "R09": "cmd.exe /c \"set v=xwhoamix&& call %v:~1,6%\"",
+        "R23": "whoami"
+      },
+      "roots": [
+        "cmd.exe /c \"set v=xwhoamix&& call %v:~1,6%\""
+      ],
+      "processes": 3,
+      "duration_s": 0.045,
+      "error": null
+    },
+    {
+      "key": "cmd-obfuscation/quote-split",
+      "sim": "cmd-obfuscation",
+      "variant": "quote-split",
+      "technique": "T1027.010",
+      "kind": "attack",
+      "status": "ok",
+      "events": 3,
+      "hits": {
+        "R09": 1,
+        "R23": 1
+      },
+      "examples": {
+        "R09": "cmd.exe /c w\"h\"oami",
+        "R23": "w\"h\"oami"
+      },
+      "roots": [
+        "cmd.exe /c w\"h\"oami"
+      ],
+      "processes": 3,
+      "duration_s": 0.044,
       "error": null
     },
     {
@@ -1119,16 +1333,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R18": 1
+        "R23": 1
       },
       "examples": {
-        "R18": "whoami.exe /all"
+        "R23": "whoami.exe /all"
       },
       "roots": [
         "whoami.exe /all"
       ],
       "processes": 2,
-      "duration_s": 0.04,
+      "duration_s": 0.068,
       "error": null
     },
     {
@@ -1140,16 +1354,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R18": 1
+        "R23": 1
       },
       "examples": {
-        "R18": "whoami.exe"
+        "R23": "whoami.exe"
       },
       "roots": [
         "whoami.exe"
       ],
       "processes": 2,
-      "duration_s": 0.032,
+      "duration_s": 0.041,
       "error": null
     },
     {
@@ -1161,16 +1375,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R18": 1
+        "R23": 1
       },
       "examples": {
-        "R18": "whoami.exe /priv"
+        "R23": "whoami.exe /priv"
       },
       "roots": [
         "whoami.exe /priv"
       ],
       "processes": 2,
-      "duration_s": 0.03,
+      "duration_s": 0.04,
       "error": null
     },
     {
@@ -1182,18 +1396,18 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R07": 1,
-        "R18": 1
+        "R10": 1,
+        "R23": 1
       },
       "examples": {
-        "R07": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\notmal.exe\"",
-        "R18": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\notmal.exe\""
+        "R10": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\notmal.exe\"",
+        "R23": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\notmal.exe\""
       },
       "roots": [
         "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\notmal.exe\""
       ],
       "processes": 2,
-      "duration_s": 0.27,
+      "duration_s": 0.322,
       "error": null
     },
     {
@@ -1205,20 +1419,20 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R07": 1,
-        "R08": 1,
-        "R18": 1
+        "R10": 1,
+        "R11": 1,
+        "R23": 1
       },
       "examples": {
-        "R07": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\"",
-        "R08": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\"",
-        "R18": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\""
+        "R10": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\"",
+        "R11": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\"",
+        "R23": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\""
       },
       "roots": [
         "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\""
       ],
       "processes": 2,
-      "duration_s": 0.108,
+      "duration_s": 0.075,
       "error": null
     },
     {
@@ -1230,16 +1444,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R19": 1
+        "R24": 1
       },
       "examples": {
-        "R19": "netstat.exe -ano"
+        "R24": "netstat.exe -ano"
       },
       "roots": [
         "netstat.exe -ano"
       ],
       "processes": 2,
-      "duration_s": 0.033,
+      "duration_s": 0.038,
       "error": null
     },
     {
@@ -1251,16 +1465,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R19": 1
+        "R24": 1
       },
       "examples": {
-        "R19": "netstat.exe /an"
+        "R24": "netstat.exe /an"
       },
       "roots": [
         "netstat.exe /an"
       ],
       "processes": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.03,
       "error": null
     },
     {
@@ -1272,16 +1486,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R14": 1
+        "R19": 1
       },
       "examples": {
-        "R14": "powershell.exe -NoProfile -NonInteractive -Command \"Get-NetTCPConnection | Out-Null\""
+        "R19": "powershell.exe -NoProfile -NonInteractive -Command \"Get-NetTCPConnection | Out-Null\""
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -Command \"Get-NetTCPConnection | Out-Null\""
       ],
       "processes": 2,
-      "duration_s": 0.804,
+      "duration_s": 1.17,
       "error": null
     },
     {
@@ -1293,16 +1507,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R20": 1
+        "R25": 1
       },
       "examples": {
-        "R20": "tasklist.exe"
+        "R25": "tasklist.exe"
       },
       "roots": [
         "tasklist.exe"
       ],
       "processes": 2,
-      "duration_s": 0.343,
+      "duration_s": 0.533,
       "error": null
     },
     {
@@ -1314,16 +1528,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R20": 1
+        "R25": 1
       },
       "examples": {
-        "R20": "tasklist.exe /v"
+        "R25": "tasklist.exe /v"
       },
       "roots": [
         "tasklist.exe /v"
       ],
       "processes": 2,
-      "duration_s": 17.976,
+      "duration_s": 50.825,
       "error": null
     },
     {
@@ -1335,18 +1549,18 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R06": 1,
-        "R05": 1
+        "R08": 1,
+        "R07": 1
       },
       "examples": {
-        "R06": "powershell.exe -NoProfile -NonInteractive -e VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA==",
-        "R05": "powershell.exe -NoProfile -NonInteractive -e VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
+        "R08": "powershell.exe -NoProfile -NonInteractive -e VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA==",
+        "R07": "powershell.exe -NoProfile -NonInteractive -e VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -e VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       ],
       "processes": 2,
-      "duration_s": 0.237,
+      "duration_s": 0.329,
       "error": null
     },
     {
@@ -1358,18 +1572,18 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R06": 1,
-        "R05": 1
+        "R08": 1,
+        "R07": 1
       },
       "examples": {
-        "R06": "powershell.exe -NoProfile -NonInteractive -ec VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA==",
-        "R05": "powershell.exe -NoProfile -NonInteractive -ec VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
+        "R08": "powershell.exe -NoProfile -NonInteractive -ec VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA==",
+        "R07": "powershell.exe -NoProfile -NonInteractive -ec VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -ec VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       ],
       "processes": 2,
-      "duration_s": 0.233,
+      "duration_s": 0.415,
       "error": null
     },
     {
@@ -1381,18 +1595,18 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R06": 1,
-        "R05": 1
+        "R08": 1,
+        "R07": 1
       },
       "examples": {
-        "R06": "powershell.exe -NoProfile -NonInteractive -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA==",
-        "R05": "powershell.exe -NoProfile -NonInteractive -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
+        "R08": "powershell.exe -NoProfile -NonInteractive -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA==",
+        "R07": "powershell.exe -NoProfile -NonInteractive -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       ],
       "processes": 2,
-      "duration_s": 0.229,
+      "duration_s": 0.312,
       "error": null
     },
     {
@@ -1404,20 +1618,20 @@
       "status": "ok",
       "events": 2,
       "hits": {
+        "R08": 1,
         "R06": 1,
-        "R04": 1,
-        "R05": 1
+        "R07": 1
       },
       "examples": {
+        "R08": "powershell.exe -NoProfile -NonInteractive -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA==",
         "R06": "powershell.exe -NoProfile -NonInteractive -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA==",
-        "R04": "powershell.exe -NoProfile -NonInteractive -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA==",
-        "R05": "powershell.exe -NoProfile -NonInteractive -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
+        "R07": "powershell.exe -NoProfile -NonInteractive -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       ],
       "processes": 2,
-      "duration_s": 0.239,
+      "duration_s": 0.278,
       "error": null
     },
     {
@@ -1429,18 +1643,85 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R06": 1,
-        "R05": 1
+        "R08": 1,
+        "R07": 1
       },
       "examples": {
-        "R06": "powershell.exe /NoProfile /NonInteractive /enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA==",
-        "R05": "powershell.exe /NoProfile /NonInteractive /enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
+        "R08": "powershell.exe /NoProfile /NonInteractive /enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA==",
+        "R07": "powershell.exe /NoProfile /NonInteractive /enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       },
       "roots": [
         "powershell.exe /NoProfile /NonInteractive /enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       ],
       "processes": 2,
-      "duration_s": 0.236,
+      "duration_s": 0.65,
+      "error": null
+    },
+    {
+      "key": "vbscript/cscript",
+      "sim": "vbscript",
+      "variant": "cscript",
+      "technique": "T1059.005",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R02": 1,
+        "R01": 1
+      },
+      "examples": {
+        "R02": "cscript.exe //nologo \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hello.vbs\"",
+        "R01": "cscript.exe //nologo \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hello.vbs\""
+      },
+      "roots": [
+        "cscript.exe //nologo \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hello.vbs\""
+      ],
+      "processes": 2,
+      "duration_s": 0.098,
+      "error": null
+    },
+    {
+      "key": "vbscript/forced-engine",
+      "sim": "vbscript",
+      "variant": "forced-engine",
+      "technique": "T1059.005",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R02": 1
+      },
+      "examples": {
+        "R02": "cscript.exe //nologo //E:vbscript \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hello.txt\""
+      },
+      "roots": [
+        "cscript.exe //nologo //E:vbscript \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hello.txt\""
+      ],
+      "processes": 2,
+      "duration_s": 0.083,
+      "error": null
+    },
+    {
+      "key": "vbscript/wscript-batch",
+      "sim": "vbscript",
+      "variant": "wscript-batch",
+      "technique": "T1059.005",
+      "kind": "attack",
+      "status": "ok",
+      "events": 1,
+      "hits": {
+        "R02": 1,
+        "R01": 1
+      },
+      "examples": {
+        "R02": "wscript.exe //b \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hello.vbs\"",
+        "R01": "wscript.exe //b \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hello.vbs\""
+      },
+      "roots": [
+        "wscript.exe //b \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hello.vbs\""
+      ],
+      "processes": 1,
+      "duration_s": 0.07,
       "error": null
     },
     {
@@ -1452,16 +1733,16 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R21": 1
+        "R26": 1
       },
       "examples": {
-        "R21": "net.exe localgroup administrators"
+        "R26": "net.exe localgroup administrators"
       },
       "roots": [
         "net.exe localgroup administrators"
       ],
       "processes": 3,
-      "duration_s": 0.032,
+      "duration_s": 0.033,
       "error": null
     },
     {
@@ -1478,7 +1759,7 @@
         "net1.exe localgroup administrators"
       ],
       "processes": 2,
-      "duration_s": 0.021,
+      "duration_s": 0.023,
       "error": null
     },
     {
@@ -1490,16 +1771,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R14": 1
+        "R19": 1
       },
       "examples": {
-        "R14": "powershell.exe -NoProfile -NonInteractive -Command \"Get-LocalGroupMember -SID S-1-5-32-544 | Out-Null\""
+        "R19": "powershell.exe -NoProfile -NonInteractive -Command \"Get-LocalGroupMember -SID S-1-5-32-544 | Out-Null\""
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -Command \"Get-LocalGroupMember -SID S-1-5-32-544 | Out-Null\""
       ],
       "processes": 2,
-      "duration_s": 0.265,
+      "duration_s": 0.288,
       "error": null
     },
     {
@@ -1516,7 +1797,7 @@
         "cmd.exe /c del /f /q \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\evidence.log\""
       ],
       "processes": 2,
-      "duration_s": 0.033,
+      "duration_s": 0.036,
       "error": null
     },
     {
@@ -1528,16 +1809,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R22": 1
+        "R27": 1
       },
       "examples": {
-        "R22": "systeminfo.exe"
+        "R27": "systeminfo.exe"
       },
       "roots": [
         "systeminfo.exe"
       ],
       "processes": 2,
-      "duration_s": 2.862,
+      "duration_s": 3.31,
       "error": null
     },
     {
@@ -1554,7 +1835,7 @@
         "cmd.exe /c ver"
       ],
       "processes": 2,
-      "duration_s": 0.029,
+      "duration_s": 0.046,
       "error": null
     },
     {
@@ -1571,7 +1852,7 @@
         "cmd.exe /c dir /s /b \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\""
       ],
       "processes": 2,
-      "duration_s": 0.027,
+      "duration_s": 0.029,
       "error": null
     },
     {
@@ -1583,16 +1864,16 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R23": 2
+        "R28": 2
       },
       "examples": {
-        "R23": "net.exe user"
+        "R28": "net.exe user"
       },
       "roots": [
         "net.exe user"
       ],
       "processes": 3,
-      "duration_s": 0.038,
+      "duration_s": 0.037,
       "error": null
     },
     {
@@ -1604,16 +1885,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R23": 1
+        "R28": 1
       },
       "examples": {
-        "R23": "net1.exe user"
+        "R28": "net1.exe user"
       },
       "roots": [
         "net1.exe user"
       ],
       "processes": 2,
-      "duration_s": 0.026,
+      "duration_s": 0.03,
       "error": null
     },
     {
@@ -1625,10 +1906,10 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R09": 1
+        "R12": 1
       },
       "examples": {
-        "R09": "reg.exe add HKCU\\Software\\detlab\\Policies /v DisableDetlabCanary /t REG_DWORD /d 1 /f"
+        "R12": "reg.exe add HKCU\\Software\\detlab\\Policies /v DisableDetlabCanary /t REG_DWORD /d 1 /f"
       },
       "roots": [
         "reg.exe add HKCU\\Software\\detlab\\Policies /v DisableDetlabCanary /t REG_DWORD /d 1 /f"
@@ -1646,16 +1927,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R14": 1
+        "R19": 1
       },
       "examples": {
-        "R14": "powershell.exe -NoProfile -NonInteractive -Command \"Get-TimeZone | Out-Null\""
+        "R19": "powershell.exe -NoProfile -NonInteractive -Command \"Get-TimeZone | Out-Null\""
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -Command \"Get-TimeZone | Out-Null\""
       ],
       "processes": 2,
-      "duration_s": 0.209,
+      "duration_s": 0.238,
       "error": null
     },
     {
@@ -1667,16 +1948,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R24": 1
+        "R29": 1
       },
       "examples": {
-        "R24": "tzutil.exe /g"
+        "R29": "tzutil.exe /g"
       },
       "roots": [
         "tzutil.exe /g"
       ],
       "processes": 2,
-      "duration_s": 0.024,
+      "duration_s": 0.02,
       "error": null
     },
     {
@@ -1688,16 +1969,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R24": 1
+        "R29": 1
       },
       "examples": {
-        "R24": "w32tm.exe /tz"
+        "R29": "w32tm.exe /tz"
       },
       "roots": [
         "w32tm.exe /tz"
       ],
       "processes": 2,
-      "duration_s": 0.021,
+      "duration_s": 0.032,
       "error": null
     },
     {
@@ -1709,16 +1990,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R14": 1
+        "R19": 1
       },
       "examples": {
-        "R14": "powershell.exe -NoProfile -NonInteractive -Command \"Get-CimInstance Win32_Share | Out-Null\""
+        "R19": "powershell.exe -NoProfile -NonInteractive -Command \"Get-CimInstance Win32_Share | Out-Null\""
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -Command \"Get-CimInstance Win32_Share | Out-Null\""
       ],
       "processes": 2,
-      "duration_s": 0.295,
+      "duration_s": 0.325,
       "error": null
     },
     {
@@ -1730,16 +2011,16 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R25": 2
+        "R30": 2
       },
       "examples": {
-        "R25": "net.exe share"
+        "R30": "net.exe share"
       },
       "roots": [
         "net.exe share"
       ],
       "processes": 3,
-      "duration_s": 0.035,
+      "duration_s": 0.034,
       "error": null
     },
     {
@@ -1751,18 +2032,18 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R10": 1,
-        "R11": 1
+        "R13": 1,
+        "R14": 1
       },
       "examples": {
-        "R10": "certutil.exe -decode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.b64\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.txt\"",
-        "R11": "certutil.exe -decode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.b64\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.txt\""
+        "R13": "certutil.exe -decode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.b64\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.txt\"",
+        "R14": "certutil.exe -decode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.b64\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.txt\""
       },
       "roots": [
         "certutil.exe -decode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.b64\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.txt\""
       ],
       "processes": 2,
-      "duration_s": 0.045,
+      "duration_s": 0.058,
       "error": null
     },
     {
@@ -1774,16 +2055,16 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R10": 1
+        "R13": 1
       },
       "examples": {
-        "R10": "certutil.exe /decode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.b64\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.txt\""
+        "R13": "certutil.exe /decode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.b64\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.txt\""
       },
       "roots": [
         "certutil.exe /decode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.b64\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.txt\""
       ],
       "processes": 2,
-      "duration_s": 0.035,
+      "duration_s": 0.042,
       "error": null
     },
     {
@@ -1795,16 +2076,16 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R26": 2
+        "R31": 2
       },
       "examples": {
-        "R26": "net.exe accounts"
+        "R31": "net.exe accounts"
       },
       "roots": [
         "net.exe accounts"
       ],
       "processes": 3,
-      "duration_s": 0.031,
+      "duration_s": 0.043,
       "error": null
     },
     {
@@ -1816,16 +2097,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R26": 1
+        "R31": 1
       },
       "examples": {
-        "R26": "net1.exe accounts"
+        "R31": "net1.exe accounts"
       },
       "roots": [
         "net1.exe accounts"
       ],
       "processes": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.031,
       "error": null
     },
     {
@@ -1837,16 +2118,58 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R12": 3
+        "R15": 3
       },
       "examples": {
-        "R12": "forfiles.exe /p \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\" /m marker.txt /c \"cmd /c echo detlab-sim\""
+        "R15": "forfiles.exe /p \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\" /m marker.txt /c \"cmd /c echo detlab-sim\""
       },
       "roots": [
         "forfiles.exe /p \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\" /m marker.txt /c \"cmd /c echo detlab-sim\""
       ],
       "processes": 3,
-      "duration_s": 0.04,
+      "duration_s": 0.046,
+      "error": null
+    },
+    {
+      "key": "permissions/everyone-name",
+      "sim": "permissions",
+      "variant": "everyone-name",
+      "technique": "T1222.001",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R16": 1
+      },
+      "examples": {
+        "R16": "icacls.exe \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\perm.txt\" /grant Everyone:F"
+      },
+      "roots": [
+        "icacls.exe \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\perm.txt\" /grant Everyone:F"
+      ],
+      "processes": 2,
+      "duration_s": 0.023,
+      "error": null
+    },
+    {
+      "key": "permissions/everyone-sid",
+      "sim": "permissions",
+      "variant": "everyone-sid",
+      "technique": "T1222.001",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R16": 1
+      },
+      "examples": {
+        "R16": "icacls.exe \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\perm.txt\" /grant *S-1-1-0:F"
+      },
+      "roots": [
+        "icacls.exe \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\perm.txt\" /grant *S-1-1-0:F"
+      ],
+      "processes": 2,
+      "duration_s": 0.026,
       "error": null
     },
     {
@@ -1858,16 +2181,16 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R02": 1
+        "R04": 1
       },
       "examples": {
-        "R02": "HKU\\S-1-5-21-0000000000-0000000000-0000000000-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\DetlabCanary = C:\\Windows\\System32\\cmd.exe /c exit"
+        "R04": "HKU\\S-1-5-21-0000000000-0000000000-0000000000-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\DetlabCanary = C:\\Windows\\System32\\cmd.exe /c exit"
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -Command \"Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name DetlabCanary -Value 'C:\\Windows\\System32\\cmd.exe /c exit'\""
       ],
       "processes": 2,
-      "duration_s": 0.213,
+      "duration_s": 0.235,
       "error": null
     },
     {
@@ -1879,20 +2202,20 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R09": 1,
-        "R01": 1,
-        "R02": 1
+        "R12": 1,
+        "R03": 1,
+        "R04": 1
       },
       "examples": {
-        "R09": "reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f",
-        "R01": "reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f",
-        "R02": "HKU\\S-1-5-21-0000000000-0000000000-0000000000-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\DetlabCanary = C:\\Windows\\System32\\cmd.exe /c exit"
+        "R12": "reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f",
+        "R03": "reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f",
+        "R04": "HKU\\S-1-5-21-0000000000-0000000000-0000000000-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\DetlabCanary = C:\\Windows\\System32\\cmd.exe /c exit"
       },
       "roots": [
         "reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f"
       ],
       "processes": 2,
-      "duration_s": 0.027,
+      "duration_s": 0.022,
       "error": null
     },
     {
@@ -1904,20 +2227,20 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R09": 1,
-        "R01": 1,
-        "R02": 1
+        "R12": 1,
+        "R03": 1,
+        "R04": 1
       },
       "examples": {
-        "R09": "reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f",
-        "R01": "reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f",
-        "R02": "HKU\\S-1-5-21-0000000000-0000000000-0000000000-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce\\DetlabCanary = C:\\Windows\\System32\\cmd.exe /c exit"
+        "R12": "reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f",
+        "R03": "reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f",
+        "R04": "HKU\\S-1-5-21-0000000000-0000000000-0000000000-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce\\DetlabCanary = C:\\Windows\\System32\\cmd.exe /c exit"
       },
       "roots": [
         "reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f"
       ],
       "processes": 2,
-      "duration_s": 0.024,
+      "duration_s": 0.027,
       "error": null
     },
     {
@@ -1929,10 +2252,10 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R13": 1
+        "R17": 1
       },
       "examples": {
-        "R13": "attrib.exe +h \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hideme.txt\""
+        "R17": "attrib.exe +h \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hideme.txt\""
       },
       "roots": [
         "attrib.exe +h \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hideme.txt\""
@@ -1950,16 +2273,58 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R13": 1
+        "R17": 1
       },
       "examples": {
-        "R13": "attrib.exe +s +h \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hideme.txt\""
+        "R17": "attrib.exe +s +h \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hideme.txt\""
       },
       "roots": [
         "attrib.exe +s +h \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hideme.txt\""
       ],
       "processes": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.026,
+      "error": null
+    },
+    {
+      "key": "ads/cmd-echo",
+      "sim": "ads",
+      "variant": "cmd-echo",
+      "technique": "T1564.004",
+      "kind": "attack",
+      "status": "ok",
+      "events": 4,
+      "hits": {
+        "R18": 1
+      },
+      "examples": {
+        "R18": "C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\host.txt:hidden"
+      },
+      "roots": [
+        "cmd.exe /c echo detlab> \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\host.txt:hidden\""
+      ],
+      "processes": 2,
+      "duration_s": 0.039,
+      "error": null
+    },
+    {
+      "key": "ads/powershell-stream",
+      "sim": "ads",
+      "variant": "powershell-stream",
+      "technique": "T1564.004",
+      "kind": "attack",
+      "status": "ok",
+      "events": 4,
+      "hits": {
+        "R18": 1
+      },
+      "examples": {
+        "R18": "C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\host.txt:hidden"
+      },
+      "roots": [
+        "powershell.exe -NoProfile -NonInteractive -Command \"Set-Content -Path 'C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\host.txt' -Stream hidden -Value detlab\""
+      ],
+      "processes": 2,
+      "duration_s": 0.235,
       "error": null
     },
     {
@@ -1976,7 +2341,7 @@
         "cmd.exe /c chcp"
       ],
       "processes": 3,
-      "duration_s": 0.042,
+      "duration_s": 0.035,
       "error": null
     },
     {
@@ -1988,16 +2353,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R27": 1
+        "R32": 1
       },
       "examples": {
-        "R27": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Culture | Out-Null\""
+        "R32": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Culture | Out-Null\""
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -Command \"Get-Culture | Out-Null\""
       ],
       "processes": 2,
-      "duration_s": 0.233,
+      "duration_s": 0.249,
       "error": null
     },
     {
@@ -2009,16 +2374,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R27": 1
+        "R32": 1
       },
       "examples": {
-        "R27": "reg.exe query \"HKCU\\Control Panel\\International\" /v LocaleName"
+        "R32": "reg.exe query \"HKCU\\Control Panel\\International\" /v LocaleName"
       },
       "roots": [
         "reg.exe query \"HKCU\\Control Panel\\International\" /v LocaleName"
       ],
       "processes": 2,
-      "duration_s": 0.023,
+      "duration_s": 0.021,
       "error": null
     },
     {
@@ -2036,7 +2401,7 @@
         "attrib.exe -r \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt\""
       ],
       "processes": 4,
-      "duration_s": 0.043,
+      "duration_s": 0.04,
       "error": null
     },
     {
@@ -2053,7 +2418,7 @@
         "certutil.exe -f -encode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.b64\""
       ],
       "processes": 2,
-      "duration_s": 0.041,
+      "duration_s": 0.043,
       "error": null
     },
     {
@@ -2070,7 +2435,7 @@
         "certutil.exe -hashfile \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt\" SHA256"
       ],
       "processes": 2,
-      "duration_s": 0.043,
+      "duration_s": 0.038,
       "error": null
     },
     {
@@ -2087,7 +2452,7 @@
         "cmd.exe /c echo hello"
       ],
       "processes": 2,
-      "duration_s": 0.031,
+      "duration_s": 0.035,
       "error": null
     },
     {
@@ -2104,7 +2469,7 @@
         "findstr.exe /i detlab \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt\""
       ],
       "processes": 2,
-      "duration_s": 0.029,
+      "duration_s": 0.027,
       "error": null
     },
     {
@@ -2121,24 +2486,41 @@
         "hostname.exe"
       ],
       "processes": 2,
-      "duration_s": 0.03,
+      "duration_s": 0.028,
       "error": null
     },
     {
-      "key": "baseline-admin/net-use",
+      "key": "baseline-admin/mark-of-the-web",
       "sim": "baseline-admin",
-      "variant": "net-use",
+      "variant": "mark-of-the-web",
       "technique": "-",
       "kind": "benign",
       "status": "ok",
-      "events": 2,
+      "events": 4,
       "hits": {},
       "examples": {},
       "roots": [
-        "net.exe use"
+        "powershell.exe -NoProfile -NonInteractive -Command \"Set-Content -Path 'C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt' -Stream Zone.Identifier -Value '[ZoneTransfer]','ZoneId=3'\""
       ],
       "processes": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.306,
+      "error": null
+    },
+    {
+      "key": "baseline-admin/net-config",
+      "sim": "baseline-admin",
+      "variant": "net-config",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "events": 3,
+      "hits": {},
+      "examples": {},
+      "roots": [
+        "net.exe config workstation"
+      ],
+      "processes": 3,
+      "duration_s": 0.046,
       "error": null
     },
     {
@@ -2155,7 +2537,7 @@
         "ping.exe -n 1 127.0.0.1"
       ],
       "processes": 2,
-      "duration_s": 0.026,
+      "duration_s": 0.027,
       "error": null
     },
     {
@@ -2167,16 +2549,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R06": 1
+        "R08": 1
       },
       "examples": {
-        "R06": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Content -Encoding UTF8 'C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt'\""
+        "R08": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Content -Encoding UTF8 'C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt'\""
       },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -Command \"Get-Content -Encoding UTF8 'C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt'\""
       ],
       "processes": 2,
-      "duration_s": 0.221,
+      "duration_s": 0.236,
       "error": null
     },
     {
@@ -2193,7 +2575,7 @@
         "powershell.exe -NoProfile -NonInteractive -Command Get-Date"
       ],
       "processes": 2,
-      "duration_s": 0.244,
+      "duration_s": 0.281,
       "error": null
     },
     {
@@ -2210,7 +2592,7 @@
         "powershell.exe -NoProfile -NonInteractive -Command \"$PSVersionTable.PSVersion.Major\""
       ],
       "processes": 2,
-      "duration_s": 0.184,
+      "duration_s": 0.203,
       "error": null
     },
     {
@@ -2227,7 +2609,7 @@
         "\"C:\\Users\\analyst\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\" -c \"print('hello')\""
       ],
       "processes": 2,
-      "duration_s": 0.046,
+      "duration_s": 0.05,
       "error": null
     },
     {
@@ -2244,7 +2626,7 @@
         "reg.exe query \"HKCU\\Control Panel\\Desktop\" /v WallPaper"
       ],
       "processes": 2,
-      "duration_s": 0.022,
+      "duration_s": 0.029,
       "error": null
     },
     {
@@ -2256,16 +2638,16 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R09": 1
+        "R12": 1
       },
       "examples": {
-        "R09": "reg.exe add HKCU\\Software\\detlab\\Settings /v Theme /t REG_SZ /d dark /f"
+        "R12": "reg.exe add HKCU\\Software\\detlab\\Settings /v Theme /t REG_SZ /d dark /f"
       },
       "roots": [
         "reg.exe add HKCU\\Software\\detlab\\Settings /v Theme /t REG_SZ /d dark /f"
       ],
       "processes": 2,
-      "duration_s": 0.024,
+      "duration_s": 0.023,
       "error": null
     },
     {
@@ -2282,7 +2664,7 @@
         "sc.exe query Spooler"
       ],
       "processes": 2,
-      "duration_s": 0.021,
+      "duration_s": 0.025,
       "error": null
     },
     {
@@ -2294,16 +2676,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R20": 1
+        "R25": 1
       },
       "examples": {
-        "R20": "tasklist.exe /fi \"imagename eq explorer.exe\""
+        "R25": "tasklist.exe /fi \"imagename eq explorer.exe\""
       },
       "roots": [
         "tasklist.exe /fi \"imagename eq explorer.exe\""
       ],
       "processes": 2,
-      "duration_s": 0.108,
+      "duration_s": 0.141,
       "error": null
     },
     {
@@ -2320,7 +2702,7 @@
         "where.exe notepad"
       ],
       "processes": 2,
-      "duration_s": 0.073,
+      "duration_s": 0.077,
       "error": null
     }
   ]

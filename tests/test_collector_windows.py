@@ -118,6 +118,20 @@ class SnapshotTests(unittest.TestCase):
         ev = diff_registry(mid, snapshot_registry(), None)
         self.assertEqual([e["EventType"] for e in ev], ["DeleteValue"])
 
+    def test_stream_diff(self):
+        from detlab.collector.snapshots import diff_streams, list_streams, snapshot_streams
+        with tempfile.TemporaryDirectory() as d:
+            host = Path(d, "host.txt")
+            host.write_text("main")
+            self.assertEqual(list_streams(str(host)), {})
+            before = snapshot_streams(d)
+            with open(str(host) + ":hidden", "w") as f:
+                f.write("abc")
+            ev = diff_streams(before, snapshot_streams(d))
+            self.assertEqual([(e["EventID"], e["TargetFilename"], e["detlab_change"]) for e in ev],
+                             [(15, str(host) + ":hidden", "created")])
+            self.assertEqual(list_streams(str(host)), {"hidden": 3})
+
     def test_file_diff(self):
         with tempfile.TemporaryDirectory() as d:
             Path(d, "old.txt").write_text("a")

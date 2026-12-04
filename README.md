@@ -18,12 +18,12 @@ Every number below except wall time is asserted by [`tests/test_sample_run.py`](
 
 | Measure | Result |
 |---|---|
-| ATT&CK techniques simulated | 23 (54 attack variants) |
-| Techniques fully covered / partial / gap | 17 / 4 / 2 |
-| Attack variants detected | 48 of 54 |
-| Benign admin commands that raised an alert | 3 of 17 (3 noisy rules) |
-| Processes traced / partial captures | 151 / 0 |
-| Wall time for all 71 variants | 29 s |
+| ATT&CK techniques simulated | 27 (64 attack variants) |
+| Techniques fully covered / partial / gap | 21 / 4 / 2 |
+| Attack variants detected | 58 of 64 |
+| Benign admin commands that raised an alert | 3 of 18 (3 noisy rules) |
+| Processes traced / partial captures | 176 / 0 |
+| Wall time for all 82 variants | 66 s (51 s of it one `tasklist /v`, which waits on window titles) |
 
 What the run shows (each point is a test in `test_sample_run.py`):
 
@@ -31,16 +31,23 @@ What the run shows (each point is a test in `test_sample_run.py`):
   catches 1 of 5 spellings. The broad one (`' -en'` prefix, any dash) catches all 5 but also fires on a
   plain `Get-Content -Encoding UTF8`. The final regex catches all 5 with no false positive.
 - **Layered telemetry matters.** A Run-key rule that reads `reg.exe` command lines misses the same
-  persistence written by PowerShell; the registry-event rule sees all three variants.
+  persistence written by PowerShell; the registry-event rule sees all three variants. The same holds
+  for alternate data streams: one rule on stream events (Sysmon event 15) catches the `cmd` and the
+  PowerShell writes alike, and stays quiet on the Mark of the Web stream a browser would add.
+- **cmd.exe strips the tricks.** `who^ami`, `%v:~1,6%` and `w"h"oami` all start a plain
+  `whoami.exe`, so the image rule still fires; the obfuscation itself is only visible on the parent
+  `cmd.exe` command line, where a separate rule catches all three.
 - **Names lie, PE resources don't.** `whoami.exe` copied to `svchost.exe` and to `notmal.exe`: the
-  name-based rule catches one copy, the `OriginalFileName` (fieldref) rule catches both.
+  name-based rule catches one copy, the `OriginalFileName` (fieldref) rule catches both. Likewise a
+  `.vbs` extension rule misses a script run with `//E:vbscript`, and an `icacls` rule has to know
+  that `*S-1-1-0` is Everyone.
 - **Discovery is noisy.** `tasklist` and `reg add` rules fire on everyday baseline commands. Rules
   written to leave admin work alone (service enumeration skips `sc query Spooler`, share listing skips
-  `net use`) stay quiet on it.
+  `net config`) stay quiet on it.
 - **PowerShell was the blind spot, until it was measured.** The rules for `sc`, `netstat`, `net` and
   `tzutil` caught none of the five cmdlet variants (`Get-Service`, `Get-NetTCPConnection`,
   `Get-LocalGroupMember`, `Get-TimeZone`, `Win32_Share`). One rule written for those cmdlets, after
-  the first score, catches all five with no false positive and took the run from 43 to 48 of 54.
+  the first score, catches all five with no false positive.
 - **Gaps are explicit.** `route print`, `net1 localgroup`, `cmd /c ver`, `dir /s`, `del` and `chcp`
   are simulated and no rule catches them. One rule (shadow-copy deletion) has no
   simulation behind it and is reported as untested.
@@ -86,7 +93,7 @@ precomputed base64 variants), and conditions go through a recursive-descent pars
 
 **3. Scoring that a detection engineer would trust.** Each technique runs as several *variants*
 (other flags, other dash characters, other binaries, other tools) so a rule's brittleness is
-measured rather than assumed. A benign baseline of 17 everyday admin commands, several chosen to look
+measured rather than assumed. A benign baseline of 18 everyday admin commands, several chosen to look
 like attacks, measures false positives. Per rule: variant recall over its own tagged techniques and
 precision against the baseline. Per technique: covered (every variant fired at least one rule), partial or gap. A variant counts as detected when *any* rule fires on it, not only rules tagged with its technique; in the sample run no variant is caught only by a rule tagged for another technique. Output: a frosted-glass HTML
 report, `scorecard.json`, and an ATT&CK Navigator layer.
@@ -95,14 +102,14 @@ report, `scorecard.json`, and an ATT&CK Navigator layer.
 
 ```mermaid
 flowchart LR
-    C[simulations/catalog.yml<br/>24 sims, 71 variants] --> R[runner]
+    C[simulations/catalog.yml<br/>28 sims, 82 variants] --> R[runner]
     R -->|CreateProcess suspended<br/>+ AssignProcessToJobObject| J[Job Object<br/>KILL_ON_JOB_CLOSE]
     J -->|JOB_OBJECT_MSG_NEW_PROCESS<br/>via I/O completion port| T[listener thread<br/>image, cmdline, parent,<br/>user, integrity, PE version]
     R --> S[file + HKCU registry<br/>snapshots before/after]
     T --> E[(events.jsonl<br/>Sysmon-shaped, labelled,<br/>redacted)]
     S --> E
     X[wevtutil XML from a<br/>real Sysmon host] -.->|ingest-sysmon| E
-    Y[rules/*.yml<br/>28 Sigma rules] --> G[Sigma engine<br/>parse + compile]
+    Y[rules/*.yml<br/>33 Sigma rules] --> G[Sigma engine<br/>parse + compile]
     E --> SC[scoring<br/>variants x rules]
     G --> SC
     SC --> H[report.html]
@@ -130,10 +137,10 @@ start runs/mine/report.html
 
 ```powershell
 py -m detlab score examples/sample-run --min-variant-recall 0.8   # replay, any OS; exits 1 below the gate
-py -m detlab lint --strict                                        # compile every rule, fail on warnings
+py -m detlab lint --strict                                        # compile + spec checks (status, dates, ids, tags, file names)
 py -m detlab run --only ps-encoded,run-key                        # a subset of simulations
 py -m detlab cleanup --strict                                     # remove leftovers; exit 1 if there were any
-py -m unittest discover -s tests -t .                             # 104 tests
+py -m unittest discover -s tests -t .                             # 110 tests
 ```
 
 Add a rule by dropping a Sigma YAML file in `rules/`; add a technique by adding a simulation with
@@ -166,7 +173,7 @@ property a detection test needs and an EDR cannot have.
 ## Limits
 
 - Fields recorded: Sysmon event 1 fields (image, command line, parent image and command line, user,
-  integrity level, hashes, version-resource fields), 11 (`TargetFilename`), 12/13 (`TargetObject`,
+  integrity level, hashes, version-resource fields), 11 and 15 (`TargetFilename`, with `path:stream` for named streams), 12/13 (`TargetObject`,
   `Details`, `EventType`). Not recorded: `LogonId`, `TerminalSessionId`, and anything network-related.
 - Process telemetry comes from the job tracer; file and registry events come from before/after
   snapshots of the lab folder and a few HKCU keys. Snapshot events cannot name the process that made
@@ -194,11 +201,11 @@ detlab/sigma/        values.py (modifiers), condition.py (parser), rule.py (load
 detlab/collector/    win32.py (ctypes), jobtrace.py, snapshots.py, sysmon_xml.py
 detlab/              catalog.py, actions.py, runner.py, scoring.py, redact.py, attack.py, cli.py
 detlab/report/       template.html (glass UI) + builder
-rules/               28 Sigma rules, by tactic
+rules/               33 Sigma rules, by tactic
 simulations/         catalog.yml
 examples/sample-run/ events.jsonl, manifest.json, scorecard.json, navigator_layer.json, report.html
 scripts/             measure_capture.py, make_demo_gif.py, publish.ps1
-tests/               104 unittest tests (live Windows collector tests skip on other OSes)
+tests/               110 unittest tests (live Windows collector tests skip on other OSes)
 ```
 
 ## License

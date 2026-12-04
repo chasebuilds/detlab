@@ -1,0 +1,20 @@
+title: Script host runs a script from a user-writable folder
+id: 34336f74-4258-478e-b44b-092bf56a52ea
+status: experimental
+description: >
+  cscript or wscript with a script under AppData, Temp, Downloads or Users\Public, whatever the
+  extension or forced engine. Scripts deployed by admins usually live on a share or in
+  Program Files.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.execution, attack.t1059.005]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection_img:
+    - Image|endswith: ['\cscript.exe', '\wscript.exe']
+    - OriginalFileName: ['cscript.exe', 'wscript.exe']
+  selection_path:
+    CommandLine|contains: ['\AppData\', '\Temp\', '\Downloads\', '\Users\Public\']
+  condition: all of selection_*
+falsepositives: [Installers that unpack a helper script to Temp]
+level: medium
