@@ -29,9 +29,9 @@ class SampleRunTests(unittest.TestCase):
     def test_headline_numbers(self):
         s = self.card.summary
         self.assertEqual((s["techniques_simulated"], s["techniques_covered"], s["techniques_partial"], s["techniques_gap"]),
-                         (16, 11, 3, 2))
-        self.assertEqual((s["attack_variants_detected"], s["attack_variants"]), (28, 34))
-        self.assertEqual((s["benign_variants_alerting"], s["benign_variants"]), (3, 15))
+                         (23, 17, 4, 2))
+        self.assertEqual((s["attack_variants_detected"], s["attack_variants"]), (48, 54))
+        self.assertEqual((s["benign_variants_alerting"], s["benign_variants"]), (3, 17))
         self.assertEqual(s["partial_captures"], 0)
         self.assertEqual(s["variants_not_scored"], 0)
         self.assertFalse(self.manifest["host"]["admin"])
@@ -49,7 +49,7 @@ class SampleRunTests(unittest.TestCase):
             with self.subTest(variant=v.key):
                 self.assertTrue(own, f"only off-technique rules: {list(v.rule_hits)}")
             checked += 1
-        self.assertEqual(checked, 28)
+        self.assertEqual(checked, 48)
 
     def test_powershell_rule_progression(self):
         """Naive misses abbreviations; broad catches all but fires on -Encoding; precise does both."""
@@ -81,9 +81,32 @@ class SampleRunTests(unittest.TestCase):
     def test_known_gaps(self):
         missed = sorted(k for k, v in self.variants.items() if v.kind == "attack" and not v.detected)
         self.assertEqual(missed, [
-            "dir-discovery/dir-recursive", "file-deletion/del", "local-groups/net1",
-            "local-groups/powershell", "netconfig/route-print", "systeminfo/ver-via-cmd",
+            "dir-discovery/dir-recursive", "file-deletion/del", "language-discovery/chcp",
+            "local-groups/net1", "netconfig/route-print", "systeminfo/ver-via-cmd",
         ])
+
+    def test_new_baseline_commands_stay_quiet(self):
+        """A one-service sc query and net use look like discovery but must not alert."""
+        for key in ("baseline-admin/sc-query-one", "baseline-admin/net-use"):
+            self.assertEqual(self.variants[key].rule_hits, {}, key)
+
+    def test_neq_rule_in_the_wild(self):
+        """The tzutil item uses |neq; it must still fire on /g."""
+        rule = self.by_title["Time zone discovery with w32tm or tzutil"]
+        self.assertIn("time-discovery/tzutil-get", rule.tp_variants)
+        self.assertEqual(rule.fp_variants, [])
+
+    def test_cmdlet_rule_closes_the_powershell_blind_spot(self):
+        """Binary-focused rules miss every cmdlet variant; the cmdlet rule written after the first score catches them."""
+        cmdlet_variants = ["local-groups/powershell", "net-connections/powershell", "services/powershell",
+                           "share-discovery/cim", "time-discovery/powershell"]
+        rule = self.by_title["PowerShell discovery cmdlets on the command line"]
+        self.assertEqual(sorted(rule.tp_variants), cmdlet_variants)
+        self.assertEqual(rule.fp_variants, [])
+        others = [r for r in self.card.rules if r.title != rule.title]
+        for key in cmdlet_variants:
+            with self.subTest(variant=key):
+                self.assertFalse(any(key in r.tp_variants for r in others))
 
 
 if __name__ == "__main__":

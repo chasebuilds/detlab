@@ -1,0 +1,15 @@
+title: Password policy discovery with net accounts
+id: 4916339d-f70f-48a4-b427-8e98c6ac6e9a
+status: experimental
+description: net or net1 reading the local password and lockout policy.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1201]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    Image|endswith: ['\net.exe', '\net1.exe']
+    CommandLine|contains: ' accounts'
+  condition: selection
+falsepositives: [Admins checking policy after a change]
+level: medium

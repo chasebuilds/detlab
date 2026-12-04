@@ -1,0 +1,20 @@
+title: Time zone discovery with w32tm or tzutil
+id: fa55b9e0-acf1-4da4-a8f5-dfda8a0b0e8f
+status: experimental
+description: >
+  w32tm /tz, or tzutil used for anything except setting the zone (the neq item negates the
+  whole match, so "-s" in any dash style is excluded). PowerShell Get-TimeZone is a known gap.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1124]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_w32tm:
+    Image|endswith: '\w32tm.exe'
+    CommandLine|windash|contains: ' -tz'
+  sel_tzutil:
+    Image|endswith: '\tzutil.exe'
+    CommandLine|windash|contains|neq: ' -s '
+  condition: 1 of sel_*
+falsepositives: [Clock troubleshooting]
+level: low

@@ -1,0 +1,20 @@
+title: Service enumeration with sc or net start
+id: 67dc816c-5694-4fef-8c78-0085029aa696
+status: experimental
+description: >
+  Lists every service. A query for one named service (sc query Spooler) is normal admin work
+  and is left out on purpose, so the regex only matches a query with no service name.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1007]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_sc:
+    Image|endswith: '\sc.exe'
+    CommandLine|re|i: '\bsc(\.exe)?"?\s+query(ex)?(\s+(type|state)=\s*\S+)*\s*$'
+  sel_net:
+    Image|endswith: ['\net.exe', '\net1.exe']
+    CommandLine|re|i: '\bnet1?(\.exe)?"?\s+start\s*$'
+  condition: 1 of sel_*
+falsepositives: [Inventory scripts]
+level: low

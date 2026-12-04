@@ -91,6 +91,68 @@ simulations:
     variants:
       - {id: dir-recursive, steps: ["cmd.exe /c dir /s /b \"{lab}\""]}
 
+  - id: net-connections
+    technique: T1049
+    name: System network connections discovery
+    kind: attack
+    variants:
+      - {id: netstat-ano, steps: ["netstat.exe -ano"]}
+      - {id: netstat-slash, steps: ["netstat.exe /an"]}
+      - {id: powershell, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"Get-NetTCPConnection | Out-Null\""]}
+
+  - id: services
+    technique: T1007
+    name: System service discovery
+    kind: attack
+    variants:
+      - {id: sc-query, steps: ["sc.exe query"]}
+      - {id: sc-queryex-all, steps: ["sc.exe queryex type= service state= all"]}
+      - {id: net-start, steps: ["net.exe start"]}
+      - {id: powershell, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"Get-Service | Out-Null\""]}
+
+  - id: query-registry
+    technique: T1012
+    name: Query the registry for OS and software inventory
+    kind: attack
+    variants:
+      - {id: os-version, steps: ["reg.exe query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" /v ProductName"]}
+      - {id: installed-software, steps: ["reg.exe query HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall"]}
+      - {id: powershell, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' | Out-Null\""]}
+
+  - id: time-discovery
+    technique: T1124
+    name: System time and time zone discovery
+    kind: attack
+    variants:
+      - {id: w32tm-tz, steps: ["w32tm.exe /tz"]}
+      - {id: tzutil-get, steps: ["tzutil.exe /g"]}
+      - {id: powershell, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"Get-TimeZone | Out-Null\""]}
+
+  - id: password-policy
+    technique: T1201
+    name: Password policy discovery
+    kind: attack
+    variants:
+      - {id: net, steps: ["net.exe accounts"]}
+      - {id: net1, steps: ["net1.exe accounts"]}
+
+  - id: share-discovery
+    technique: T1135
+    name: Network share discovery (local shares only)
+    kind: attack
+    variants:
+      - {id: net-share, steps: ["net.exe share"]}
+      - {id: cim, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"Get-CimInstance Win32_Share | Out-Null\""]}
+
+  - id: language-discovery
+    technique: T1614.001
+    name: System language discovery
+    kind: attack
+    variants:
+      - {id: reg-locale, steps: ["reg.exe query \"HKCU\\Control Panel\\International\" /v LocaleName"]}
+      - {id: powershell, steps: ["powershell.exe -NoProfile -NonInteractive -Command \"Get-Culture | Out-Null\""]}
+      - {id: chcp, steps: ["cmd.exe /c chcp"]}
+
   # --- Defense evasion ---------------------------------------------------
   - id: certutil-decode
     technique: T1140
@@ -198,6 +260,8 @@ simulations:
       - {id: where, steps: ["where.exe notepad"]}
       - {id: ping-localhost, steps: ["ping.exe -n 1 127.0.0.1"]}
       - {id: hostname, steps: ["hostname.exe"]}
+      - {id: sc-query-one, steps: ["sc.exe query Spooler"]}
+      - {id: net-use, steps: ["net.exe use"]}
     cleanup:
       - delete: "{lab}\\readme.txt"
       - delete: "{lab}\\readme.b64"

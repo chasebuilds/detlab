@@ -127,6 +127,22 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual([Path(e["TargetFilename"]).name for e in ev], ["new.txt"])
 
 
+class CleanupTests(unittest.TestCase):
+    def test_cleanup_reports_only_real_leftovers(self):
+        from detlab.actions import cleanup_all
+        run_key = r"Software\Microsoft\Windows\CurrentVersion\Run"
+        with tempfile.TemporaryDirectory() as lab:
+            cleanup_all(lab)  # start clean
+            Path(lab, "left.txt").write_text("x")
+            with winreg.CreateKey(winreg.HKEY_CURRENT_USER, run_key) as h:
+                winreg.SetValueEx(h, "DetlabCanary", 0, winreg.REG_SZ, "cmd /c exit")
+            removed = cleanup_all(lab)
+            self.assertIn("HKCU\\" + run_key + "\\DetlabCanary", removed)
+            self.assertTrue(any(r.endswith("left.txt") for r in removed))
+            self.assertEqual(len(removed), 2)
+            self.assertEqual(cleanup_all(lab), [])
+
+
 class RunnerTests(unittest.TestCase):
     def test_mini_run_labels_events_and_cleans_up(self):
         with tempfile.TemporaryDirectory() as d:

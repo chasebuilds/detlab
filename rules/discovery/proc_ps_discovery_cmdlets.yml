@@ -1,0 +1,27 @@
+title: PowerShell discovery cmdlets on the command line
+id: eccb8311-f9d9-4589-8361-aadae5272c85
+status: experimental
+description: >
+  Written after the first scored run showed that the rules for sc, netstat, net and tzutil say
+  nothing about the cmdlets that do the same job. Matches the full cmdlet names only: aliases
+  (gsv, gcim) and script-block content are not covered, since this lab records process creation,
+  not PowerShell script-block logging.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1007, attack.t1049, attack.t1069.001, attack.t1124, attack.t1135]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection_img:
+    - Image|endswith: ['\powershell.exe', '\pwsh.exe']
+    - OriginalFileName: ['PowerShell.EXE', 'pwsh.dll']
+  selection_cmdlet:
+    CommandLine|contains:
+      - 'Get-Service'
+      - 'Get-NetTCPConnection'
+      - 'Get-LocalGroupMember'
+      - 'Get-TimeZone'
+      - 'Win32_Share'
+      - 'Get-SmbShare'
+  condition: all of selection_*
+falsepositives: [Admin and monitoring scripts that check services or connections]
+level: low

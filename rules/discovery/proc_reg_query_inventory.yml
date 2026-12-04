@@ -1,0 +1,22 @@
+title: Registry query for OS version or installed software
+id: e5116a00-0a5b-42c9-9390-2ddcf109c2a2
+status: experimental
+description: >
+  reg.exe or PowerShell reading the keys that hold the Windows version and the installed
+  program list. Queries of other keys (desktop settings, environment) do not match.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1012]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection_img:
+    Image|endswith: ['\reg.exe', '\powershell.exe', '\pwsh.exe']
+  selection_key:
+    CommandLine|contains:
+      - '\Windows NT\CurrentVersion'
+      - '\Windows\CurrentVersion\Uninstall'
+  filter_write:
+    CommandLine|contains: [' add ', ' delete ', 'Set-ItemProperty', 'New-ItemProperty']
+  condition: all of selection_* and not filter_write
+falsepositives: [Software inventory agents, installers]
+level: low

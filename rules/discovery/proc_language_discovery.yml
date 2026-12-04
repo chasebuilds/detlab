@@ -1,0 +1,20 @@
+title: System language discovery
+id: fda04830-8b4c-42fb-b1d5-b1a75b6acf2d
+status: experimental
+description: >
+  Reads of the locale settings key or the PowerShell culture cmdlets. chcp is left out on
+  purpose: batch files call it constantly, so a rule on it would be all noise.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1614.001]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    CommandLine|contains:
+      - 'Control Panel\International'
+      - 'Get-Culture'
+      - 'Get-WinSystemLocale'
+      - 'Get-WinUserLanguageList'
+  condition: selection
+falsepositives: [Localization scripts]
+level: low

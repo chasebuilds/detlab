@@ -1,8 +1,8 @@
 {
-  "run_id": "20261204-100603",
+  "run_id": "20261204-104236",
   "detlab_version": "0.1.0",
-  "started": "2026-12-04T10:06:03",
-  "duration_s": 21.3,
+  "started": "2026-12-04T10:42:36",
+  "duration_s": 28.75,
   "host": {
     "os": "Windows-11-10.0.26200-SP0",
     "python": "3.14.3",
@@ -10,7 +10,7 @@
     "collector": "job-object tracer + file/registry snapshots",
     "redacted": true
   },
-  "events": 111,
+  "events": 159,
   "variants": [
     {
       "sim_id": "ps-encoded",
@@ -24,7 +24,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.344,
+      "duration_s": 0.239,
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.284,
+      "duration_s": 0.229,
       "error": null
     },
     {
@@ -54,7 +54,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.245,
+      "duration_s": 0.237,
       "error": null
     },
     {
@@ -69,7 +69,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.236,
+      "duration_s": 0.233,
       "error": null
     },
     {
@@ -84,7 +84,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.244,
+      "duration_s": 0.236,
       "error": null
     },
     {
@@ -99,7 +99,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.732,
+      "duration_s": 0.808,
       "error": null
     },
     {
@@ -114,7 +114,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.585,
+      "duration_s": 0.423,
       "error": null
     },
     {
@@ -129,7 +129,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.027,
+      "duration_s": 0.032,
       "error": null
     },
     {
@@ -159,7 +159,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.03,
       "error": null
     },
     {
@@ -174,7 +174,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 2.994,
+      "duration_s": 2.862,
       "error": null
     },
     {
@@ -189,7 +189,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.04,
+      "duration_s": 0.029,
       "error": null
     },
     {
@@ -204,7 +204,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.125,
+      "duration_s": 0.041,
       "error": null
     },
     {
@@ -219,7 +219,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.105,
+      "duration_s": 0.099,
       "error": null
     },
     {
@@ -234,7 +234,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.324,
+      "duration_s": 0.343,
       "error": null
     },
     {
@@ -249,7 +249,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 12.458,
+      "duration_s": 17.976,
       "error": null
     },
     {
@@ -264,7 +264,7 @@
       "processes": 3,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.048,
+      "duration_s": 0.038,
       "error": null
     },
     {
@@ -279,7 +279,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.022,
+      "duration_s": 0.026,
       "error": null
     },
     {
@@ -294,7 +294,7 @@
       "processes": 3,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.035,
+      "duration_s": 0.032,
       "error": null
     },
     {
@@ -324,7 +324,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.283,
+      "duration_s": 0.265,
       "error": null
     },
     {
@@ -339,7 +339,307 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
+      "duration_s": 0.027,
+      "error": null
+    },
+    {
+      "sim_id": "net-connections",
+      "variant": "netstat-ano",
+      "technique": "T1049",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.033,
+      "error": null
+    },
+    {
+      "sim_id": "net-connections",
+      "variant": "netstat-slash",
+      "technique": "T1049",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.028,
+      "error": null
+    },
+    {
+      "sim_id": "net-connections",
+      "variant": "powershell",
+      "technique": "T1049",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.804,
+      "error": null
+    },
+    {
+      "sim_id": "services",
+      "variant": "sc-query",
+      "technique": "T1007",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.027,
+      "error": null
+    },
+    {
+      "sim_id": "services",
+      "variant": "sc-queryex-all",
+      "technique": "T1007",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.032,
+      "error": null
+    },
+    {
+      "sim_id": "services",
+      "variant": "net-start",
+      "technique": "T1007",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 3,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.043,
+      "error": null
+    },
+    {
+      "sim_id": "services",
+      "variant": "powershell",
+      "technique": "T1007",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.218,
+      "error": null
+    },
+    {
+      "sim_id": "query-registry",
+      "variant": "os-version",
+      "technique": "T1012",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.024,
+      "error": null
+    },
+    {
+      "sim_id": "query-registry",
+      "variant": "installed-software",
+      "technique": "T1012",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.028,
+      "error": null
+    },
+    {
+      "sim_id": "query-registry",
+      "variant": "powershell",
+      "technique": "T1012",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.215,
+      "error": null
+    },
+    {
+      "sim_id": "time-discovery",
+      "variant": "w32tm-tz",
+      "technique": "T1124",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.021,
+      "error": null
+    },
+    {
+      "sim_id": "time-discovery",
+      "variant": "tzutil-get",
+      "technique": "T1124",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.024,
+      "error": null
+    },
+    {
+      "sim_id": "time-discovery",
+      "variant": "powershell",
+      "technique": "T1124",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.209,
+      "error": null
+    },
+    {
+      "sim_id": "password-policy",
+      "variant": "net",
+      "technique": "T1201",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 3,
+      "partial": 0,
+      "events": 3,
       "duration_s": 0.031,
+      "error": null
+    },
+    {
+      "sim_id": "password-policy",
+      "variant": "net1",
+      "technique": "T1201",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.028,
+      "error": null
+    },
+    {
+      "sim_id": "share-discovery",
+      "variant": "net-share",
+      "technique": "T1135",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 3,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.035,
+      "error": null
+    },
+    {
+      "sim_id": "share-discovery",
+      "variant": "cim",
+      "technique": "T1135",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.295,
+      "error": null
+    },
+    {
+      "sim_id": "language-discovery",
+      "variant": "reg-locale",
+      "technique": "T1614.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.023,
+      "error": null
+    },
+    {
+      "sim_id": "language-discovery",
+      "variant": "powershell",
+      "technique": "T1614.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.233,
+      "error": null
+    },
+    {
+      "sim_id": "language-discovery",
+      "variant": "chcp",
+      "technique": "T1614.001",
+      "kind": "attack",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 3,
+      "partial": 0,
+      "events": 3,
+      "duration_s": 0.042,
       "error": null
     },
     {
@@ -354,7 +654,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.046,
+      "duration_s": 0.045,
       "error": null
     },
     {
@@ -369,7 +669,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.04,
+      "duration_s": 0.035,
       "error": null
     },
     {
@@ -384,7 +684,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.086,
+      "duration_s": 0.108,
       "error": null
     },
     {
@@ -399,7 +699,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.25,
+      "duration_s": 0.27,
       "error": null
     },
     {
@@ -429,7 +729,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.026,
+      "duration_s": 0.028,
       "error": null
     },
     {
@@ -444,7 +744,7 @@
       "processes": 3,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.042,
+      "duration_s": 0.04,
       "error": null
     },
     {
@@ -474,7 +774,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.023,
+      "duration_s": 0.021,
       "error": null
     },
     {
@@ -504,7 +804,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.025,
+      "duration_s": 0.024,
       "error": null
     },
     {
@@ -519,7 +819,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.221,
+      "duration_s": 0.213,
       "error": null
     },
     {
@@ -534,7 +834,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.272,
+      "duration_s": 0.244,
       "error": null
     },
     {
@@ -549,7 +849,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.191,
+      "duration_s": 0.184,
       "error": null
     },
     {
@@ -564,7 +864,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.225,
+      "duration_s": 0.221,
       "error": null
     },
     {
@@ -579,7 +879,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.029,
+      "duration_s": 0.031,
       "error": null
     },
     {
@@ -594,7 +894,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.039,
+      "duration_s": 0.043,
       "error": null
     },
     {
@@ -609,7 +909,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.037,
+      "duration_s": 0.041,
       "error": null
     },
     {
@@ -624,7 +924,7 @@
       "processes": 2,
       "partial": 0,
       "events": 3,
-      "duration_s": 0.028,
+      "duration_s": 0.024,
       "error": null
     },
     {
@@ -639,7 +939,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.027,
+      "duration_s": 0.022,
       "error": null
     },
     {
@@ -655,7 +955,7 @@
       "processes": 4,
       "partial": 0,
       "events": 4,
-      "duration_s": 0.045,
+      "duration_s": 0.043,
       "error": null
     },
     {
@@ -670,7 +970,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.1,
+      "duration_s": 0.108,
       "error": null
     },
     {
@@ -685,7 +985,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.03,
+      "duration_s": 0.029,
       "error": null
     },
     {
@@ -700,7 +1000,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.044,
+      "duration_s": 0.046,
       "error": null
     },
     {
@@ -730,7 +1030,7 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.036,
+      "duration_s": 0.026,
       "error": null
     },
     {
@@ -745,7 +1045,37 @@
       "processes": 2,
       "partial": 0,
       "events": 2,
-      "duration_s": 0.026,
+      "duration_s": 0.03,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "sc-query-one",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.021,
+      "error": null
+    },
+    {
+      "sim_id": "baseline-admin",
+      "variant": "net-use",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "exit_codes": [
+        0
+      ],
+      "processes": 2,
+      "partial": 0,
+      "events": 2,
+      "duration_s": 0.028,
       "error": null
     }
   ]

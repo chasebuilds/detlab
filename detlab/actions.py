@@ -74,19 +74,22 @@ def _delete(p: Path) -> None:
         os.remove(p)
 
 
-def _reg_delete_value(key: str, value: str) -> None:
+def _reg_delete_value(key: str, value: str) -> bool:
+    """True if the value existed and is now gone."""
     if winreg is None:
-        return
+        return False
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key, 0, winreg.KEY_SET_VALUE) as h:
             winreg.DeleteValue(h, value)
+        return True
     except FileNotFoundError:
-        pass
+        return False
 
 
-def _reg_delete_tree(key: str) -> None:
+def _reg_delete_tree(key: str) -> bool:
+    """True if the key existed and is now gone."""
     if winreg is None:
-        return
+        return False
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key, 0, winreg.KEY_ALL_ACCESS) as h:
             while True:
@@ -96,20 +99,24 @@ def _reg_delete_tree(key: str) -> None:
                     break
                 _reg_delete_tree(f"{key}\\{sub}")
         winreg.DeleteKey(winreg.HKEY_CURRENT_USER, key)
+        return True
     except FileNotFoundError:
-        pass
+        return False
 
 
 def cleanup_all(lab: str) -> list[str]:
-    """Remove every artifact any simulation can leave. Safe to run any time."""
+    """Remove every artifact any simulation can leave. Safe to run any time.
+
+    Returns only what was actually there, so an empty list means a clean machine.
+    """
     done = []
     for key, value in sorted(ALLOWED_REG_VALUES):
-        _reg_delete_value(key, value)
-        done.append(f"HKCU\\{key}\\{value}")
-    _reg_delete_tree(ALLOWED_REG_KEY_PREFIX)
-    done.append(f"HKCU\\{ALLOWED_REG_KEY_PREFIX}")
+        if _reg_delete_value(key, value):
+            done.append(f"HKCU\\{key}\\{value}")
+    if _reg_delete_tree(ALLOWED_REG_KEY_PREFIX):
+        done.append(f"HKCU\\{ALLOWED_REG_KEY_PREFIX}")
     if os.path.isdir(lab):
         for p in Path(lab).iterdir():
             _delete(p)
-        done.append(lab)
+            done.append(str(p))
     return done

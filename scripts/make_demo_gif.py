@@ -1,7 +1,8 @@
 """Build docs/img/demo.gif from the report screenshots (needs Pillow).
 
 Screenshots come from headless Edge, one per report view:
-  msedge --headless=new --window-size=1280,1500 --screenshot=docs/img/<view>.png report.html#<view>
+  msedge --headless=new --virtual-time-budget=5000 --window-size=1280,1500 --screenshot=docs/img/<view>.png report.html#<view>
+(the time budget lets the entrance animations finish; without it the first view is blurred)
 """
 
 from pathlib import Path

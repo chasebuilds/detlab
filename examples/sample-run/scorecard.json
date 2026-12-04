@@ -1,8 +1,8 @@
 {
   "meta": {
-    "run_id": "20261204-100603",
-    "started": "2026-12-04T10:06:03",
-    "duration_s": 21.3,
+    "run_id": "20261204-104236",
+    "started": "2026-12-04T10:42:36",
+    "duration_s": 28.75,
     "detlab_version": "0.1.0",
     "host": {
       "os": "Windows-11-10.0.26200-SP0",
@@ -13,20 +13,20 @@
     }
   },
   "summary": {
-    "rules": 20,
+    "rules": 28,
     "rules_untested": 1,
     "rules_with_fp": 3,
-    "techniques_simulated": 16,
-    "techniques_covered": 11,
-    "techniques_partial": 3,
+    "techniques_simulated": 23,
+    "techniques_covered": 17,
+    "techniques_partial": 4,
     "techniques_gap": 2,
-    "attack_variants": 34,
-    "attack_variants_detected": 28,
-    "benign_variants": 15,
+    "attack_variants": 54,
+    "attack_variants_detected": 48,
+    "benign_variants": 17,
     "benign_variants_alerting": 3,
     "variants_not_scored": 0,
-    "events": 111,
-    "processes_traced": 103,
+    "events": 159,
+    "processes_traced": 151,
     "partial_captures": 0
   },
   "techniques": [
@@ -148,6 +148,29 @@
       ]
     },
     {
+      "id": "T1007",
+      "name": "System Service Discovery",
+      "tactic": "discovery",
+      "variants": 4,
+      "detected": 4,
+      "status": "covered",
+      "rules": [
+        "67dc816c-5694-4fef-8c78-0085029aa696",
+        "eccb8311-f9d9-4589-8361-aadae5272c85"
+      ]
+    },
+    {
+      "id": "T1012",
+      "name": "Query Registry",
+      "tactic": "discovery",
+      "variants": 3,
+      "detected": 3,
+      "status": "covered",
+      "rules": [
+        "e5116a00-0a5b-42c9-9390-2ddcf109c2a2"
+      ]
+    },
+    {
       "id": "T1016",
       "name": "System Network Configuration Discovery",
       "tactic": "discovery",
@@ -170,6 +193,18 @@
       ]
     },
     {
+      "id": "T1049",
+      "name": "System Network Connections Discovery",
+      "tactic": "discovery",
+      "variants": 3,
+      "detected": 3,
+      "status": "covered",
+      "rules": [
+        "5d01e37e-06e7-474b-8e79-efb843bce50a",
+        "eccb8311-f9d9-4589-8361-aadae5272c85"
+      ]
+    },
+    {
       "id": "T1057",
       "name": "Process Discovery",
       "tactic": "discovery",
@@ -185,10 +220,11 @@
       "name": "Permission Groups Discovery: Local Groups",
       "tactic": "discovery",
       "variants": 3,
-      "detected": 1,
+      "detected": 2,
       "status": "partial",
       "rules": [
-        "66b84bc5-796e-4c48-8dd2-ba270852aeeb"
+        "66b84bc5-796e-4c48-8dd2-ba270852aeeb",
+        "eccb8311-f9d9-4589-8361-aadae5272c85"
       ]
     },
     {
@@ -220,6 +256,52 @@
       "status": "covered",
       "rules": [
         "6814ee2c-cf62-4005-a15b-7a1c57ef1805"
+      ]
+    },
+    {
+      "id": "T1124",
+      "name": "System Time Discovery",
+      "tactic": "discovery",
+      "variants": 3,
+      "detected": 3,
+      "status": "covered",
+      "rules": [
+        "eccb8311-f9d9-4589-8361-aadae5272c85",
+        "fa55b9e0-acf1-4da4-a8f5-dfda8a0b0e8f"
+      ]
+    },
+    {
+      "id": "T1135",
+      "name": "Network Share Discovery",
+      "tactic": "discovery",
+      "variants": 2,
+      "detected": 2,
+      "status": "covered",
+      "rules": [
+        "9c14a9b3-2952-45ee-ad3b-486f6159a317",
+        "eccb8311-f9d9-4589-8361-aadae5272c85"
+      ]
+    },
+    {
+      "id": "T1201",
+      "name": "Password Policy Discovery",
+      "tactic": "discovery",
+      "variants": 2,
+      "detected": 2,
+      "status": "covered",
+      "rules": [
+        "4916339d-f70f-48a4-b427-8e98c6ac6e9a"
+      ]
+    },
+    {
+      "id": "T1614.001",
+      "name": "System Location Discovery: System Language Discovery",
+      "tactic": "discovery",
+      "variants": 3,
+      "detected": 2,
+      "status": "partial",
+      "rules": [
+        "fda04830-8b4c-42fb-b1d5-b1a75b6acf2d"
       ]
     },
     {
@@ -501,6 +583,72 @@
     },
     {
       "code": "R14",
+      "id": "eccb8311-f9d9-4589-8361-aadae5272c85",
+      "title": "PowerShell discovery cmdlets on the command line",
+      "level": "low",
+      "path": "rules/discovery/proc_ps_discovery_cmdlets.yml",
+      "techniques": [
+        "T1007",
+        "T1049",
+        "T1069.001",
+        "T1124",
+        "T1135"
+      ],
+      "tp": [
+        "services/powershell",
+        "net-connections/powershell",
+        "local-groups/powershell",
+        "time-discovery/powershell",
+        "share-discovery/cim"
+      ],
+      "fp": [],
+      "own_variants": 15,
+      "own_detected": 5,
+      "recall": 0.3333333333333333,
+      "precision": 1.0
+    },
+    {
+      "code": "R15",
+      "id": "67dc816c-5694-4fef-8c78-0085029aa696",
+      "title": "Service enumeration with sc or net start",
+      "level": "low",
+      "path": "rules/discovery/proc_service_enum.yml",
+      "techniques": [
+        "T1007"
+      ],
+      "tp": [
+        "services/net-start",
+        "services/sc-query",
+        "services/sc-queryex-all"
+      ],
+      "fp": [],
+      "own_variants": 4,
+      "own_detected": 3,
+      "recall": 0.75,
+      "precision": 1.0
+    },
+    {
+      "code": "R16",
+      "id": "e5116a00-0a5b-42c9-9390-2ddcf109c2a2",
+      "title": "Registry query for OS version or installed software",
+      "level": "low",
+      "path": "rules/discovery/proc_reg_query_inventory.yml",
+      "techniques": [
+        "T1012"
+      ],
+      "tp": [
+        "query-registry/installed-software",
+        "query-registry/os-version",
+        "query-registry/powershell"
+      ],
+      "fp": [],
+      "own_variants": 3,
+      "own_detected": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "code": "R17",
       "id": "e7ff1cb9-19cd-4b7d-aeaf-2d200143cc33",
       "title": "Full network configuration dump with ipconfig",
       "level": "low",
@@ -518,7 +666,7 @@
       "precision": 1.0
     },
     {
-      "code": "R15",
+      "code": "R18",
       "id": "42262872-2e52-47fb-af3e-aa9e6406ac7e",
       "title": "Whoami execution",
       "level": "low",
@@ -540,7 +688,26 @@
       "precision": 1.0
     },
     {
-      "code": "R16",
+      "code": "R19",
+      "id": "5d01e37e-06e7-474b-8e79-efb843bce50a",
+      "title": "Netstat lists all connections",
+      "level": "low",
+      "path": "rules/discovery/proc_netstat.yml",
+      "techniques": [
+        "T1049"
+      ],
+      "tp": [
+        "net-connections/netstat-ano",
+        "net-connections/netstat-slash"
+      ],
+      "fp": [],
+      "own_variants": 3,
+      "own_detected": 2,
+      "recall": 0.6666666666666666,
+      "precision": 1.0
+    },
+    {
+      "code": "R20",
       "id": "cca41a65-33b0-4fcf-889d-0d23718e687b",
       "title": "Process listing with tasklist",
       "level": "informational",
@@ -561,7 +728,7 @@
       "precision": 0.6666666666666666
     },
     {
-      "code": "R17",
+      "code": "R21",
       "id": "66b84bc5-796e-4c48-8dd2-ba270852aeeb",
       "title": "Local administrators group enumeration (net.exe only)",
       "level": "low",
@@ -579,7 +746,7 @@
       "precision": 1.0
     },
     {
-      "code": "R18",
+      "code": "R22",
       "id": "9ef6abeb-1120-4315-8d93-d69ef7c5aec9",
       "title": "Systeminfo execution",
       "level": "low",
@@ -597,7 +764,7 @@
       "precision": 1.0
     },
     {
-      "code": "R19",
+      "code": "R23",
       "id": "6814ee2c-cf62-4005-a15b-7a1c57ef1805",
       "title": "Local account enumeration with net or net1",
       "level": "low",
@@ -616,7 +783,82 @@
       "precision": 1.0
     },
     {
-      "code": "R20",
+      "code": "R24",
+      "id": "fa55b9e0-acf1-4da4-a8f5-dfda8a0b0e8f",
+      "title": "Time zone discovery with w32tm or tzutil",
+      "level": "low",
+      "path": "rules/discovery/proc_time_discovery.yml",
+      "techniques": [
+        "T1124"
+      ],
+      "tp": [
+        "time-discovery/tzutil-get",
+        "time-discovery/w32tm-tz"
+      ],
+      "fp": [],
+      "own_variants": 3,
+      "own_detected": 2,
+      "recall": 0.6666666666666666,
+      "precision": 1.0
+    },
+    {
+      "code": "R25",
+      "id": "9c14a9b3-2952-45ee-ad3b-486f6159a317",
+      "title": "Share enumeration with net share",
+      "level": "low",
+      "path": "rules/discovery/proc_net_share.yml",
+      "techniques": [
+        "T1135"
+      ],
+      "tp": [
+        "share-discovery/net-share"
+      ],
+      "fp": [],
+      "own_variants": 2,
+      "own_detected": 1,
+      "recall": 0.5,
+      "precision": 1.0
+    },
+    {
+      "code": "R26",
+      "id": "4916339d-f70f-48a4-b427-8e98c6ac6e9a",
+      "title": "Password policy discovery with net accounts",
+      "level": "medium",
+      "path": "rules/discovery/proc_net_accounts.yml",
+      "techniques": [
+        "T1201"
+      ],
+      "tp": [
+        "password-policy/net",
+        "password-policy/net1"
+      ],
+      "fp": [],
+      "own_variants": 2,
+      "own_detected": 2,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "code": "R27",
+      "id": "fda04830-8b4c-42fb-b1d5-b1a75b6acf2d",
+      "title": "System language discovery",
+      "level": "low",
+      "path": "rules/discovery/proc_language_discovery.yml",
+      "techniques": [
+        "T1614.001"
+      ],
+      "tp": [
+        "language-discovery/powershell",
+        "language-discovery/reg-locale"
+      ],
+      "fp": [],
+      "own_variants": 3,
+      "own_detected": 2,
+      "recall": 0.6666666666666666,
+      "precision": 1.0
+    },
+    {
+      "code": "R28",
       "id": "ab782771-77df-4e99-b916-72000ba68f92",
       "title": "Shadow copy deletion",
       "level": "high",
@@ -634,6 +876,153 @@
   ],
   "variants": [
     {
+      "key": "services/net-start",
+      "sim": "services",
+      "variant": "net-start",
+      "technique": "T1007",
+      "kind": "attack",
+      "status": "ok",
+      "events": 3,
+      "hits": {
+        "R15": 2
+      },
+      "examples": {
+        "R15": "net.exe start"
+      },
+      "roots": [
+        "net.exe start"
+      ],
+      "processes": 3,
+      "duration_s": 0.043,
+      "error": null
+    },
+    {
+      "key": "services/powershell",
+      "sim": "services",
+      "variant": "powershell",
+      "technique": "T1007",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R14": 1
+      },
+      "examples": {
+        "R14": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Service | Out-Null\""
+      },
+      "roots": [
+        "powershell.exe -NoProfile -NonInteractive -Command \"Get-Service | Out-Null\""
+      ],
+      "processes": 2,
+      "duration_s": 0.218,
+      "error": null
+    },
+    {
+      "key": "services/sc-query",
+      "sim": "services",
+      "variant": "sc-query",
+      "technique": "T1007",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R15": 1
+      },
+      "examples": {
+        "R15": "sc.exe query"
+      },
+      "roots": [
+        "sc.exe query"
+      ],
+      "processes": 2,
+      "duration_s": 0.027,
+      "error": null
+    },
+    {
+      "key": "services/sc-queryex-all",
+      "sim": "services",
+      "variant": "sc-queryex-all",
+      "technique": "T1007",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R15": 1
+      },
+      "examples": {
+        "R15": "sc.exe queryex type= service state= all"
+      },
+      "roots": [
+        "sc.exe queryex type= service state= all"
+      ],
+      "processes": 2,
+      "duration_s": 0.032,
+      "error": null
+    },
+    {
+      "key": "query-registry/installed-software",
+      "sim": "query-registry",
+      "variant": "installed-software",
+      "technique": "T1012",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R16": 1
+      },
+      "examples": {
+        "R16": "reg.exe query HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall"
+      },
+      "roots": [
+        "reg.exe query HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall"
+      ],
+      "processes": 2,
+      "duration_s": 0.028,
+      "error": null
+    },
+    {
+      "key": "query-registry/os-version",
+      "sim": "query-registry",
+      "variant": "os-version",
+      "technique": "T1012",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R16": 1
+      },
+      "examples": {
+        "R16": "reg.exe query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" /v ProductName"
+      },
+      "roots": [
+        "reg.exe query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" /v ProductName"
+      ],
+      "processes": 2,
+      "duration_s": 0.024,
+      "error": null
+    },
+    {
+      "key": "query-registry/powershell",
+      "sim": "query-registry",
+      "variant": "powershell",
+      "technique": "T1012",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R16": 1
+      },
+      "examples": {
+        "R16": "powershell.exe -NoProfile -NonInteractive -Command \"Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' | Out-Null\""
+      },
+      "roots": [
+        "powershell.exe -NoProfile -NonInteractive -Command \"Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' | Out-Null\""
+      ],
+      "processes": 2,
+      "duration_s": 0.215,
+      "error": null
+    },
+    {
       "key": "netconfig/ipconfig-all",
       "sim": "netconfig",
       "variant": "ipconfig-all",
@@ -642,16 +1031,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R14": 1
+        "R17": 1
       },
       "examples": {
-        "R14": "ipconfig.exe /all"
+        "R17": "ipconfig.exe /all"
       },
       "roots": [
         "ipconfig.exe /all"
       ],
       "processes": 2,
-      "duration_s": 0.125,
+      "duration_s": 0.041,
       "error": null
     },
     {
@@ -668,7 +1057,7 @@
         "route.exe print"
       ],
       "processes": 2,
-      "duration_s": 0.105,
+      "duration_s": 0.099,
       "error": null
     },
     {
@@ -693,7 +1082,7 @@
         "powershell.exe -NoProfile -NonInteractive -enc SQBFAFgAIAAnAFcAcgBpAHQAZQAtAE8AdQB0AHAAdQB0ACAAZABlAHQAbABhAGIALQBzAGkAbQAnAA=="
       ],
       "processes": 2,
-      "duration_s": 0.585,
+      "duration_s": 0.423,
       "error": null
     },
     {
@@ -718,7 +1107,7 @@
         "powershell.exe -NoProfile -NonInteractive -enc SQBuAHYAbwBrAGUALQBFAHgAcAByAGUAcwBzAGkAbwBuACAAJwBXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgAGQAZQB0AGwAYQBiAC0AcwBpAG0AJwA="
       ],
       "processes": 2,
-      "duration_s": 0.732,
+      "duration_s": 0.808,
       "error": null
     },
     {
@@ -730,10 +1119,10 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R15": 1
+        "R18": 1
       },
       "examples": {
-        "R15": "whoami.exe /all"
+        "R18": "whoami.exe /all"
       },
       "roots": [
         "whoami.exe /all"
@@ -751,16 +1140,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R15": 1
+        "R18": 1
       },
       "examples": {
-        "R15": "whoami.exe"
+        "R18": "whoami.exe"
       },
       "roots": [
         "whoami.exe"
       ],
       "processes": 2,
-      "duration_s": 0.027,
+      "duration_s": 0.032,
       "error": null
     },
     {
@@ -772,16 +1161,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R15": 1
+        "R18": 1
       },
       "examples": {
-        "R15": "whoami.exe /priv"
+        "R18": "whoami.exe /priv"
       },
       "roots": [
         "whoami.exe /priv"
       ],
       "processes": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.03,
       "error": null
     },
     {
@@ -794,17 +1183,17 @@
       "events": 2,
       "hits": {
         "R07": 1,
-        "R15": 1
+        "R18": 1
       },
       "examples": {
         "R07": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\notmal.exe\"",
-        "R15": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\notmal.exe\""
+        "R18": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\notmal.exe\""
       },
       "roots": [
         "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\notmal.exe\""
       ],
       "processes": 2,
-      "duration_s": 0.25,
+      "duration_s": 0.27,
       "error": null
     },
     {
@@ -818,18 +1207,81 @@
       "hits": {
         "R07": 1,
         "R08": 1,
-        "R15": 1
+        "R18": 1
       },
       "examples": {
         "R07": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\"",
         "R08": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\"",
-        "R15": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\""
+        "R18": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\""
       },
       "roots": [
         "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\svchost.exe\""
       ],
       "processes": 2,
-      "duration_s": 0.086,
+      "duration_s": 0.108,
+      "error": null
+    },
+    {
+      "key": "net-connections/netstat-ano",
+      "sim": "net-connections",
+      "variant": "netstat-ano",
+      "technique": "T1049",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R19": 1
+      },
+      "examples": {
+        "R19": "netstat.exe -ano"
+      },
+      "roots": [
+        "netstat.exe -ano"
+      ],
+      "processes": 2,
+      "duration_s": 0.033,
+      "error": null
+    },
+    {
+      "key": "net-connections/netstat-slash",
+      "sim": "net-connections",
+      "variant": "netstat-slash",
+      "technique": "T1049",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R19": 1
+      },
+      "examples": {
+        "R19": "netstat.exe /an"
+      },
+      "roots": [
+        "netstat.exe /an"
+      ],
+      "processes": 2,
+      "duration_s": 0.028,
+      "error": null
+    },
+    {
+      "key": "net-connections/powershell",
+      "sim": "net-connections",
+      "variant": "powershell",
+      "technique": "T1049",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R14": 1
+      },
+      "examples": {
+        "R14": "powershell.exe -NoProfile -NonInteractive -Command \"Get-NetTCPConnection | Out-Null\""
+      },
+      "roots": [
+        "powershell.exe -NoProfile -NonInteractive -Command \"Get-NetTCPConnection | Out-Null\""
+      ],
+      "processes": 2,
+      "duration_s": 0.804,
       "error": null
     },
     {
@@ -841,16 +1293,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R16": 1
+        "R20": 1
       },
       "examples": {
-        "R16": "tasklist.exe"
+        "R20": "tasklist.exe"
       },
       "roots": [
         "tasklist.exe"
       ],
       "processes": 2,
-      "duration_s": 0.324,
+      "duration_s": 0.343,
       "error": null
     },
     {
@@ -862,16 +1314,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R16": 1
+        "R20": 1
       },
       "examples": {
-        "R16": "tasklist.exe /v"
+        "R20": "tasklist.exe /v"
       },
       "roots": [
         "tasklist.exe /v"
       ],
       "processes": 2,
-      "duration_s": 12.458,
+      "duration_s": 17.976,
       "error": null
     },
     {
@@ -894,7 +1346,7 @@
         "powershell.exe -NoProfile -NonInteractive -e VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       ],
       "processes": 2,
-      "duration_s": 0.245,
+      "duration_s": 0.237,
       "error": null
     },
     {
@@ -917,7 +1369,7 @@
         "powershell.exe -NoProfile -NonInteractive -ec VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       ],
       "processes": 2,
-      "duration_s": 0.236,
+      "duration_s": 0.233,
       "error": null
     },
     {
@@ -940,7 +1392,7 @@
         "powershell.exe -NoProfile -NonInteractive -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       ],
       "processes": 2,
-      "duration_s": 0.284,
+      "duration_s": 0.229,
       "error": null
     },
     {
@@ -965,7 +1417,7 @@
         "powershell.exe -NoProfile -NonInteractive -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       ],
       "processes": 2,
-      "duration_s": 0.344,
+      "duration_s": 0.239,
       "error": null
     },
     {
@@ -988,7 +1440,7 @@
         "powershell.exe /NoProfile /NonInteractive /enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIABkAGUAdABsAGEAYgAtAHMAaQBtAA=="
       ],
       "processes": 2,
-      "duration_s": 0.244,
+      "duration_s": 0.236,
       "error": null
     },
     {
@@ -1000,16 +1452,16 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R17": 1
+        "R21": 1
       },
       "examples": {
-        "R17": "net.exe localgroup administrators"
+        "R21": "net.exe localgroup administrators"
       },
       "roots": [
         "net.exe localgroup administrators"
       ],
       "processes": 3,
-      "duration_s": 0.035,
+      "duration_s": 0.032,
       "error": null
     },
     {
@@ -1037,13 +1489,17 @@
       "kind": "attack",
       "status": "ok",
       "events": 2,
-      "hits": {},
-      "examples": {},
+      "hits": {
+        "R14": 1
+      },
+      "examples": {
+        "R14": "powershell.exe -NoProfile -NonInteractive -Command \"Get-LocalGroupMember -SID S-1-5-32-544 | Out-Null\""
+      },
       "roots": [
         "powershell.exe -NoProfile -NonInteractive -Command \"Get-LocalGroupMember -SID S-1-5-32-544 | Out-Null\""
       ],
       "processes": 2,
-      "duration_s": 0.283,
+      "duration_s": 0.265,
       "error": null
     },
     {
@@ -1072,16 +1528,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R18": 1
+        "R22": 1
       },
       "examples": {
-        "R18": "systeminfo.exe"
+        "R22": "systeminfo.exe"
       },
       "roots": [
         "systeminfo.exe"
       ],
       "processes": 2,
-      "duration_s": 2.994,
+      "duration_s": 2.862,
       "error": null
     },
     {
@@ -1098,7 +1554,7 @@
         "cmd.exe /c ver"
       ],
       "processes": 2,
-      "duration_s": 0.04,
+      "duration_s": 0.029,
       "error": null
     },
     {
@@ -1115,7 +1571,7 @@
         "cmd.exe /c dir /s /b \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\""
       ],
       "processes": 2,
-      "duration_s": 0.031,
+      "duration_s": 0.027,
       "error": null
     },
     {
@@ -1127,16 +1583,16 @@
       "status": "ok",
       "events": 3,
       "hits": {
-        "R19": 2
+        "R23": 2
       },
       "examples": {
-        "R19": "net.exe user"
+        "R23": "net.exe user"
       },
       "roots": [
         "net.exe user"
       ],
       "processes": 3,
-      "duration_s": 0.048,
+      "duration_s": 0.038,
       "error": null
     },
     {
@@ -1148,16 +1604,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R19": 1
+        "R23": 1
       },
       "examples": {
-        "R19": "net1.exe user"
+        "R23": "net1.exe user"
       },
       "roots": [
         "net1.exe user"
       ],
       "processes": 2,
-      "duration_s": 0.022,
+      "duration_s": 0.026,
       "error": null
     },
     {
@@ -1178,7 +1634,112 @@
         "reg.exe add HKCU\\Software\\detlab\\Policies /v DisableDetlabCanary /t REG_DWORD /d 1 /f"
       ],
       "processes": 2,
-      "duration_s": 0.023,
+      "duration_s": 0.021,
+      "error": null
+    },
+    {
+      "key": "time-discovery/powershell",
+      "sim": "time-discovery",
+      "variant": "powershell",
+      "technique": "T1124",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R14": 1
+      },
+      "examples": {
+        "R14": "powershell.exe -NoProfile -NonInteractive -Command \"Get-TimeZone | Out-Null\""
+      },
+      "roots": [
+        "powershell.exe -NoProfile -NonInteractive -Command \"Get-TimeZone | Out-Null\""
+      ],
+      "processes": 2,
+      "duration_s": 0.209,
+      "error": null
+    },
+    {
+      "key": "time-discovery/tzutil-get",
+      "sim": "time-discovery",
+      "variant": "tzutil-get",
+      "technique": "T1124",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R24": 1
+      },
+      "examples": {
+        "R24": "tzutil.exe /g"
+      },
+      "roots": [
+        "tzutil.exe /g"
+      ],
+      "processes": 2,
+      "duration_s": 0.024,
+      "error": null
+    },
+    {
+      "key": "time-discovery/w32tm-tz",
+      "sim": "time-discovery",
+      "variant": "w32tm-tz",
+      "technique": "T1124",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R24": 1
+      },
+      "examples": {
+        "R24": "w32tm.exe /tz"
+      },
+      "roots": [
+        "w32tm.exe /tz"
+      ],
+      "processes": 2,
+      "duration_s": 0.021,
+      "error": null
+    },
+    {
+      "key": "share-discovery/cim",
+      "sim": "share-discovery",
+      "variant": "cim",
+      "technique": "T1135",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R14": 1
+      },
+      "examples": {
+        "R14": "powershell.exe -NoProfile -NonInteractive -Command \"Get-CimInstance Win32_Share | Out-Null\""
+      },
+      "roots": [
+        "powershell.exe -NoProfile -NonInteractive -Command \"Get-CimInstance Win32_Share | Out-Null\""
+      ],
+      "processes": 2,
+      "duration_s": 0.295,
+      "error": null
+    },
+    {
+      "key": "share-discovery/net-share",
+      "sim": "share-discovery",
+      "variant": "net-share",
+      "technique": "T1135",
+      "kind": "attack",
+      "status": "ok",
+      "events": 3,
+      "hits": {
+        "R25": 2
+      },
+      "examples": {
+        "R25": "net.exe share"
+      },
+      "roots": [
+        "net.exe share"
+      ],
+      "processes": 3,
+      "duration_s": 0.035,
       "error": null
     },
     {
@@ -1201,7 +1762,7 @@
         "certutil.exe -decode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.b64\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.txt\""
       ],
       "processes": 2,
-      "duration_s": 0.046,
+      "duration_s": 0.045,
       "error": null
     },
     {
@@ -1222,7 +1783,49 @@
         "certutil.exe /decode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.b64\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\payload.txt\""
       ],
       "processes": 2,
-      "duration_s": 0.04,
+      "duration_s": 0.035,
+      "error": null
+    },
+    {
+      "key": "password-policy/net",
+      "sim": "password-policy",
+      "variant": "net",
+      "technique": "T1201",
+      "kind": "attack",
+      "status": "ok",
+      "events": 3,
+      "hits": {
+        "R26": 2
+      },
+      "examples": {
+        "R26": "net.exe accounts"
+      },
+      "roots": [
+        "net.exe accounts"
+      ],
+      "processes": 3,
+      "duration_s": 0.031,
+      "error": null
+    },
+    {
+      "key": "password-policy/net1",
+      "sim": "password-policy",
+      "variant": "net1",
+      "technique": "T1201",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R26": 1
+      },
+      "examples": {
+        "R26": "net1.exe accounts"
+      },
+      "roots": [
+        "net1.exe accounts"
+      ],
+      "processes": 2,
+      "duration_s": 0.028,
       "error": null
     },
     {
@@ -1243,7 +1846,7 @@
         "forfiles.exe /p \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\" /m marker.txt /c \"cmd /c echo detlab-sim\""
       ],
       "processes": 3,
-      "duration_s": 0.042,
+      "duration_s": 0.04,
       "error": null
     },
     {
@@ -1264,7 +1867,7 @@
         "powershell.exe -NoProfile -NonInteractive -Command \"Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name DetlabCanary -Value 'C:\\Windows\\System32\\cmd.exe /c exit'\""
       ],
       "processes": 2,
-      "duration_s": 0.221,
+      "duration_s": 0.213,
       "error": null
     },
     {
@@ -1314,7 +1917,7 @@
         "reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce /v DetlabCanary /t REG_SZ /d \"C:\\Windows\\System32\\cmd.exe /c exit\" /f"
       ],
       "processes": 2,
-      "duration_s": 0.025,
+      "duration_s": 0.024,
       "error": null
     },
     {
@@ -1356,7 +1959,66 @@
         "attrib.exe +s +h \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\hideme.txt\""
       ],
       "processes": 2,
-      "duration_s": 0.026,
+      "duration_s": 0.028,
+      "error": null
+    },
+    {
+      "key": "language-discovery/chcp",
+      "sim": "language-discovery",
+      "variant": "chcp",
+      "technique": "T1614.001",
+      "kind": "attack",
+      "status": "ok",
+      "events": 3,
+      "hits": {},
+      "examples": {},
+      "roots": [
+        "cmd.exe /c chcp"
+      ],
+      "processes": 3,
+      "duration_s": 0.042,
+      "error": null
+    },
+    {
+      "key": "language-discovery/powershell",
+      "sim": "language-discovery",
+      "variant": "powershell",
+      "technique": "T1614.001",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R27": 1
+      },
+      "examples": {
+        "R27": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Culture | Out-Null\""
+      },
+      "roots": [
+        "powershell.exe -NoProfile -NonInteractive -Command \"Get-Culture | Out-Null\""
+      ],
+      "processes": 2,
+      "duration_s": 0.233,
+      "error": null
+    },
+    {
+      "key": "language-discovery/reg-locale",
+      "sim": "language-discovery",
+      "variant": "reg-locale",
+      "technique": "T1614.001",
+      "kind": "attack",
+      "status": "ok",
+      "events": 2,
+      "hits": {
+        "R27": 1
+      },
+      "examples": {
+        "R27": "reg.exe query \"HKCU\\Control Panel\\International\" /v LocaleName"
+      },
+      "roots": [
+        "reg.exe query \"HKCU\\Control Panel\\International\" /v LocaleName"
+      ],
+      "processes": 2,
+      "duration_s": 0.023,
       "error": null
     },
     {
@@ -1374,7 +2036,7 @@
         "attrib.exe -r \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt\""
       ],
       "processes": 4,
-      "duration_s": 0.045,
+      "duration_s": 0.043,
       "error": null
     },
     {
@@ -1391,7 +2053,7 @@
         "certutil.exe -f -encode \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt\" \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.b64\""
       ],
       "processes": 2,
-      "duration_s": 0.037,
+      "duration_s": 0.041,
       "error": null
     },
     {
@@ -1408,7 +2070,7 @@
         "certutil.exe -hashfile \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt\" SHA256"
       ],
       "processes": 2,
-      "duration_s": 0.039,
+      "duration_s": 0.043,
       "error": null
     },
     {
@@ -1425,7 +2087,7 @@
         "cmd.exe /c echo hello"
       ],
       "processes": 2,
-      "duration_s": 0.029,
+      "duration_s": 0.031,
       "error": null
     },
     {
@@ -1442,7 +2104,7 @@
         "findstr.exe /i detlab \"C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt\""
       ],
       "processes": 2,
-      "duration_s": 0.03,
+      "duration_s": 0.029,
       "error": null
     },
     {
@@ -1459,7 +2121,24 @@
         "hostname.exe"
       ],
       "processes": 2,
-      "duration_s": 0.026,
+      "duration_s": 0.03,
+      "error": null
+    },
+    {
+      "key": "baseline-admin/net-use",
+      "sim": "baseline-admin",
+      "variant": "net-use",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "events": 2,
+      "hits": {},
+      "examples": {},
+      "roots": [
+        "net.exe use"
+      ],
+      "processes": 2,
+      "duration_s": 0.028,
       "error": null
     },
     {
@@ -1476,7 +2155,7 @@
         "ping.exe -n 1 127.0.0.1"
       ],
       "processes": 2,
-      "duration_s": 0.036,
+      "duration_s": 0.026,
       "error": null
     },
     {
@@ -1497,7 +2176,7 @@
         "powershell.exe -NoProfile -NonInteractive -Command \"Get-Content -Encoding UTF8 'C:\\Users\\analyst\\AppData\\Local\\Temp\\detlab-lab\\readme.txt'\""
       ],
       "processes": 2,
-      "duration_s": 0.225,
+      "duration_s": 0.221,
       "error": null
     },
     {
@@ -1514,7 +2193,7 @@
         "powershell.exe -NoProfile -NonInteractive -Command Get-Date"
       ],
       "processes": 2,
-      "duration_s": 0.272,
+      "duration_s": 0.244,
       "error": null
     },
     {
@@ -1531,7 +2210,7 @@
         "powershell.exe -NoProfile -NonInteractive -Command \"$PSVersionTable.PSVersion.Major\""
       ],
       "processes": 2,
-      "duration_s": 0.191,
+      "duration_s": 0.184,
       "error": null
     },
     {
@@ -1548,7 +2227,7 @@
         "\"C:\\Users\\analyst\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\" -c \"print('hello')\""
       ],
       "processes": 2,
-      "duration_s": 0.044,
+      "duration_s": 0.046,
       "error": null
     },
     {
@@ -1565,7 +2244,7 @@
         "reg.exe query \"HKCU\\Control Panel\\Desktop\" /v WallPaper"
       ],
       "processes": 2,
-      "duration_s": 0.027,
+      "duration_s": 0.022,
       "error": null
     },
     {
@@ -1586,7 +2265,24 @@
         "reg.exe add HKCU\\Software\\detlab\\Settings /v Theme /t REG_SZ /d dark /f"
       ],
       "processes": 2,
-      "duration_s": 0.028,
+      "duration_s": 0.024,
+      "error": null
+    },
+    {
+      "key": "baseline-admin/sc-query-one",
+      "sim": "baseline-admin",
+      "variant": "sc-query-one",
+      "technique": "-",
+      "kind": "benign",
+      "status": "ok",
+      "events": 2,
+      "hits": {},
+      "examples": {},
+      "roots": [
+        "sc.exe query Spooler"
+      ],
+      "processes": 2,
+      "duration_s": 0.021,
       "error": null
     },
     {
@@ -1598,16 +2294,16 @@
       "status": "ok",
       "events": 2,
       "hits": {
-        "R16": 1
+        "R20": 1
       },
       "examples": {
-        "R16": "tasklist.exe /fi \"imagename eq explorer.exe\""
+        "R20": "tasklist.exe /fi \"imagename eq explorer.exe\""
       },
       "roots": [
         "tasklist.exe /fi \"imagename eq explorer.exe\""
       ],
       "processes": 2,
-      "duration_s": 0.1,
+      "duration_s": 0.108,
       "error": null
     },
     {

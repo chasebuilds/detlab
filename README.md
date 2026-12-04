@@ -18,12 +18,12 @@ Every number below except wall time is asserted by [`tests/test_sample_run.py`](
 
 | Measure | Result |
 |---|---|
-| ATT&CK techniques simulated | 16 (34 attack variants) |
-| Techniques fully covered / partial / gap | 11 / 3 / 2 |
-| Attack variants detected | 28 of 34 |
-| Benign admin commands that raised an alert | 3 of 15 (3 noisy rules) |
-| Processes traced / partial captures | 103 / 0 |
-| Wall time for all 49 variants | 21 s |
+| ATT&CK techniques simulated | 23 (54 attack variants) |
+| Techniques fully covered / partial / gap | 17 / 4 / 2 |
+| Attack variants detected | 48 of 54 |
+| Benign admin commands that raised an alert | 3 of 17 (3 noisy rules) |
+| Processes traced / partial captures | 151 / 0 |
+| Wall time for all 71 variants | 29 s |
 
 What the run shows (each point is a test in `test_sample_run.py`):
 
@@ -34,9 +34,15 @@ What the run shows (each point is a test in `test_sample_run.py`):
   persistence written by PowerShell; the registry-event rule sees all three variants.
 - **Names lie, PE resources don't.** `whoami.exe` copied to `svchost.exe` and to `notmal.exe`: the
   name-based rule catches one copy, the `OriginalFileName` (fieldref) rule catches both.
-- **Discovery is noisy.** `tasklist` and `reg add` rules fire on everyday baseline commands.
-- **Gaps are explicit.** `route print`, `net1 localgroup`, `Get-LocalGroupMember`, `cmd /c ver`,
-  `dir /s` and `del` are simulated and no rule catches them. One rule (shadow-copy deletion) has no
+- **Discovery is noisy.** `tasklist` and `reg add` rules fire on everyday baseline commands. Rules
+  written to leave admin work alone (service enumeration skips `sc query Spooler`, share listing skips
+  `net use`) stay quiet on it.
+- **PowerShell was the blind spot, until it was measured.** The rules for `sc`, `netstat`, `net` and
+  `tzutil` caught none of the five cmdlet variants (`Get-Service`, `Get-NetTCPConnection`,
+  `Get-LocalGroupMember`, `Get-TimeZone`, `Win32_Share`). One rule written for those cmdlets, after
+  the first score, catches all five with no false positive and took the run from 43 to 48 of 54.
+- **Gaps are explicit.** `route print`, `net1 localgroup`, `cmd /c ver`, `dir /s`, `del` and `chcp`
+  are simulated and no rule catches them. One rule (shadow-copy deletion) has no
   simulation behind it and is reported as untested.
 
 ## Why this is hard (and how it is solved)
@@ -68,17 +74,19 @@ precomputed base64 variants), and conditions go through a recursive-descent pars
 
 | Supported | Not supported (reported as an error, never silently ignored) |
 |---|---|
-| `contains` `startswith` `endswith` `all` `cased` | `expand` and `%placeholders%` |
-| | modifier chains the engine cannot apply in full (`re\|base64`, `contains\|re`, `cidr\|contains`) |
+| `contains` `startswith` `endswith` `all` `cased` | modifier chains the engine cannot apply in full (`re\|base64`, `contains\|re`, `cidr\|contains`) |
 | `re` with `i` `m` `s` | aggregations (`\| count() by ...`) |
 | `base64` `base64offset` `wide`/`utf16le` `utf16be` `utf16` | correlation rules, `timeframe` (warned) |
-| `windash` `cidr` `exists` `fieldref` `lt` `lte` `gt` `gte` | multi-document rule collections |
+| `windash` `cidr` `exists` `fieldref` `lt` `lte` `gt` `gte` | Sigma filters (meta rules) |
+| `neq` (negates the whole item, also with `fieldref`) | multi-document rule collections |
+| `minute` `hour` `day` `week` `month` `year` on timestamps | `all` on a single value (the spec forbids it) |
+| `expand` with `%placeholder%` values from `--placeholders file.yml` | |
 | keywords, `null`, value lists, lists of maps, condition lists | |
 | `and` `or` `not` `( )` `1 of` `all of` `N of` `them` | |
 
 **3. Scoring that a detection engineer would trust.** Each technique runs as several *variants*
 (other flags, other dash characters, other binaries, other tools) so a rule's brittleness is
-measured rather than assumed. A benign baseline of 15 everyday admin commands, several chosen to look
+measured rather than assumed. A benign baseline of 17 everyday admin commands, several chosen to look
 like attacks, measures false positives. Per rule: variant recall over its own tagged techniques and
 precision against the baseline. Per technique: covered (every variant fired at least one rule), partial or gap. A variant counts as detected when *any* rule fires on it, not only rules tagged with its technique; in the sample run no variant is caught only by a rule tagged for another technique. Output: a frosted-glass HTML
 report, `scorecard.json`, and an ATT&CK Navigator layer.
@@ -87,14 +95,14 @@ report, `scorecard.json`, and an ATT&CK Navigator layer.
 
 ```mermaid
 flowchart LR
-    C[simulations/catalog.yml<br/>17 sims, 49 variants] --> R[runner]
+    C[simulations/catalog.yml<br/>24 sims, 71 variants] --> R[runner]
     R -->|CreateProcess suspended<br/>+ AssignProcessToJobObject| J[Job Object<br/>KILL_ON_JOB_CLOSE]
     J -->|JOB_OBJECT_MSG_NEW_PROCESS<br/>via I/O completion port| T[listener thread<br/>image, cmdline, parent,<br/>user, integrity, PE version]
     R --> S[file + HKCU registry<br/>snapshots before/after]
     T --> E[(events.jsonl<br/>Sysmon-shaped, labelled,<br/>redacted)]
     S --> E
     X[wevtutil XML from a<br/>real Sysmon host] -.->|ingest-sysmon| E
-    Y[rules/*.yml<br/>20 Sigma rules] --> G[Sigma engine<br/>parse + compile]
+    Y[rules/*.yml<br/>28 Sigma rules] --> G[Sigma engine<br/>parse + compile]
     E --> SC[scoring<br/>variants x rules]
     G --> SC
     SC --> H[report.html]
@@ -116,7 +124,7 @@ The only dependency is PyYAML. From the repository root:
 
 ```powershell
 py -m pip install PyYAML
-py -m detlab run --out runs/mine        # ~20 s, standard user is enough
+py -m detlab run --out runs/mine        # ~30 s, standard user is enough
 start runs/mine/report.html
 ```
 
@@ -124,8 +132,8 @@ start runs/mine/report.html
 py -m detlab score examples/sample-run --min-variant-recall 0.8   # replay, any OS; exits 1 below the gate
 py -m detlab lint --strict                                        # compile every rule, fail on warnings
 py -m detlab run --only ps-encoded,run-key                        # a subset of simulations
-py -m detlab cleanup                                              # remove anything a run could leave
-py -m unittest discover -s tests -t .                             # 93 tests
+py -m detlab cleanup --strict                                     # remove leftovers; exit 1 if there were any
+py -m unittest discover -s tests -t .                             # 104 tests
 ```
 
 Add a rule by dropping a Sigma YAML file in `rules/`; add a technique by adding a simulation with
@@ -173,7 +181,10 @@ property a detection test needs and an EDR cannot have.
 - Microsoft Defender on the development machine blocked one *benchmark* command line before it ran
   (a 30-way `start /b whoami` burst, flagged `Trojan:Win32/Commando.C!ml`). The benchmark uses
   `hostname` for its concurrent burst for that reason. No catalog simulation was blocked.
-- The CI workflow has not run yet; it runs on the first push.
+- CI runs the tests on Ubuntu and Windows (Python 3.11 and 3.14), lints every rule, replays the
+  sample run against an 80% detection gate, then runs every simulation live on a Windows runner and
+  fails if anything is left behind. That run's report and ATT&CK Navigator layer are kept as build
+  artifacts. The live run is not compared number for number with the sample: hosted runners differ.
 - The engine has not been run against the full SigmaHQ rule corpus.
 
 ## Project layout
@@ -183,11 +194,11 @@ detlab/sigma/        values.py (modifiers), condition.py (parser), rule.py (load
 detlab/collector/    win32.py (ctypes), jobtrace.py, snapshots.py, sysmon_xml.py
 detlab/              catalog.py, actions.py, runner.py, scoring.py, redact.py, attack.py, cli.py
 detlab/report/       template.html (glass UI) + builder
-rules/               20 Sigma rules, by tactic
+rules/               28 Sigma rules, by tactic
 simulations/         catalog.yml
 examples/sample-run/ events.jsonl, manifest.json, scorecard.json, navigator_layer.json, report.html
 scripts/             measure_capture.py, make_demo_gif.py, publish.ps1
-tests/               93 unittest tests (live Windows collector tests skip on other OSes)
+tests/               104 unittest tests (live Windows collector tests skip on other OSes)
 ```
 
 ## License

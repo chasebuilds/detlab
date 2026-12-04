@@ -1,0 +1,17 @@
+title: Share enumeration with net share
+id: 9c14a9b3-2952-45ee-ad3b-486f6159a317
+status: experimental
+description: >
+  net or net1 listing shares (no arguments after "share"). Creating a share takes arguments
+  and does not match. WMI and CIM queries for Win32_Share are a known gap.
+author: Chase Caicedo
+date: 2026-12-04
+tags: [attack.discovery, attack.t1135]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    Image|endswith: ['\net.exe', '\net1.exe']
+    CommandLine|re|i: '\s+share\s*$'
+  condition: selection
+falsepositives: [File server admins]
+level: low
