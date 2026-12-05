@@ -215,6 +215,10 @@ tests/               110 unittest tests (live Windows collector tests skip on ot
 
 - [sigma-forge](https://github.com/chasebuilds/sigma-forge): Sigma rule lint, per-rule tests and ATT&CK coverage diff, built on detlab's rule engine.
 
+## Related projects
+
+- [win-baseline](https://github.com/chasebuilds/win-baseline): compares exported Windows security, audit and GPO settings against a baseline.
+
 ## License
 
 MIT. Rules in `rules/` are original to this project.
